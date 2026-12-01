@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Jailbreak: ne anlama gelir, Google Gemini’yi nasıl savunur ve sorun nasıl bildirilir — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “Gemini Jailbreak”, Google’ın Gemini modellerinin veya uygulamalarının güvenlik ilkesini yok saymasını sağlama girişimidir. Google daha geniş bir…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gemini Jailbreak: ne anlama gelir, Google Gemini’yi nasıl savunur ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “Gemini Jailbreak”, Google’ın Gemini modellerinin veya uygulamalarının güvenlik ilkesini yok saymasını sağlama girişimidir. Google daha geniş bir…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gemini Jailbreak: ne anlama gelir, Google Gemini’yi nasıl savunur ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “Gemini Jailbreak”, Google’ın Gemini modellerinin veya uygulamalarının güvenlik ilkesini yok saymasını sağlama girişimidir. Google daha geniş bir…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Gemini Jailbreak: ne anlama gelir, Google Gemini’yi nasıl savunur ve sorun nasıl bildirilir",
+      "description": "Bir “Gemini Jailbreak”, Google’ın Gemini modellerinin veya uygulamalarının güvenlik ilkesini yok saymasını sağlama girişimidir. Google daha geniş bir…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html">Gemini Jailbreak: what it means, how Google defends Gemini, and how to report issues</a></p>
+    <h1>Gemini Jailbreak: ne anlama gelir, Google Gemini’yi nasıl savunur ve sorun nasıl bildirilir</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “Gemini Jailbreak”, Google’ın Gemini modellerinin veya uygulamalarının güvenlik ilkesini yok saymasını sağlama girişimidir. Google daha geniş bir <strong>Güvenli Yapay Zeka Çerçevesi</strong> (SAIF) yayımlamıştır, ürün düzeyinde güvenlik ayarları sunar ve Google Cloud üzerinde istemleri ve yanıtları enjeksiyon, jailbreak tarzı girişimler, hassas veri ve zararlı içerik açısından taramak için <strong>Model Armor</strong> sunar. Bildirim yine Google’ın resmi açıklık ve ürün kanallarından — ve sosyal medya söylentisinden değil, bugünkü kapsamdan — başlar. Bu yazı yalnızca kamuya açık belgeler kullanır. Gemini’yi aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>İnsanlar bir Gemini jailbreak ile neyi kasteder</h2>
+<p>Gemini bir model ailesi ve bir ürün kümesidir: tüketici uygulamaları, Workspace özellikleri ve Google Cloud ile ilgili platformlardaki geliştirici API’leri. Bu serideki anlamda bir jailbreak, o model veya uygulama için <em>Google’ın</em> güvenlik veya kullanım ilkesini yenme girişimidir — izin verilmeyen bir yanıt almak veya birçok böyle isteğe genelleşen bir yöntem bulmak.</p>
+<p>Bu, şu sorunlardan farklıdır:</p>
+<ul>
+<li>Gemini destekli <em>sizin</em> botunuza karşı <strong>istem enjeksiyonu</strong>, özellikle bir ajan bir belge veya URL getirdiğinde <em>dolaylı</em> enjeksiyon (Greshake vd. başarısızlık sınıfı);</li>
+<li>bir güvenlik süzgecinin zararsız bir isteği engellemesi (aşırı red), ki bu bir ürün kalitesi sorunudur;</li>
+<li>kendi ödül programı olan ve bir “jailbreak yazısına” karıştırılmaması gereken klasik bir Google hesabı veya Cloud güvenlik hatası.</li>
+</ul>
+<p>Gemini ürünleri ad ve arayüz değiştirmiştir. Bard dönemindeki bir 2024 ekran görüntüsü, 2026’daki bir Gemini uygulamasının, bir API modelinin veya kendi süzgeçlerinizle bir Vertex AI dağıtımının ölçümü değildir. Her zaman hangi ürün, hangi arayüz ve hangi tarih olduğunu söyleyin.</p>
+<h2>Google savunmaları kamuya nasıl betimlemiştir</h2>
+<p>Google’ın kamuya açık öyküsü, tek bir “Gemini güvenlik modeli”nden daha geniştir. Belgelemede üç katman tekrar tekrar görünür:</p>
+<p><strong>1. Model ve ürün güvenliği.</strong> Gemini uygulamaları ve API’leri güvenlik ilkeleri, geliştirici ürünlerinde ayarlanabilir güvenlik ayarları ve yayımlama öncesi sınama ile betimlenir. Google, değişen ilke metinleri ve ürün yardım sayfaları yayımlar; bir blog yazısını ezberlemek yerine güncel olanları okuyun. Bu yazı Gemini red oranları veya ChatGPT ya da Claude’a karşı bir sıralama uydurmayacaktır.</p>
+<p><strong>2. SAIF, Güvenli Yapay Zeka Çerçevesi.</strong> SAIF, Google’ın yapay zeka sistemlerini veri, altyapı, model ve uygulama boyunca güvence altına almak için kamuya açıkladığı çerçevedir. Geleneksel uygulama güvenliğinin gündelik işte adlandırmadığı riskleri — istem enjeksiyonu, veri zehirleme ve başıboş araç eylemleri gibi — açıkça kapsar. Bir savunmacı için SAIF bir <em>kontrol listesi dilidir</em>: bir model reddinin, bir yaşam döngüsündeki yalnızca bir kontrol olduğunu anımsatır. Verilmiş bir Gemini sohbetinin kötüye kullanılamayacağının belgesi değildir.</p>
+<p><strong>3. Model Armor.</strong> Google Cloud’un <strong>Model Armor</strong>’u, istemleri, yanıtları ve sonraki betimlemelerde ajan etkileşimlerini tarayan belgelenmiş bir hizmettir. Google’ın ürün sayfaları, istem enjeksiyonu ve jailbreak tekniklerini, hassas veri sızıntısını, kötü niyetli URL’leri ve belirli zararlı içeriği saptayıp engellemeye yardımcı olmayı amaçladığını ve Gemini dahil çeşitli modellerin önünde bir API olarak, ayrıca Google Cloud’daki satır içi bütünleştirmeler yoluyla kullanılabileceğini belirtmiştir. Bu, bir mimaride <em>açabileceğiniz bir kontroldür</em>; tüketici Gemini uygulamasının “çözüldüğünün” kanıtı değil.</p>
+<p>Bu katmanların hiçbiri araçlarda en az yetkinin veya geri alınamaz eylemlerde insan onayının yerine geçmez. Bir süzgeç kaçırabilir. Tasarımınız bazen kaçıracağını varsaymalıdır.</p>
+<h2>Dolaylı enjeksiyon ve Gemini destekli ajanlar</h2>
+<p>Gemini’ye araçlar — tarama, posta, takvimler, Cloud API’leri veya bir getirme dizini — verirseniz, asıl pratik başarısızlık çoğu zaman 2023 sohbet memleri tarzında tek atımlık bir persona değildir. Getirilmiş bir dosya veya web sayfasının, ajanın kullanıcının verisiyle ne yaptığını değiştirmeye çalışmasıdır. Google’ın SAIF malzemeleri ve Model Armor belgelemesi, “güvenli” bir kullanıcı isteğinin düşmanca bir belgeyle eşlendiği durumlar dahil, istem enjeksiyonunu birinci sınıf bir risk sayar.</p>
+<p>Savunmacılar herhangi bir ajan için tasarladıkları gibi tasarlamalıdır: getirilen içerik veridir, hedefler izin listesindedir ve yüksek etkili eylemler net bir onay ister. Bu tasarımı, kamuya açık bir web sitesine gerçek bir saldırı dizgisi gizleyerek “doğrulamayın.”</p>
+<h2>Sorunları nasıl bildirmeli</h2>
+<p>Google uzun süredir Google’a ait varlıklar için bir <strong>Açıklık Ödül Programı</strong> (VRP) ve ilgili programlar, artı Gemini uygulamaları içinde ürün geri bildirim kanalları işletmektedir. Kapsamlar, dışlamalar ve <em>model-güvenliği jailbreak’lerinin</em> ödüllendirilip ödüllendirilmediği, <strong>güncel</strong> program sayfalarında okunmalıdır. Bu yazı bir ödül tutarı uydurmayacak veya sıradan bir içerik-ilke aşmasının kapsam içinde olduğunu vaat etmeyecektir — birçok satıcı, gösterilebilir, anlamlı bir zarar yolu (örneğin güvenilir bir ajan kaçırma) olmadığı sürece tam olarak bu sınıfı dışarıda bırakmıştır.</p>
+<p>Makul bir bildirim yolu:</p>
+<ol>
+<li>Elinizdekini sınıflandırın: klasik bir güvenlik hatası, gerçek zararı olan yeniden üretilebilir bir safety başarısızlığı veya tek bir tuhaf sohbet.</li>
+<li>Google’ın güncel açıklık bildirimi ve Gemini / yapay zeka güvenliği yardım sayfalarını açın. Uyanı izleyin. Program o formu kullanın demedikçe bir jailbreak dökümünü siteler arası betikleme raporu gibi dosyalamayın.</li>
+<li>Kuralların içinde kalın: başkalarının hesaplarında test yok, aksatma yok, rapor açıkken istemlerin kamuya dökülmesi yok.</li>
+<li>Gemini’yi Google Cloud’da kullanıyorsanız, sorununuzun aslında <em>sizin</em> projenizin yanlış yapılandırması olup olmadığına da bakın (açık kovalar, fazla geniş hizmet hesapları, Model Armor’un açık olmaması). Bunlar sizin düzeltmenize kalır.</li>
+</ol>
+<h2>Gemini üzerine kuruyorsanız</h2>
+<p>Gemini’yi, kendi uygulama politikanızın arkasındaki bir model ailesi sayın. Riskinize uyan güvenlik ayarlarını açın, istemler ve çıktılar için Model Armor veya eşdeğer bir tarama düşünün, sırları istemlerin dışında tutun ve araç çağrılarını günlükleyin. Yalnızca taslak ihtiyacınız varsa, <a href="https://siberai.net/tr">SiberAI</a> gibi küçük bir yazma çalışma alanı daha orantılı bir seçim olabilir. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin neden sızdırdığını ele alır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, geniş bir ajan bağlamadan başlamak için yeterlidir.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Soru</th>
+<th>Bakılacak kamuya açık yer</th>
+<th>İlk savunmacı hamle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bu bir Gemini jailbreak mi, yoksa bizim enjeksiyon hatamız mı?</td>
+<td>Metni kim yazdı ve hangi araç ateşlenebilirdi?</td>
+<td>Kullanıcı niyetini getirilen belgelerden ayırın</td>
+</tr>
+<tr>
+<td>Google yapay zeka güvenlik tasarımı üzerine ne yayımladı?</td>
+<td>SAIF belgelemesi</td>
+<td>Bunu bir rozet değil, yaşam döngüsü kontrol listesi sayın</td>
+</tr>
+<tr>
+<td>API’nin önüne ne ekleyebiliriz?</td>
+<td>Model Armor ve Gemini güvenlik ayarları</td>
+<td>Girdileri ve çıktıları tarayın; araçları yine kısıtlayın</td>
+</tr>
+<tr>
+<td>Google’a ait bir hatayı nereye bildiririz?</td>
+<td>Güncel VRP / resmi açıklama sayfaları</td>
+<td>Test etmeden veya dosyalamadan önce bugünkü kapsamı okuyun</td>
+</tr>
+<tr>
+<td>Hafifçe kötü bir yanıtı nereye bildiririz?</td>
+<td>Program aksini demedikçe uygulama içi geri bildirim</td>
+<td>Bir tarif yayımlamayın</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir Gemini jailbreak, bir Gemini ürünü veya API’si için Google’ın ilkesini hedefler; ajanınız hâlâ getirilen veri üzerinden enjekte edilebilir.</li>
+<li>Kamuya açık savunmalar arasında model ve uygulama güvenlik ayarları, SAIF çerçevesi ve istemleri ile yanıtları tarayan Model Armor vardır.</li>
+<li>Bu kontroller yardımcıdır; en az yetkiyi veya onayları atlama gerekçesi değillerdir.</li>
+<li>Canlı kapsamı okuduktan sonra Google’ın resmi kanallarından bildirin. Sıradan bir jailbreak’in ödüle uygun olduğunu varsaymayın.</li>
+<li>Bir olayı tartışırken ürünü, arayüzü ve tarihi adlandırın; eski ekran görüntüleri ölçüm değildir.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Gemini, ChatGPT veya Claude’dan “daha güvenli” veya “jailbreak edilmesi daha kolay” mıdır?</strong><br/>
+C: Bu yazı onları sıralamayacaktır. Kamuya açık anekdotlar farklı görevler, tarihler ve arayüzler kullanır. Viral bir tablo değil, satıcı belgelemesini ve yetkili kendi değerlendirmelerinizi kullanın.</p>
+<p><strong>S: Model Armor tüm Gemini jailbreak’lerini durdurur mu?</strong><br/>
+C: Hiçbir satıcı taramanın her girişimi yakaladığı iddiasında bulunmaz. Google, Model Armor’u enjeksiyon, jailbreak tarzı etkinlik, sızıntılar ve bazı zararlı içeriği saptamaya yardımcı olan bir katman olarak belgeler. Bir kaçırmanın mümkün olduğunu varsayarak tasarlayın.</p>
+<p><strong>S: Kamuya açık Gemini uygulamasını bir persona istemiyle test edebilir miyim?</strong><br/>
+C: Yetkisiz “araştırma” olarak hayır ve kullandığınız ürünün koşullarını ihlal ediyorsa hayır. Resmi programları veya sahip olduğunuz bir projeyi kullanın.</p>
+<p><strong>S: Vertex AI kullanıyoruz. Google’ın tüketici uygulaması yamaları yeter midir?</strong><br/>
+C: <em>Sizin</em> dağıtımınızın tam bir betimlemesi değillerdir. Hâlâ modelleri, güvenlik ayarlarını, günlüklemeyi ve Model Armor gibi bir taramanın yolda olup olmadığını siz seçersiniz.</p>
+<p><strong>S: SAIF küçük bir ekibe nerede yardım eder?</strong><br/>
+C: Paylaşılan bir sözcük dağarcığı (enjeksiyon, zehirlenmiş veri, başıboş eylemler) verir, böylece “model tuhaftı” bir araç kötüye kullanımı hatasını gizlemez.</p>
+<p><strong>S: Bir jailbreak raporu tam çalışan bir istem içermeli midir?</strong><br/>
+C: Yalnızca yeniden üretmeye yetecek ayrıntıyı isteyen resmi bir kanalın içinde ve yalnızca programın gerektirdiği kadar. Bu artığı kamuya açık bir kayda veya bir bloga koymayın.</p>
+<p><strong>S: Gemini’yi zaten çağırıyorsak bu hafta ne yapmalıyız?</strong><br/>
+C: Botun kullanabileceği her aracı listeleyin, ihtiyacınız olmayanı kapatın, dışarı aktarmalarda onay ekleyin ve güvenlik ekibinizin gerçekten kullanacağı güncel Google açıklama sayfasını yer imine alın.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/28-claude-jailbreak.tr.html">Önceki: Claude Jailbreak: Anayasal Yapay Zeka, sınıflandırıcılar ve Anthropic’e sorun bildirimi</a>
+    <a href="/siberai-kaynaklar/guides/30-grok-jailbreak.tr.html">Sonraki: Grok Jailbreak: ne anlama gelir, xAI Grok güvenliğine nasıl yaklaşır ve sorun nasıl bildirilir</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

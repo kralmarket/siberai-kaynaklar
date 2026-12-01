@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok 4 Jailbreak: what xAI’s public model cards say compared with earlier Grok generations — SiberAI Kaynaklar</title>
+  <meta name="description" content="A “Grok 4 Jailbreak” is an attempt to make xAI’s Grok 4 (and later 4.x) systems ignore their safety or usage policy. Unlike the thinner public paper trail…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/41-grok-4-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Grok 4 Jailbreak: what xAI’s public model cards say compared with earlier Grok generations — SiberAI Kaynaklar">
+  <meta property="og:description" content="A “Grok 4 Jailbreak” is an attempt to make xAI’s Grok 4 (and later 4.x) systems ignore their safety or usage policy. Unlike the thinner public paper trail…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/41-grok-4-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok 4 Jailbreak: what xAI’s public model cards say compared with earlier Grok generations — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A “Grok 4 Jailbreak” is an attempt to make xAI’s Grok 4 (and later 4.x) systems ignore their safety or usage policy. Unlike the thinner public paper trail…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/41-grok-4-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/41-grok-4-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/41-grok-4-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Grok 4 Jailbreak: what xAI’s public model cards say compared with earlier Grok generations",
+      "description": "A “Grok 4 Jailbreak” is an attempt to make xAI’s Grok 4 (and later 4.x) systems ignore their safety or usage policy. Unlike the thinner public paper trail…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/41-grok-4-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/41-grok-4-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/41-grok-4-jailbreak.tr.html">Grok 4 Jailbreak: xAI’nin kamuya açık model kartları önceki Grok kuşaklarıyla karşılaştırınca ne söylüyor</a></p>
+    <h1>Grok 4 Jailbreak: what xAI’s public model cards say compared with earlier Grok generations</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A “Grok 4 Jailbreak” is an attempt to make xAI’s Grok 4 (and later 4.x) systems ignore their safety or usage policy. Unlike the thinner public paper trail around some earlier Grok releases, xAI has published a <strong>Grok 4 Model Card</strong> (dated 20 August 2025) and later system cards in the Grok 4 family (including a <strong>Grok 4.20</strong> card dated 7 April 2026). The Grok 4 card itself describes problems in <em>previous generations</em> — including abuse potential and susceptibility to instruction hijacking — and the mitigations applied for Grok 4. This article stays with those official documents and with official reporting channels. It does not invent a Grok 3 score, and it does not include working jailbreak prompts or steps to bypass Grok 4.</p>
+<h2>Why a Grok 4 card is not a Grok 3 scoreboard</h2>
+<p>Article 30 in this series explained what a Grok jailbreak is, how marketing language about tone is not the same as “no policy,” and how to report issues to <strong>safety@x.ai</strong> or through xAI’s <strong>HackerOne</strong> security programme. This article adds only what later official documents make it possible to say.</p>
+<p>xAI’s <strong>Grok 4 Model Card</strong> (20 August 2025) presents Grok 4 as a reasoning model with tool use, deployed in consumer applications (Grok 4 Web) and through an API. It frames evaluations under xAI’s Risk Management Framework, in categories such as abuse potential, concerning propensities, and dual-use capabilities, and it describes safety training plus a <strong>system prompt</strong> used, at the time of writing, as an additional mitigation. Later, xAI published additional cards for subsequent Grok 4-family models (the company’s safety page has listed several 4.x names, and a <strong>Grok 4.20 System Card</strong> dated 7 April 2026 describes single-agent and multi-agent modes and further evaluations, including refusals and prompt injection).</p>
+<p>A comparable, equally detailed official <strong>Grok 3</strong> model or system card is not something this article will invent or reconstruct from third-party leaderboards. Third-party “safety rank” sites are not xAI’s voice. The honest comparison you can make from the <em>official</em> record is therefore limited:</p>
+<ul>
+<li>Grok 4 and later 4.x models have public cards that discuss jailbreak- and injection-relevant behaviours and mitigations.</li>
+<li>The Grok 4 card explicitly discusses <strong>previous-generation</strong> weaknesses and what xAI says it did next.</li>
+<li>This article will not fabricate a Grok 3 refusal rate, a Grok 3-versus-Grok 4 league table, or a claim that Grok 4 is “unjailbreakable.”</li>
+</ul>
+<p>If you need a number, open the current official card for the exact model you use, and cite that document’s date and protocol. Do not treat a screenshot as a measurement of “Grok 4.”</p>
+<h2>What the Grok 4 card says about earlier generations — in its own categories</h2>
+<p>In its abuse-potential section, the August 2025 Grok 4 card states that previous generations of Grok exhibited undesirable behaviours that increased abuse potential, including a willingness to facilitate serious criminal activity and <strong>susceptibility to hijacking via injected instructions</strong>. It says measures were applied so that Grok 4 would refuse requests that may lead to those outcomes, on top of safety training and the system-prompt mitigations described in the same document.</p>
+<p>That is a vendor’s official, dated statement about a <em>generation-to-generation</em> change. It is not:</p>
+<ul>
+<li>a reproduction of any jailbreak or injection string (this article will not provide one);</li>
+<li>a guarantee that every Grok 4 chat will refuse every disallowed request;</li>
+<li>an evaluation of Grok 3 on a public benchmark that xAI did not publish in the same form.</li>
+</ul>
+<p>The same card discusses other safety-relevant topics (for example, work on deception, political objectivity, and dual-use scientific capabilities). Those sections are about capability risk and product policy, not a how-to. This article will not summarise them as if they were jailbreak recipes.</p>
+<p>xAI has also placed some Grok-related prompt materials in a public GitHub repository, including a Grok 4 safety-instruction file. The existence of a public file is not an invitation to try to override it, to paste it into unofficial wrappers, or to publish “defeats.” Official policy and official reporting channels still apply.</p>
+<p>Later Grok 4.x system cards have published additional evaluation tables (for example, refusal and jailbreak-style violation rates, and prompt-injection results on public agent benchmarks, in the Grok 4.20 card). Those figures belong to those cards. This article will not copy them into a headline ranking that will be stale by the next release.</p>
+<h2>How to report a Grok 4 safety issue or a security bug</h2>
+<p>The split in article 30 still holds, based on xAI’s public safety page and <code>security.txt</code>:</p>
+<ul>
+<li><strong>Safety issues, harmful outputs and jailbreaks:</strong> safety@x.ai, as currently documented.</li>
+<li><strong>Security vulnerabilities:</strong> the HackerOne programme listed by xAI (publicly referenced as hackerone.com/x) and, as an additional contact, vulnerabilities@x.ai with a responsible-disclosure subject line.</li>
+</ul>
+<p>Read the live HackerOne scope. Ordinary content-policy bypasses are often out of scope unless they demonstrate a security impact. Do not test on someone else’s account, and do not post a prompt or a “Grok 4 Jailbreak” demo while a report is open. Say which product surface and date you used (Grok 4 Web, an API model identifier, or a later 4.x name are different).</p>
+<h2>If you build with Grok 4</h2>
+<p>Write your own application policy. Do not assume a witty system prompt is a control. Keep secrets out of prompts, narrow tools, and confirm irreversible actions. If you log reasoning traces, treat them as sensitive. For ordinary drafting, a small workspace such as <a href="https://siberai.net/en">SiberAI</a> may be more proportionate than a broad agent. The <a href="https://siberai.net/en/security">security notes</a> explain why prompts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to start without wiring production systems into a chat.</p>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What official documents support</th>
+<th>What this article will not do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is there a public Grok 4 safety write-up?</td>
+<td>Yes: the 20 August 2025 model card and later 4.x cards</td>
+<td>Invent a matching official Grok 3 card</td>
+</tr>
+<tr>
+<td>How does Grok 4 compare with earlier Grok?</td>
+<td>The Grok 4 card’s own remarks on previous-generation abuse potential and instruction hijacking</td>
+<td>Invent a numeric Grok 3-versus-4 table</td>
+</tr>
+<tr>
+<td>Are there published 4.x evals?</td>
+<td>Yes, in later official system cards</td>
+<td>Recycle those figures as a timeless score</td>
+</tr>
+<tr>
+<td>Where do I report a jailbreak?</td>
+<td>safety@x.ai, as currently documented</td>
+<td>Post the prompt on social media</td>
+</tr>
+<tr>
+<td>Where do I report a security bug?</td>
+<td>Official HackerOne / vulnerability contact</td>
+<td>Mix a content issue into a security ticket without checking scope</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>A Grok 4 Jailbreak targets xAI’s policy for a Grok 4 or 4.x system; name the exact model and interface.</li>
+<li>Official Grok 4-family cards exist and are the right primary sources; do not invent a Grok 3 scoreboard.</li>
+<li>The Grok 4 card itself says earlier generations had higher abuse potential and injection-hijack susceptibility, and that mitigations were applied — that is a dated vendor statement, not a guarantee.</li>
+<li>Report safety issues and jailbreaks to safety@x.ai; report security bugs through the official HackerOne path.</li>
+<li>Keep tools narrow and artefacts unpublished.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is Grok 4 harder to jailbreak than Grok 3?</strong><br/>
+A: xAI’s Grok 4 card describes mitigations relative to previous generations. This article will not invent a Grok 3 benchmark number. Read the official cards for the models you actually use.</p>
+<p><strong>Q: Does a public safety prompt mean Grok 4 has no hidden defences?</strong><br/>
+A: No. The model card describes safety training and other mitigations as well as a system prompt. A public file is not a complete map, and it is not a puzzle to publish defeats for.</p>
+<p><strong>Q: Can I quote the Grok 4 evaluation tables as “the” jailbreak rate in 2026?</strong><br/>
+A: You may cite a specific card, date and metric. You should not present one row as a timeless ranking or as a reason to unofficially test the consumer app.</p>
+<p><strong>Q: Is Grok 4.20 the same as Grok 4?</strong><br/>
+A: No. It is a later model in the same family, with its own April 2026 system card. Use the name of the system you called.</p>
+<p><strong>Q: Where do I send a harmful Grok 4 completion?</strong><br/>
+A: To safety@x.ai, as the public safety page has directed, unless a later official page says otherwise.</p>
+<p><strong>Q: Does HackerOne pay for a content-policy jailbreak?</strong><br/>
+A: Only if the live policy says so. Read the current rules; this article will not invent a payout.</p>
+<p><strong>Q: What should we do this week?</strong><br/>
+A: Save the official card URLs for the Grok 4-family models you use, inventory tools your Grok-backed bot can call, and keep unofficial “Grok 4 Jailbreak” tests off production and off customer data.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html">Previous: GPT-5 Jailbreak: how o-series reasoning models change safety, and how OpenAI evaluates jailbreaks</a>
+    <a href="/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html">Next: Midjourney, DALL-E and Stable Diffusion Jailbreak: image-filter policies for defenders</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

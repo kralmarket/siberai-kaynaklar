@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident response checklist: the first 24 hours without making the damage worse — SiberAI Kaynaklar</title>
+  <meta name="description" content="When you suspect a security incident, the first day is about deciding that it is an incident, containing it without destroying evidence, preserving a…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Incident response checklist: the first 24 hours without making the damage worse — SiberAI Kaynaklar">
+  <meta property="og:description" content="When you suspect a security incident, the first day is about deciding that it is an incident, containing it without destroying evidence, preserving a…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Incident response checklist: the first 24 hours without making the damage worse — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="When you suspect a security incident, the first day is about deciding that it is an incident, containing it without destroying evidence, preserving a…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Incident response checklist: the first 24 hours without making the damage worse",
+      "description": "When you suspect a security incident, the first day is about deciding that it is an incident, containing it without destroying evidence, preserving a…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/08-incident-response.tr.html">Olay müdahalesi kontrol listesi: zararı büyütmeden ilk 24 saat</a></p>
+    <h1>Incident response checklist: the first 24 hours without making the damage worse</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> When you suspect a security incident, the first day is about deciding that it is an incident, containing it without destroying evidence, preserving a timeline, and telling the people who must be told. You do not “clean the server and see if it happens again.” This checklist is for small teams and on-call engineers who do not have a dedicated response squad sitting next to them. It is not a forensics textbook and it is not permission to investigate systems you do not operate.</p>
+<h2>Decide, name, and stop improvising</h2>
+<p>An <strong>incident</strong> is a suspected or confirmed compromise, abuse, or data exposure that needs a coordinated response. A single failed login is usually not an incident. A successful login from an impossible location, a ransomware note, a public dump that looks like yours, or a payment-channel change you cannot explain, is.</p>
+<p>As soon as you think the word, do three things:</p>
+<ol>
+<li><strong>Say it out loud to the agreed owner</strong> (security lead, on-call manager, or the person named in your plan). A silent investigation by one engineer is how facts get lost.</li>
+<li><strong>Open a dedicated incident record</strong> with a start time in a timezone everyone will use (write the zone, not only a local clock).</li>
+<li><strong>Stop casual fixes</strong> — no package upgrades “while we look,” no log wipes, no production restarts “to clear it” — until someone has decided what evidence you must keep.</li>
+</ol>
+<p>If you have no written plan, this article can be a temporary spine. After the event, write a real plan of your own.</p>
+<h2>The first 24 hours, in order</h2>
+<h3>Hours 0–1: safety, scope, and a single coordinator</h3>
+<ul>
+<li>If people or safety systems could be at risk, that comes before any IT concern.</li>
+<li>Appoint one coordinator who decides the next step and one scribe who writes time, action, and result. Everyone else reports to them; nobody “just SSHs in to have a look.”</li>
+<li>Capture the first facts without expanding access: alerts, a screenshot of a ransom note, the ticket that started the day, the account that looks wrong.</li>
+<li>Form a working hypothesis in one sentence (“we think a stolen session was used on the billing host after 14:10 Europe/Istanbul”) and label it as a hypothesis.</li>
+</ul>
+<h3>Hours 1–4: contain without pretending you are done</h3>
+<p>Containment means reducing the attacker’s ability to continue, while keeping enough evidence to learn what happened.</p>
+<p>Typical, reversible moves — chosen by the coordinator, not improvised on five machines at once:</p>
+<ul>
+<li>Disable or reset the obviously abused account and revoke sessions, after recording what those sessions were doing.</li>
+<li>Isolate a host from the network at the switch or cloud security group if it is still talking in a way you cannot explain. Prefer isolation over an immediate reinstall.</li>
+<li>Rotate secrets that may have been exposed (API keys, tokens, service passwords), and write down <em>which</em> ones and <em>when</em>.</li>
+<li>Block a clearly malicious destination at the edge if you have reliable indicators, and record the rule.</li>
+</ul>
+<p>Do not format disks, do not power-cycle everything, and do not pay a ransom under panic. Legal and leadership decisions belong to the people named for them.</p>
+<h3>Hours 4–12: preserve evidence and widen the picture carefully</h3>
+<ul>
+<li>Snapshot affected virtual machines and preserve relevant logs <em>before</em> you start heavy remediation. Note where the copies live and who can read them.</li>
+<li>Collect time-synchronised logs: authentication, VPN, cloud audit, mail, and application request ids around the suspected window.</li>
+<li>Check the same indicators on neighbouring systems that share credentials or a trust relationship. This is still containment, not a fishing expedition through the whole company.</li>
+<li>If personal data may have left, loop in whoever owns privacy and legal obligations <em>before</em> you draft a public sentence.</li>
+</ul>
+<h3>Hours 12–24: a stable story and a lived-with containment</h3>
+<p>By the end of the first day you should be able to tell leadership:</p>
+<ul>
+<li>What you think happened, in plain language, with confidence labelled.</li>
+<li>What is contained and what is not.</li>
+<li>What evidence you kept and where.</li>
+<li>Who has been told, and who will be told next (customers, regulators, a processor) according to your obligations — not according to social media.</li>
+<li>What will happen on day two: deeper analysis, rebuild, or both.</li>
+</ul>
+<p>If you cannot tell that story, you are still in hour four, even if the clock says otherwise. That is all right; do not invent certainty.</p>
+<h2>A compact role map</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>First-day job</th>
+<th>Common mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coordinator</td>
+<td>Orders the next reversible step</td>
+<td>Doing all the technical work alone</td>
+</tr>
+<tr>
+<td>Scribe</td>
+<td>Timeline with timezone</td>
+<td>Updating a group chat instead of a record</td>
+</tr>
+<tr>
+<td>Technical lead</td>
+<td>Isolation, snapshots, key rotation</td>
+<td>“Cleaning” a host before a copy exists</td>
+</tr>
+<tr>
+<td>Communications</td>
+<td>Internal holding statement, then official notices</td>
+<td>Casual tweets or unofficial blogs</td>
+</tr>
+<tr>
+<td>Legal / privacy (when in play)</td>
+<td>Duty to notify, contracts, law enforcement contact</td>
+<td>Being invited only after a public post</td>
+</tr>
+</tbody>
+</table>
+<p>Small teams double-hat. The hats still need names.</p>
+<h2>What not to do</h2>
+<ul>
+<li>Do not run unverified “cleaner” tools from a forum on a production host.</li>
+<li>Do not share dumps, keys, or customer lists in a public chat or with an unofficial helper.</li>
+<li>Do not confront a suspected insider alone or turn the event into a public accusation.</li>
+<li>Do not restore from backup onto the same still-connected, still-compromised path without a plan.</li>
+<li>Do not promise “nothing was taken” until you have a basis for that sentence.</li>
+</ul>
+<p>If you need help writing a clear internal timeline, a short assistant session can turn scribe notes into a readable brief — after you have removed secrets and personal data. <a href="https://siberai.net/en">SiberAI</a> is a writing tool, not an incident commander. Keep raw logs and keys out of the prompt; the <a href="https://siberai.net/en/security">security notes</a> exist for that reason. The <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is only relevant if you already use a workspace for drafting notices.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Naming the incident and appointing a coordinator is already a control.</li>
+<li>Contain first with reversible steps; do not destroy the only copy of the truth.</li>
+<li>Write a timeline in an explicit timezone from the first hour.</li>
+<li>Tell the people who have a duty to know; do not narrate on social media.</li>
+<li>The first day’s product is a stable story and lived-with containment, not a heroic rebuild.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: We are not sure it is an incident. Should we still open a record?</strong><br/>
+A: Yes, as a suspected incident. You can close it later with a note. A record started at hour two is harder than one started at minute ten.</p>
+<p><strong>Q: Should we pull the power cable?</strong><br/>
+A: Only when that is the agreed way to protect safety or to freeze a very small, well-understood system. On modern servers, sudden power loss can also destroy volatile evidence and delay recovery. Prefer planned isolation.</p>
+<p><strong>Q: When do we tell customers?</strong><br/>
+A: When your legal and privacy owners say the duty has been met or that transparency is required — with facts you can stand behind. That may be inside the first day or later; do not freelance a public post.</p>
+<p><strong>Q: Can we use the same admin account we always use to investigate?</strong><br/>
+A: Prefer a dedicated, logged response path. A compromised admin channel can lie to you. At minimum, record which identity did what.</p>
+<p><strong>Q: What if the attacker is still in the chat with us?</strong><br/>
+A: Move coordination to a channel you have reason to trust, assume the old one is readable, and do not share your next containment step there.</p>
+<p><strong>Q: Do we need law enforcement on day one?</strong><br/>
+A: It depends on the event and on local rules (ransomware, extortion, certain data types). That is a coordinator-plus-legal decision, not a solo engineer decision.</p>
+<p><strong>Q: When is the first day over?</strong><br/>
+A: When containment is holding, evidence is stored, and the next day’s work is written down. The clock is a guide, not a finish line.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/07-phishing-recognition.en.html">Previous: How to recognize phishing: a practical checklist for people and teams</a>
+    <a href="/siberai-kaynaklar/guides/09-linux-hardening.en.html">Next: Linux hardening for a single server: a practical baseline you can actually maintain</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

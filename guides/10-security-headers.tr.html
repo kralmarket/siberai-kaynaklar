@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hâlâ işe yarayan HTTP güvenlik başlıkları: savunmacı bir yapılandırma rehberi — SiberAI Kaynaklar</title>
+  <meta name="description" content="Güvenlik başlıkları, tarayıcının sitenize zaten ulaştıktan sonra uyabileceği yönergelerdir. Bozuk bir erişim denetimini onarmazlar ama bir betik…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hâlâ işe yarayan HTTP güvenlik başlıkları: savunmacı bir yapılandırma rehberi — SiberAI Kaynaklar">
+  <meta property="og:description" content="Güvenlik başlıkları, tarayıcının sitenize zaten ulaştıktan sonra uyabileceği yönergelerdir. Bozuk bir erişim denetimini onarmazlar ama bir betik…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hâlâ işe yarayan HTTP güvenlik başlıkları: savunmacı bir yapılandırma rehberi — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Güvenlik başlıkları, tarayıcının sitenize zaten ulaştıktan sonra uyabileceği yönergelerdir. Bozuk bir erişim denetimini onarmazlar ama bir betik…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Hâlâ işe yarayan HTTP güvenlik başlıkları: savunmacı bir yapılandırma rehberi",
+      "description": "Güvenlik başlıkları, tarayıcının sitenize zaten ulaştıktan sonra uyabileceği yönergelerdir. Bozuk bir erişim denetimini onarmazlar ama bir betik…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/10-security-headers.en.html">HTTP security headers that still matter: a defender’s configuration guide</a></p>
+    <h1>Hâlâ işe yarayan HTTP güvenlik başlıkları: savunmacı bir yapılandırma rehberi</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Güvenlik başlıkları, tarayıcının sitenize zaten ulaştıktan sonra uyabileceği yönergelerdir. Bozuk bir erişim denetimini onarmazlar ama bir betik enjeksiyonunun, yanlış bir çerçeveye tıklamanın veya kazara bir protokol düşürmenin zararını küçültebilirler. Bu rehber 2026 için pratik bir seti kapsar: HSTS ile HTTPS, düşünülmüş bir Content-Security-Policy, çerçeve kontrolleri, bir referrer politikası ve birkaç yoldaş — ayrıca bunları kendi ön yüzünüzü bozmadan nasıl yayımlayacağınız. Onları işlettiğiniz sistemlerde yapılandırın; başkasının sitesini yoklamak için kullanmayın.</p>
+<h2>Bir başlık ne yapabilir, ne yapamaz</h2>
+<p>Bir yanıt başlığı <em>bu</em> yanıt ve bazen sonraki ziyaretler hakkında bir sözdür. Seyirci tarayıcıdır. Bir tarayıcı, bir yerel uygulama veya huysuz bir entegrasyon aynı başlığı yok sayabilir. Başlıkları doğru yazılmış bir uygulamanın çevresindeki bir katman olarak görün, uygulamanın vicdanı olarak değil.</p>
+<p>Politika eklemeden önce siteyi geçerli bir sertifikayla HTTPS üzerinden sunun ve güvensiz istekleri yönlendirin. İşe yarar başlıkların çoğu, kullanıcının benzer görünen bir kopyada değil, gerçek kökende indiğini varsayar.</p>
+<p>Yapılandırmayı bir değişiklik kaydına bağlayın: hangi başlık, hangi ortam, kim onayladı, ne zaman gözden geçirilecek. Başlıklar sessizce kaybolur; kayıtsız bir “bir ara ekledik” cümlesi altı ay sonra bir olay incelemesinde yetmez.</p>
+<h2>Pratik bir set, birer birer</h2>
+<h3>HTTPS ve HTTP Strict Transport Security (HSTS)</h3>
+<p>HSTS, destekleyen bir tarayıcıya seçtiğiniz bir süre boyunca HTTPS kullanmasını ve isteğe bağlı olarak alt alanları da katmasını söyler. Kontrol ettiğiniz bir önizleme hostunda kısa bir <code>max-age</code> ile başlayın, meşru hiçbir şeyin hâlâ düz HTTP’ye ihtiyaç duymadığını doğrulayın, sonra süreyi yükseltin. Ön yükleme ancak kaldırmanın yavaş olduğunu ve her alt alanın hazır olması gerektiğini anladığınızda isteyin. Yanlış bir HSTS politikası, kapsamayı düşünmediğiniz bir iç ağı kullanıcıya kapatabilir.</p>
+<h3>Content-Security-Policy (CSP)</h3>
+<p>CSP betiklerin, stillerin, görsellerin ve çerçevelerin nereden gelebileceğini kısıtlar ve ön yüzü buna göre tasarlarsanız tehlikeli satır içi kalıpları kapatabilir. İşe yarar bir CSP, yalnızca rapor döneminden doğar: ihlalleri toplarsınız, ayarlarsınız, zorunlu kılarsınız.</p>
+<p>Her satır içi betiğe ve her <code>https:</code> hostuna izin veren “kolay” politikalardan kaçının; katı görünürler ve az iş yaparlar. Şablonları değiştirebiliyorsanız nonce veya karma tabanlı bir betik politikasını tercih edin. Üçüncü taraf bir bileşen geniş bir istisna olmadan çalışmıyorsa, tüm sitede delik açmak yerine o bileşeni ayrı bir sayfaya veya kökene yalıtın.</p>
+<h3>Çerçeve kontrolleri</h3>
+<p><code>X-Frame-Options</code> ve CSP <code>frame-ancestors</code> yönergesi sayfalarınızı kimin gömebileceğini sınırlar. Gömme bir ürün gereksinimi değilse bunları kullanın; öyleyse yalnızca tasarladığınız kökene izin verin. Bu, tıklama hilesi tarzı numaralara karşı en yalın savunmalardan biridir.</p>
+<h3>Referrer-Policy</h3>
+<p>Tarayıcılar önceki URL’yi sonraki siteye gönderebilir. Temkinli bir politika (örneğin tam yönlendireni yalnızca aynı kökende, düşürmelerde ve çapraz köken isteklerde ise soyulmuş birini veya hiçbirini göndermek) sorgu dizgilerindeki kazara jeton sızıntısını azaltır. Gerçekten ihtiyacınız olan analitiğin, sözleşmeyle alması gerekeni — her iç yolu değil — almaya devam ettiğini kontrol edin.</p>
+<h3>Genellikle masrafını çıkaran diğer yoldaşlar</h3>
+<ul>
+<li><strong>X-Content-Type-Options: nosniff</strong> bazı yanıtlarda içerik türü tahminini azaltır.</li>
+<li><strong>Permissions-Policy</strong> (Feature-Policy’nin devamı) sayfanın ihtiyaç duymadığı kamera, mikrofon ve benzeri yetenekleri kapatabilir.</li>
+<li><strong>Çapraz köken açıcı ve kaynak politikaları</strong>, güvenilmeyen pencerelerle bir tarama bağlamını paylaşmaması gereken uygulamalar çalıştırıyorsanız dikkatli bir bakışı hak eder. Bir test turuyla ekleyin; entegrasyonları şaşırtabilirler.</li>
+<li><strong>Cache-Control</strong>, özel veri içeren yanıtlarda paylaşılan bir önbelleğin kullanıcının sayfasını tutmasını davet etmemelidir.</li>
+</ul>
+<p>Çerezler “liste olsun diye başlık” değildir ama aynı incelemeye girer: <code>Secure</code>, JavaScript’in değere ihtiyacı yoksa <code>HttpOnly</code>, ve açıklayabileceğiniz bir <code>SameSite</code> seçimi.</p>
+<h2>Bir yayımlama tablosu</h2>
+<table>
+<thead>
+<tr>
+<th>Başlık veya politika</th>
+<th>İyi ilk adım</th>
+<th>Acele edilirse tipik kırılma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTPS + yönlendirme</td>
+<td>Bunu diğerlerinden önce yapın</td>
+<td>Varlıklar hâlâ HTTP üzerinden yükleniyorsa karışık içerik uyarıları</td>
+</tr>
+<tr>
+<td>HSTS, kısa max-age</td>
+<td>Önizleme, sonra üretim, sonra daha uzun süre</td>
+<td>Gözden kaçmış yalnızca HTTP’li bir alt alan veya bir iç ad</td>
+</tr>
+<tr>
+<td>Yalnızca rapor CSP</td>
+<td>Bir haftalık rapor, sonra sıkı bir betik politikasını zorunlu kılın</td>
+<td>Engellenmiş bir ödeme bileşeni veya bir yönetici teması</td>
+</tr>
+<tr>
+<td>frame-ancestors / X-Frame-Options</td>
+<td>Reddedin veya bilinen portallara izin verin</td>
+<td>Sizi meşru olarak gömen bir iş ortağı panosu</td>
+</tr>
+<tr>
+<td>Referrer-Policy</td>
+<td>Temkinli varsayılan, sonra istisnalar</td>
+<td>Bir satıcıya söz verdiğiniz pazarlama atıfı</td>
+</tr>
+<tr>
+<td>Çerez bayrakları</td>
+<td>Oturum çerezlerinde Secure + HttpOnly</td>
+<td>Oturum çerezini JavaScript’te okuyan bir ön yüz</td>
+</tr>
+</tbody>
+</table>
+<p>Önizleme ile üretim arasındaki farkı da yazın. Birçok ekip başlıkları yalnızca CDN’de üretime ekler ve önizleme farklı bir yol kullanır; o zaman “önizlemede denedik” cümlesi gerçek bir prova olmaz. Aynı başlıkların önizlemede de, mümkünse aynı mekanizma ile, göründüğünü doğrulayın. Bir tarayıcı eklentisi veya kişisel bir güvenlik uzantısı, sizin politikanızı değil kendi süzgecinizi gösteriyor olabilir; doğrulamayı gizli pencerede, güncel bir tarayıcıda ve ikinci bir meslektaşın tarayıcısında bir kez daha tekrarlayın.</p>
+<h2>Bunu cuma kesintisi olmadan nasıl yayımlarsınız</h2>
+<ol>
+<li>İşlettiğiniz üretim hostundaki yanıt başlıklarını, bir üçüncü tarafı şaşırtarak değil, bir önizleme kontrolünden veya resmi bir iç taramadan envantere alın.</li>
+<li>Önizlemede bir politika ekleyin. Oturum açma, ödeme, dosya yükleme ve yönetici temasını tıklayarak geçin.</li>
+<li>CSP için yalnızca rapor dönemine zaman ayırın. Cuma öğleden sonra zorunlu kıldığınız bir politika, pazartesi belirsiz bir sayfada kırılır.</li>
+<li>İstisnaları bir sahiple ve bir gözden geçirme tarihiyle belgeleyin. Kalıcı <code>unsafe-inline</code> bir ayar değil, bir borçtur.</li>
+<li>Her ön yüz sürümünden sonra yeniden kontrol edin; yeni bir analitik etiketi yaygın bir CSP gerilemesidir.</li>
+</ol>
+<p>MDN’den, çerçevenizden ve OWASP’ın başlık kopya kâğıtlarından resmi belgeler, rastgele bir özetten daha iyi başvurudur. Güncel metni tercih edin; 2016 öğüdü eski başlıkları önerir ve yenilerini kaçırır.</p>
+<p>Bir değişiklik kaydı taslağı yazarken yalnızca başlık adını değil, azalttığınız kullanıcıya görünür riski anlatın. <a href="https://siberai.net/tr">SiberAI</a> bir önizleme raporunu ön yüz ekibi için kısa bir nota çevirmenize yardım edebilir. Kullanıcı URL’leri veya jetonlar içeriyorlarsa tam üretim CSP ihlal raporlarını yapıştırmayın; önce kırpın, <a href="https://siberai.net/tr/security">güvenlik notlarının</a> önereceği gibi. Yalnızca kaydı düzenlemek için bir çalışma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Başlıklar tarayıcı tarafındaki zararı küçültür; yetkilendirmenin veya yamanın yerini tutmaz.</li>
+<li>HTTPS ve dikkatli bir HSTS politikası temeldir.</li>
+<li>CSP, tasarlanıp önce yalnızca rapor olarak izlendiğinde değerlidir.</li>
+<li>Kontrolleri birer birer yayımlayın ve her istisnaya bir sahip verin.</li>
+<li>Ön yüz değişikliklerinden sonra yeniden kontrol edin; başlıklar sessizce bozulur.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Kusursuz bir CSP tüm siteler arası betik çalıştırmayı durdurur mu?</strong><br/>
+C: Hayır. Özellikle geniş satır içi istisnaları kaldırırsanız birçok enjeksiyon sınıfını çok daha zor kılabilir. Uygulama yine çıktıyı kodlamalı ve veriyi veri olarak ele almalıdır.</p>
+<p><strong>S: Hâlâ X-XSS-Protection göndermeli miyiz?</strong><br/>
+C: Modern yol gösterim genellikle buna bel bağlamamayı öğütler; bazı tarayıcılar XSS denetçisini kaldırmıştır. Bunun yerine CSP ve güvenli işlemlere yatırım yapın.</p>
+<p><strong>S: Content-Security-Policy yasa ile zorunlu mudur?</strong><br/>
+C: Gereksinimler sektöre ve sözleşmeye göre değişir. Hiçbir yasa CSP’yi adlandırmasa bile kamuya açık bir web uygulaması için makul bir kontroldür. Neyi belgelemeniz gerektiğini uyum sahiplerinizle konuşun.</p>
+<p><strong>S: Başka bir şirketin başlık setini kopyalayabilir miyim?</strong><br/>
+C: Kamuya açık öğüdü okuyabilirsiniz ama onların bileşen listesi sizinki değildir. Kopyalanmış bir CSP sitenizi bozar veya işe yaramaz.</p>
+<p><strong>S: Başlıklar nerede ayarlanmalı — uygulama, ters vekil veya CDN?</strong><br/>
+C: Bir yer yetkili olmalı, diğerleri onu sessizce geçersiz kılmamalıdır. Birçok ekip bunları ters vekilde veya CDN’de ayarlar ve kaybolurlarsa başarısız olan bir test tutar.</p>
+<p><strong>S: Yalnızca JSON konuşan API’ler ne olacak?</strong><br/>
+C: Tarayıcıya dönük belge siteleri yine başlık ister. Saf bir API için CORS’u bilinçli bir izin listesi, önbellek politikası ve bir tarayıcı istemcisi varken yönlendirenlerde jeton sızdırmamak önemlidir.</p>
+<p><strong>S: Başkalarının sitelerini taramadan nasıl denerim?</strong><br/>
+C: Önizleme kökeninizi, laboratuvarınızı veya yerel bir sunucuyu kullanın. Tarayıcıdaki geliştirici araçları hangi politikanın hangi kaynağı engellediğini gösterir.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/09-linux-hardening.tr.html">Önceki: Tek bir sunucu için Linux sıkılaştırma: gerçekten sürdürebileceğiniz pratik bir taban</a>
+    <a href="/siberai-kaynaklar/guides/11-bug-bounty-disclosure.tr.html">Sonraki: Hata ödülü yöntemi ve sorumlu açıklama: kapsamda kalın, net bildirin, kurallara uyun</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

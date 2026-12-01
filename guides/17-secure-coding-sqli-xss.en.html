@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure coding for defenders: preventing SQL injection and XSS with the actual fixes — SiberAI Kaynaklar</title>
+  <meta name="description" content="Two web bug classes still dominate beginner lessons: mixing untrusted data into SQL, and mixing untrusted data into HTML. The fixes are not “filters you add…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Secure coding for defenders: preventing SQL injection and XSS with the actual fixes — SiberAI Kaynaklar">
+  <meta property="og:description" content="Two web bug classes still dominate beginner lessons: mixing untrusted data into SQL, and mixing untrusted data into HTML. The fixes are not “filters you add…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Secure coding for defenders: preventing SQL injection and XSS with the actual fixes — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Two web bug classes still dominate beginner lessons: mixing untrusted data into SQL, and mixing untrusted data into HTML. The fixes are not “filters you add…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Secure coding for defenders: preventing SQL injection and XSS with the actual fixes",
+      "description": "Two web bug classes still dominate beginner lessons: mixing untrusted data into SQL, and mixing untrusted data into HTML. The fixes are not “filters you add…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.tr.html">Savunmacılar için güvenli kodlama: SQL enjeksiyonu ve XSS’i gerçek düzeltmelerle önlemek</a></p>
+    <h1>Secure coding for defenders: preventing SQL injection and XSS with the actual fixes</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Two web bug classes still dominate beginner lessons: mixing untrusted data into SQL, and mixing untrusted data into HTML. The fixes are not “filters you add later.” They are parameterized queries (or an equivalent safe API) for the database, and context-aware encoding or a safe template engine for the page. This article shows what those fixes look like in ordinary code. It does not include exploit strings, attack payloads, or bypass tricks.</p>
+<h2>The rule that replaces a dozen myths</h2>
+<p>Untrusted data — anything from a form, a query string, a header, a file, or another service — must not be copied into a command or a document as if it were code you wrote. SQL is a command. HTML, and sometimes JavaScript or CSS, is a document with structure. The safe pattern is: keep the data in a <em>parameter</em> or a <em>text node</em>, and let a well-tested library apply the right encoding for that context.</p>
+<p>Input “sanitising” that tries to delete suspicious characters is a weaker backup, not the primary control. Character sets, encodings and new syntax will surprise you. Frameworks already solved the common cases; your job is to use them, and to notice the places you went around them.</p>
+<h2>SQL: the fix is a parameter, not a string</h2>
+<p>The fragile pattern is building a statement with string formatting or concatenation, then sending that whole string to the database. Even a value you “trust today” can become untrusted after a feature change.</p>
+<p>The standard fix is a parameterized query (prepared statement). The SQL text contains a placeholder; the value travels separately. A Python example with a common driver style:</p>
+<pre><code class="language-python"># Authorized application code: the value never becomes part of the SQL text.
+email = request.form.get("email", "")
+cur.execute(
+    "SELECT id, name FROM accounts WHERE email = %s",
+    (email,),
+)
+row = cur.fetchone()
+</code></pre>
+<p>In other languages the names change (<code>?</code>, named parameters, or a query builder) and the idea does not. Use the official API of your driver or ORM. A second related fix is to avoid dynamic table or column names from user input; if a sort field must be chosen, map it through an allow-list of identifiers <em>you</em> defined, never by pasting a request field into the statement.</p>
+<p>For changes (INSERT, UPDATE, DELETE) the same rule holds. For administrative tools, wrap the operation in authorization checks: being able to run a parameterised query is not the same as being allowed to change that row.</p>
+<h2>XSS: the fix is encoding in the right context</h2>
+<p>Cross-site scripting happens when untrusted text is interpreted as HTML or script in a browser. The usual fix on the server is to emit text through a template engine with auto-escaping enabled, or to encode explicitly for HTML body text.</p>
+<p>A template-style fix (many engines have an equivalent; keep auto-escape on):</p>
+<pre><code class="language-html">&lt;!-- Safe default: the engine encodes the comment as text, not as markup. --&gt;
+&lt;article&gt;
+  &lt;h2&gt;{{ post.title }}&lt;/h2&gt;
+  &lt;p&gt;{{ comment.body }}&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+<p>If you must build a fragment in code, encode for that context with a standard library, not with an ad-hoc replace:</p>
+<pre><code class="language-python">from html import escape
+
+def render_comment(body: str) -&gt; str:
+    # HTML body context. Different contexts (attributes, URLs, JS) need different encoders.
+    return f"&lt;p&gt;{escape(body, quote=True)}&lt;/p&gt;"
+</code></pre>
+<p>Three extra rules matter in practice:</p>
+<ol>
+<li><strong>Do not turn escape off</strong> to “make rich text work,” unless you have a documented HTML sanitiser and a reason. Prefer Markdown or a tightly constrained editor, sanitised on the server.</li>
+<li><strong>Attributes and URLs are different contexts.</strong> A value that is safe in a paragraph may not be safe in <code>href</code> or in an inline event handler. Prefer not to put untrusted data in those places; if you must, use a library that encodes for that context, and allow-list URL schemes (<code>https</code> only, for example).</li>
+<li><strong>A Content-Security-Policy</strong> (see the security-headers article in this series) reduces the damage if a bug slips through. It does not replace encoding.</li>
+</ol>
+<p>Cookie flags (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>) and a careful CORS policy help after the fact. They are complements.</p>
+<h2>A comparison you can put in a review</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Fragile habit</th>
+<th>Fix to require in review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Look up a row by a form field</td>
+<td>Concatenate the field into SQL</td>
+<td>Parameter or ORM filter; no dynamic identifiers</td>
+</tr>
+<tr>
+<td>Show a user comment on a page</td>
+<td>Insert the string into HTML</td>
+<td>Auto-escaped template or <code>html.escape</code> (or equivalent)</td>
+</tr>
+<tr>
+<td>Optional sort or table name</td>
+<td>Paste the request into the statement</td>
+<td>Server-side allow-list of known names</td>
+</tr>
+<tr>
+<td>Rich text in a comment</td>
+<td>Disable escaping</td>
+<td>Sanitiser you chose, plus CSP</td>
+</tr>
+<tr>
+<td>Admin “run a report” box</td>
+<td>Accept a fragment of SQL</td>
+<td>Fixed queries, parameters only</td>
+</tr>
+</tbody>
+</table>
+<h2>How to practise legally</h2>
+<p>Write a small application you own, add tests that the <em>safe</em> API is used, and use an official guided lab or a deliberately vulnerable application on a machine you control if you want to see the contrast. Do not test other people’s sites. Do not collect payload lists “for later.” If you work on a product, a code-review checklist and a linter or static rule that forbids string-built SQL will catch more than a late manual test.</p>
+<p>When you write that checklist, keep production queries and customer data out of casual chat. <a href="https://siberai.net/en">SiberAI</a> can help you phrase a short standard for the team. The <a href="https://siberai.net/en/security">security notes</a> are why snippets should be fictional, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Untrusted data is not source code; keep it in parameters and text nodes.</li>
+<li>The SQL fix is a parameterized query or a safe query builder, plus allow-lists for identifiers.</li>
+<li>The XSS fix is context-aware encoding or a safe template, with CSP as defence in depth.</li>
+<li>Reviews should reject string-built SQL and “just this once” disabled escaping.</li>
+<li>Practise on applications you own or on official labs, never on a foreign site.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is an ORM automatically safe?</strong><br/>
+A: It is safe when you use its parameterised API. It is not safe if you pass a concatenated fragment into a raw-SQL helper. Read that helper’s documentation.</p>
+<p><strong>Q: Can I “just escape quotes” in SQL?</strong><br/>
+A: No. That is the old, brittle approach. Use the driver’s parameters.</p>
+<p><strong>Q: What about stored procedures?</strong><br/>
+A: They help only if the procedure itself uses parameters and does not concatenate inside the procedure body. The same rule applies one layer down.</p>
+<p><strong>Q: Does a web application firewall replace these fixes?</strong><br/>
+A: No. A WAF can be a useful net. Encoding and parameters are the fix in the product.</p>
+<p><strong>Q: How do I handle search boxes that need fuzzy matching?</strong><br/>
+A: Still use parameters. Build any wildcard characters in application code according to your database’s rules, then pass the completed pattern as a value, not as SQL text.</p>
+<p><strong>Q: Are these the only injection classes?</strong><br/>
+A: No. Command injection, LDAP, and template injection follow the same idea: do not paste untrusted strings into an interpreter. The two classes here are the ones most teams meet first.</p>
+<p><strong>Q: What should a reviewer ask on a pull request?</strong><br/>
+A: “Where does this value come from, and which API keeps it from becoming syntax?” If the answer is a format string, the review is not done.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html">Previous: Wireshark traffic analysis for beginners: authorized captures, filters and what to look for</a>
+    <a href="/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html">Next: MFA, passkeys and account takeover prevention: a practical defence for 2026</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

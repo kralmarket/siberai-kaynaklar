@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP security headers that still matter: a defender’s configuration guide — SiberAI Kaynaklar</title>
+  <meta name="description" content="Security headers are instructions a browser can follow after it already reached your site. They will not fix a broken access check, but they can shrink the…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HTTP security headers that still matter: a defender’s configuration guide — SiberAI Kaynaklar">
+  <meta property="og:description" content="Security headers are instructions a browser can follow after it already reached your site. They will not fix a broken access check, but they can shrink the…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HTTP security headers that still matter: a defender’s configuration guide — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Security headers are instructions a browser can follow after it already reached your site. They will not fix a broken access check, but they can shrink the…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "HTTP security headers that still matter: a defender’s configuration guide",
+      "description": "Security headers are instructions a browser can follow after it already reached your site. They will not fix a broken access check, but they can shrink the…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/10-security-headers.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/10-security-headers.tr.html">Hâlâ işe yarayan HTTP güvenlik başlıkları: savunmacı bir yapılandırma rehberi</a></p>
+    <h1>HTTP security headers that still matter: a defender’s configuration guide</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Security headers are instructions a browser can follow after it already reached your site. They will not fix a broken access check, but they can shrink the damage of a script injection, a click on the wrong frame, or an accidental downgrade. This guide covers a practical set for 2026: HTTPS with HSTS, a considered Content-Security-Policy, frame controls, a referrer policy, and a few companions — plus how to roll them out without breaking your own front end. Configure them on systems you operate; do not use this as a way to probe someone else’s site.</p>
+<h2>What a header can and cannot do</h2>
+<p>A response header is a promise about <em>this</em> response and, sometimes, about future visits. The browser is the audience. A crawler, a native app, or a misbehaving integration may ignore the same header. Treat headers as a layer around a correctly written application, not as the application’s conscience.</p>
+<p>Before you add policy, serve the site over HTTPS with a valid certificate and redirect insecure requests. Most of the useful headers assume that the user landed on the real origin, not on a look-alike.</p>
+<h2>A practical set, one at a time</h2>
+<h3>HTTPS and HTTP Strict Transport Security (HSTS)</h3>
+<p>HSTS tells a supporting browser to use HTTPS for a period you choose, and optionally to include subdomains. Start with a short <code>max-age</code> on a staging host you control, confirm that nothing legitimate still needs plain HTTP, then raise the age. Only request preload when you understand that removal is slow and that every subdomain must be ready. A mistaken HSTS policy can lock users out of an intranet name you did not intend to cover.</p>
+<h3>Content-Security-Policy (CSP)</h3>
+<p>CSP restricts where scripts, styles, images and frames may come from, and can turn off dangerous inline patterns if you design the front end for it. A useful CSP is built from a report-only period: you collect violations, you adjust, you enforce.</p>
+<p>Avoid “easy” policies that allow every inline script and every <code>https:</code> host; they look strict and do little. Prefer nonce- or hash-based script policy when you can change the templates. If a third-party widget will not work without a wide exception, isolate that widget on a dedicated page or origin rather than punching a hole in the whole site.</p>
+<h3>Frame controls</h3>
+<p><code>X-Frame-Options</code> and the CSP <code>frame-ancestors</code> directive limit who may embed your pages. Use them unless embedding is a product requirement, in which case allow only the origins you intend. This is one of the simplest defences against click-jacking style tricks.</p>
+<h3>Referrer-Policy</h3>
+<p>Browsers may send the previous URL to the next site. A conservative policy (for example, sending a full referrer only on the same origin, and a stripped one or nothing on downgrades and cross-origin requests) reduces accidental token leaks in query strings. Check that analytics you truly need still receive what they are contractually supposed to receive — not every internal path.</p>
+<h3>Other companions that usually pay their way</h3>
+<ul>
+<li><strong>X-Content-Type-Options: nosniff</strong> reduces content-type guessing on some responses.</li>
+<li><strong>Permissions-Policy</strong> (the successor to Feature-Policy) can turn off camera, microphone and similar capabilities the page does not need.</li>
+<li><strong>Cross-Origin opener and resource policies</strong> are worth a careful look if you run applications that should not share a browsing context with untrusted windows. Add them with a test pass; they can surprise integrations.</li>
+<li><strong>Cache-Control</strong> on responses that contain private data should not invite a shared cache to keep a user’s page.</li>
+</ul>
+<p>Cookies are not “headers for the sake of a list,” but they belong in the same review: <code>Secure</code>, <code>HttpOnly</code> where JavaScript does not need the value, and a <code>SameSite</code> choice you can explain.</p>
+<h2>A rollout table</h2>
+<table>
+<thead>
+<tr>
+<th>Header or policy</th>
+<th>Good first move</th>
+<th>Typical breakage if rushed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTPS + redirect</td>
+<td>Do this before the rest</td>
+<td>Mixed-content warnings if assets still load over HTTP</td>
+</tr>
+<tr>
+<td>HSTS, short max-age</td>
+<td>Staging, then production, then a longer age</td>
+<td>An overlooked HTTP-only subdomain or an internal name</td>
+</tr>
+<tr>
+<td>CSP in report-only</td>
+<td>A week of reports, then enforce a tight script policy</td>
+<td>A blocked payment widget or an admin theme</td>
+</tr>
+<tr>
+<td>frame-ancestors / X-Frame-Options</td>
+<td>Deny or allow-list known portals</td>
+<td>A partner dashboard that legitimately embeds you</td>
+</tr>
+<tr>
+<td>Referrer-Policy</td>
+<td>Conservative default, then exceptions</td>
+<td>Marketing attribution you promised a vendor</td>
+</tr>
+<tr>
+<td>Cookie flags</td>
+<td>Secure + HttpOnly on session cookies</td>
+<td>A front-end that was reading the session cookie in JavaScript</td>
+</tr>
+</tbody>
+</table>
+<h2>How to ship this without a Friday outage</h2>
+<ol>
+<li>Inventory response headers on the production host <em>you</em> operate, from a staging check or an official internal scan, not by surprising a third party.</li>
+<li>Add one policy on staging. Click through login, payment, file upload, and the admin theme.</li>
+<li>For CSP, spend time in report-only. A policy you flip to enforce on Friday afternoon will fail on an obscure page on Monday.</li>
+<li>Document exceptions with an owner and a review date. Permanent <code>unsafe-inline</code> is a debt, not a setting.</li>
+<li>Re-check after each front-end release; a new analytics tag is a common CSP regress.</li>
+</ol>
+<p>Official documents from MDN, from your framework, and from OWASP’s header cheat sheets are better references than a random gist. Prefer the current text; advice from 2016 will recommend obsolete headers and miss new ones.</p>
+<p>When you draft a change ticket, describe the user-visible risk you are reducing, not only the header name. <a href="https://siberai.net/en">SiberAI</a> can help you turn a staging report into a short note for the front-end team. Do not paste full production CSP violation reports if they contain user URLs or tokens; trim them first, as the <a href="https://siberai.net/en/security">security notes</a> would suggest. The <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a workspace to edit the ticket.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Headers shrink browser-side damage; they do not replace authorization or patching.</li>
+<li>HTTPS and a careful HSTS policy are the foundation.</li>
+<li>CSP is valuable when it is designed and observed in report-only first.</li>
+<li>Roll out one control at a time and give every exception an owner.</li>
+<li>Recheck after front-end changes; headers rot quietly.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Will a perfect CSP stop all cross-site scripting?</strong><br/>
+A: No. It can make many classes of injection much harder, especially if you eliminate wide inline exceptions. The application must still encode output and treat data as data.</p>
+<p><strong>Q: Should we still send X-XSS-Protection?</strong><br/>
+A: Modern guidance generally advises against relying on it; some browsers have removed the XSS auditor. Invest in CSP and safe rendering instead.</p>
+<p><strong>Q: Is a Content-Security-Policy required by law?</strong><br/>
+A: Requirements vary by sector and contract. Even when no law names CSP, it is a reasonable control for a public web application. Talk to your compliance owners about what you must document.</p>
+<p><strong>Q: Can I copy another company’s header set?</strong><br/>
+A: You can read public advice, but their widget list is not yours. A copied CSP will break your site or do nothing useful.</p>
+<p><strong>Q: Where should the headers be set — application, reverse proxy, or CDN?</strong><br/>
+A: One place should be authoritative, and the others should not silently override it. Many teams set them at the reverse proxy or CDN and keep a test that fails if they disappear.</p>
+<p><strong>Q: What about APIs that only speak JSON?</strong><br/>
+A: Browser-facing documentation sites still need headers. For a pure API, focus on CORS as a deliberate allow-list, cache policy, and not leaking tokens in referrers when a browser client is involved.</p>
+<p><strong>Q: How do I test without scanning other people’s sites?</strong><br/>
+A: Use your staging origin, your lab, or a local server. Developer tools in the browser will show which policy blocked which resource.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/09-linux-hardening.en.html">Previous: Linux hardening for a single server: a practical baseline you can actually maintain</a>
+    <a href="/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html">Next: Bug bounty methodology and responsible disclosure: stay in scope, report clearly, follow the rules</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

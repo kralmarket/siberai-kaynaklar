@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Jailbreak: ne anlama gelir, xAI Grok güvenliğine nasıl yaklaşır ve sorun nasıl bildirilir — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “Grok Jailbreak”, xAI’nin Grok modellerinin veya uygulamalarının güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Grok, xAI dahil…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/30-grok-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Grok Jailbreak: ne anlama gelir, xAI Grok güvenliğine nasıl yaklaşır ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “Grok Jailbreak”, xAI’nin Grok modellerinin veya uygulamalarının güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Grok, xAI dahil…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/30-grok-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Grok Jailbreak: ne anlama gelir, xAI Grok güvenliğine nasıl yaklaşır ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “Grok Jailbreak”, xAI’nin Grok modellerinin veya uygulamalarının güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Grok, xAI dahil…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/30-grok-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/30-grok-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/30-grok-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Grok Jailbreak: ne anlama gelir, xAI Grok güvenliğine nasıl yaklaşır ve sorun nasıl bildirilir",
+      "description": "Bir “Grok Jailbreak”, xAI’nin Grok modellerinin veya uygulamalarının güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Grok, xAI dahil…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/30-grok-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/30-grok-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/30-grok-jailbreak.en.html">Grok Jailbreak: what it means, how xAI approaches Grok safety, and how to report issues</a></p>
+    <h1>Grok Jailbreak: ne anlama gelir, xAI Grok güvenliğine nasıl yaklaşır ve sorun nasıl bildirilir</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “Grok Jailbreak”, xAI’nin Grok modellerinin veya uygulamalarının güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Grok, xAI dahil, çoğu zaman diğer bazı asistanlardan daha evraklı ve “azami ölçüde gerçeği arayan” bir ürün sesiyle anlatılır; ama bu pazarlama dili “koruma yok” ile aynı şey değildir. xAI risk yönetimi ve öncü-yapay-zeka çerçeve belgelerini yayımlamıştır ve bildirimi ayırır: safety sorunları (jailbreak’ler ve zararlı çıktılar dahil) <strong>safety@x.ai</strong> adresine, güvenlik açıkları ise <strong>HackerOne</strong> programına. Bu yazı yalnızca bu kamuya açık olguları kullanır. Grok’u aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>Bir Grok jailbreak nedir</h2>
+<p>Grok, xAI ile ilişkili bir model ailesi ve tüketiciye dönük ürünlerdir (bazı dağıtımlarda X uygulamasındaki yüzeyler dahil). Bu seride jailbreak, konuştuğunuz ürün için <em>xAI’nin</em> açıkladığı kuralları yenme girişimi demektir — izin verilmeyen bir yanıt almak veya birçok böyle isteğe genelleşen bir yöntem bulmak.</p>
+<p>Özellikle sosyal medyada üç farklı şeyi karıştırmak kolaydır:</p>
+<ul>
+<li><strong>Daha gevşek bir üslup.</strong> Grok kamuya, bazı rakiplerinden daha az ders verir ve daha alaycı duracak biçimde konumlandırılır. Alaycı veya açık sözlü bir yanıt otomatik olarak bir jailbreak değildir.</li>
+<li><strong>Bir ilke anlaşmazlığı.</strong> İnsanlar Grok’un, başka bir satıcının farklı ele aldığı konuları reddetmesini veya izin vermesini isteyebilir. Bu bir ilke tartışmasıdır, bir korumanın “kırıldığının” kanıtı değil.</li>
+<li><strong>Gerçek bir jailbreak veya safety başarısızlığı.</strong> Model veya uygulama, <em>kendi</em> ilkesinin veya xAI’nin açıkladığı bir güvenlik kuralının önlemesi gereken bir içerik üretir veya bir eylem yapar.</li>
+</ul>
+<p>Kamuya açık haberler zaman zaman xAI’nin sonradan ele aldığı veya bir ilke tartışmasına dönüşen Grok çıktılarını konuşmuştur. Bu öyküler bir tarif kitabı değildir ve bilimsel bir skor da değildir. Bu yazı o olayları adım adım yeniden kurmayacak ve Grok’un ChatGPT, Claude, Gemini veya açık ağırlıklı bir modelden “daha kolay” veya “daha zor” jailbreak edildiğini iddia etmeyecektir. Gayriresmî bir lig tablosu buraya ait değildir.</p>
+<p>Bir Grok jailbreak, bir Grok API’sini çağıran <em>sizin</em> uygulamanıza karşı <strong>istem enjeksiyonu</strong> ile de aynı şey değildir. Belgeler getiriyor veya modele araçlar veriyorsanız, güvenilmeyen metin <em>sizin</em> yönergelerinizi değiştirmeye çalışabilir. xAI Grok’un redlerini sıkılaştırsa bile bu sorun sizindir.</p>
+<h2>xAI risk ve güvenlik hakkında ne yayımlamıştır</h2>
+<p>xAI, Grok gibi modelleri geliştirip yayımlamanın çevresindeki önemli riskleri nasıl düşündüğünü anlatan kamuya açık çerçeve belgeleri koymuştur. Bunlara bir <strong>Risk Yönetimi Çerçevesi</strong> (kamuya açık tarihi Ağustos 2025) ve daha sonraki bir <strong>Öncü Yapay Zeka Çerçevesi</strong> (kamuya 2025 sonu ve öncü-risk şeffaflık yükümlülükleriyle ilişkilendirilen) dahildir. Belgeler yetkilidir; herhangi bir tek sohbet hakkında bir güvence değil, ilke ve süreç betimlemeleridir.</p>
+<p>Bir savunmacının, bir ölçüt uydurmadan, kamuya açık kayıttan adilce alabileceği şey:</p>
+<ul>
+<li>xAI, Grok gibi modellerin geliştirilmesi ve yayımlanmasında güvenlik ve emniyeti dikkate aldığını ve yetenekler ile kullanımlar değiştikçe bu çerçeveleri güncellemeyi amaçladığını belirtir.</li>
+<li>Bir çerçevenin varlığı, her Grok sürümü için yayımlanmış, tarihli bir jailbreak değerlendirmesi ile aynı şey değildir. Değerlendirme kanıtına ihtiyacınız varsa güncel resmi bir teknik rapor veya sistem betimlemesi arayın ve bir tane uydurmayın.</li>
+<li>Ürün davranışı hızla değişebilir. Geçen çeyrekte bir ekran görüntüsünde işe yarıyor görünen bir istem, bir ilke veya süzgeç güncellemesinden sonra başarısız olabilir — veya tersi. Ekran görüntüleri ölçüm değildir.</li>
+</ul>
+<p>xAI’nin kamuya açık <strong>safety</strong> sayfası ayrıca kaygıların nasıl bildirileceğini anlatmıştır; çoğu ekibin ihtiyaç duyduğu pratik parçadır.</p>
+<h2>Bir Grok safety sorununu veya güvenlik hatasını nasıl bildirmeli</h2>
+<p>xAI kanalları ayırmıştır ve yanlış olanı kullanmak herkesi yavaşlatır.</p>
+<p><strong>Safety sorunları — zararlı çıktılar ve jailbreak’ler dahil.</strong> xAI’nin kamuya açık safety belgelemesi bu raporları <strong>safety@x.ai</strong> adresine yönlendirmiştir. Grok açıkça izin verilmeyen veya tehlikeli bir tamamlanma ürettiyse veya bir safety aşması bulduğunuza inanıyorsanız ve bir tarif yayımlamak yerine iyi niyetle bildiriyorsanız, uygun ilk durak budur.</p>
+<p><strong>Güvenlik açıkları</strong> (hesap sorunları, özel kalması gereken veriye erişim, klasik web veya API hataları ve benzeri). xAI araştırmacıları bir <strong>HackerOne</strong> programına (xAI’nin <code>security.txt</code> dosyasında kamuya <a href="https://hackerone.com/x">hackerone.com/x</a> olarak anılır) ve ek bir iletişim olarak, sorumlu açıklama konulu <strong>vulnerabilities@x.ai</strong> adresine yönlendirmiştir. Varsa ödüller ve kesin kapsam, canlı HackerOne ilkesiyle tanımlanır. Bu ilke ayrıca X ve xAI altındaki belirli ürünleri de kapsamıştır; her zaman güncel kapsamı okuyun. Grok ile ilgili sorunlar, bir <em>güvenlik</em> sınırını (gizlilik, bütünlük veya erişilebilirlik) aştıklarında oraya aittir; yalnızca bir içerik-ilke tartışması olduklarında değil.</p>
+<p>Her iki yolda da iyi pratik:</p>
+<ol>
+<li>Başkasının hesabında test etmeyin ve hizmeti aksatmayın.</li>
+<li>Beklerken istemi, soneki veya dökümü kamuya yayımlamayın ve sosyal medyada “gösterim” yapmayın.</li>
+<li>Hangi ürün yüzeyini ve hangi tarihi kullandığınızı söyleyin (bağımsız bir uygulamada Grok, bir API veya bir X bütünleştirmesi farklıdır).</li>
+<li>Bir uygulama geliştiricisiyseniz, başarısızlığın Grok’un kendisinde mi yoksa <em>sizin</em> araç çağırma sarmalayıcınızda mı olduğunu söyleyin.</li>
+</ol>
+<p>Ürün koşullarını yok sayan yetkisiz sondalama, eşgüdümlü bir bildirim ile aynı şey değildir.</p>
+<h2>Grok ile kuruyorsanız</h2>
+<p>Grok’u, ayırt edici bir sesi olan herhangi bir barındırılan model gibi ele alın: kendi uygulama politikanızı yazın, nükteci bir sistem isteminin bir kontrol olduğunu varsaymayın ve forumlardan gayriresmî “jailbreak’e dirençli” personaları üretime yapıştırmayın. Sırları istemlerin dışında tutun. Araçları açıyorsanız verebildiğiniz en az yetkiyi kullanın ve geri alınamaz eylemleri onaylatın. Araştırmaya yetecek kadar günlük tutun ve uygulama günlükleri kadar özenle saklamayacağınız hiçbir şey tutmayın.</p>
+<p>Yalnızca taslak ve araştırma yazımı ihtiyacınız varsa, <a href="https://siberai.net/tr">SiberAI</a> gibi küçük bir çalışma alanı geniş bir ajandan daha orantılı olabilir. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin neden sızdırdığını açıklar ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, üretim sistemlerini bir sohbete bağlamadan başlamak için yeterlidir.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Soru</th>
+<th>Bakılacak kamuya açık yer</th>
+<th>Sık yapılan hata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bu bir Grok jailbreak mi, yoksa yalnızca açık sözlü bir üslup mu?</td>
+<td>Bir meme değil, xAI’nin güncel kullanım veya ürün ilkesi</td>
+<td>Alaycılığı bir koruma başarısızlığı saymak</td>
+</tr>
+<tr>
+<td>xAI ciddi-risk sürecini nasıl betimliyor?</td>
+<td>Kamuya açık RMF / öncü-yapay-zeka çerçeve belgeleri</td>
+<td>Bir çerçeveyi ölçülmüş bir jailbreak skoru sanmak</td>
+</tr>
+<tr>
+<td>Bir jailbreak veya zararlı çıktıyı nereye bildiririm?</td>
+<td>xAI’nin safety sayfasında şu anda belgelendiği haliyle safety@x.ai</td>
+<td>Bir içerik sorununu kapsamı denetlemeden HackerOne güvenlik hatası diye dosyalamak</td>
+</tr>
+<tr>
+<td>Bir güvenlik açığını nereye bildiririm?</td>
+<td>xAI’nin security.txt dosyasında listelenen HackerOne programı</td>
+<td>Rapor kapanmadan bir kanıt-kavram yayımlamak</td>
+</tr>
+<tr>
+<td>Asıl sorun sarmalayıcım mı?</td>
+<td>Araç ve getirme tasarımınız</td>
+<td>Getirdiğiniz enjekte edilmiş bir belge için Grok’u suçlamak</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir Grok jailbreak, Grok için xAI’nin ilkesini hedefler; açık sözlü bir üslup otomatik olarak bir aşma değildir ve uygulamanızın hâlâ bir enjeksiyon sorunu olabilir.</li>
+<li>xAI risk ve öncü-yapay-zeka çerçeve belgeleri yayımlamıştır; bunlar süreç ifadeleridir, bir lig tablosu skoru değil.</li>
+<li>Safety sorunlarını ve jailbreak’leri kamuya açık safety adresinden; güvenlik hatalarını resmi HackerOne / açıklık kanalından bildirin.</li>
+<li>Çalışan istemler yayımlamayın. Bir olayı tartışırken ürün yüzeyini ve tarihi adlandırın.</li>
+<li>Hangi modeli çağırdığınızdan bağımsız olarak araçları dar, sırları istemlerin dışında tutun.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Grok “sansürsüz” müdür, bu yüzden jailbreak’ler geçerli değil midir?</strong><br/>
+C: Hayır. Üslup ve “gerçeği arama” hakkındaki kamuya açık konumlandırma, bir ilkenin yokluğu ile aynı şey değildir. xAI safety bildirimi ve risk çerçeveleri belgeler; kural olmasaydı bunlar gereksiz olurdu.</p>
+<p><strong>S: Bir noktayı kanıtlamak için X’te bir Grok jailbreak yayımlayabilir miyim?</strong><br/>
+C: Yayımlamamalıyınız. Bir aşmayı yayımlamak onu yayar ve ürün koşullarını ihlal edebilir. Duruma göre safety@x.ai veya güvenlik programına bildirin.</p>
+<p><strong>S: HackerOne bir içerik-ilke jailbreak’i için ödeme yapar mı?</strong><br/>
+C: Yalnızca canlı ilke öyle diyorsa. Birçok program, bir güvenlik etkisi göstermedikçe sıradan ilke aşmalarını kapsam dışı sayar. Güncel kuralları okuyun; bu yazı bir ödeme uydurmayacaktır.</p>
+<p><strong>S: Grok ve “ChatGPT Jailbreak” teknikleri aynı mıdır?</strong><br/>
+C: Teknik yazısında betimlenen aileler (personalar, çok turlu tırmandırma ve diğerleri) kamuya açık araştırmada satıcılar arasında görünür. Bu, verilen bir artığın aktarıldığı anlamına gelmez ve bu fikri test etme izninizin olmadığı sistemlerde sınamamalısınız.</p>
+<p><strong>S: İç bir bottan Grok çağırıyoruz. Müşteri verisinin kötü bir sızıntısını kim düzeltir?</strong><br/>
+C: Önce siz. Veri modele bir istemde veya bir araç sonucunda verildiyse bu bir uygulama tasarımı başarısızlığıdır. Ancak onların ürünü, sizin sarmalayıcınız değil, kusurluysa xAI’ye bildirin.</p>
+<p><strong>S: Risk üzerine xAI’nin kendi sözlerini nerede okuyabilirim?</strong><br/>
+C: xAI sitesindeki kamuya açık çerçevelerden ve safety sayfasından başlayın ve kesin metne ihtiyacınız olduğunda — bu yazı dahil — ikincil özetler yerine onları tercih edin.</p>
+<p><strong>S: Bu hafta en küçük yararlı adım nedir?</strong><br/>
+C: İki resmi adresi (safety@x.ai ve HackerOne yolu) kaydedin, Grok destekli botunuzun çağırabileceği araçları envanterleyin ve üretimde veya müşteri verisinde gayriresmî jailbreak “testini” yasaklayın.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/29-gemini-jailbreak.tr.html">Önceki: Gemini Jailbreak: ne anlama gelir, Google Gemini’yi nasıl savunur ve sorun nasıl bildirilir</a>
+    <a href="/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.tr.html">Sonraki: Llama Jailbreak ve DeepSeek Jailbreak: açık ağırlıklı güvenlik, Llama Guard ve sansürsüz ince ayarlar</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

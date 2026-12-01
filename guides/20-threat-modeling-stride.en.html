@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Threat modeling with STRIDE: a lightweight method teams actually finish — SiberAI Kaynaklar</title>
+  <meta name="description" content="Threat modeling is a structured way to ask “what can go wrong, and what will we do about it?” before you ship, or before you change a system you already…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Threat modeling with STRIDE: a lightweight method teams actually finish — SiberAI Kaynaklar">
+  <meta property="og:description" content="Threat modeling is a structured way to ask “what can go wrong, and what will we do about it?” before you ship, or before you change a system you already…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Threat modeling with STRIDE: a lightweight method teams actually finish — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Threat modeling is a structured way to ask “what can go wrong, and what will we do about it?” before you ship, or before you change a system you already…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Threat modeling with STRIDE: a lightweight method teams actually finish",
+      "description": "Threat modeling is a structured way to ask “what can go wrong, and what will we do about it?” before you ship, or before you change a system you already…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/20-threat-modeling-stride.tr.html">STRIDE ile tehdit modelleme: ekiplerin gerçekten bitirdiği hafif bir yöntem</a></p>
+    <h1>Threat modeling with STRIDE: a lightweight method teams actually finish</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Threat modeling is a structured way to ask “what can go wrong, and what will we do about it?” before you ship, or before you change a system you already run. STRIDE — Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege — is a mnemonic, not a religion. This guide shows a short workshop you can run in an afternoon, on a system you are authorized to design or operate. It is not a catalogue of exploit techniques.</p>
+<h2>Why a model beats a late pentest alone</h2>
+<p>A test can find a bug that already exists. A model tries to notice a missing control while the design is still cheap to change: an unauthenticated admin route, a log that cannot prove who changed a payment, a file share that has no owner. You still need tests and reviews. The model tells you where to look and which risks you already accepted.</p>
+<p>You do not need a special tool on day one. A whiteboard, a diagram of trust boundaries, and a note that records decisions will do. If your organisation already uses a standard (some teams prefer PASTA, LINDDUN, or a vendor template), keep it; STRIDE is here because it is easy to teach. The value is not the English letters; it is that each letter produces a question you can ask at a boundary. Write the answers down, name an owner, and come back after the next high-impact change. A one-page, dated note that the team actually used will beat a template nobody finished. Involve the people who run the system, not only a specialist talking to an empty room, and keep the first target to a single path so the workshop can end on time.</p>
+<h2>The six letters, in defender language</h2>
+<ul>
+<li><strong>Spoofing.</strong> Pretending to be another user, service or host. Typical controls: authentication, mutual TLS between services, enrolment that you can trust.</li>
+<li><strong>Tampering.</strong> Changing data or code in transit or at rest. Typical controls: integrity checks, signed updates, least-privilege write paths, protected backups.</li>
+<li><strong>Repudiation.</strong> Being able to deny an action because you cannot prove it. Typical controls: logs that are complete enough, time-synchronised, and hard to quietly edit.</li>
+<li><strong>Information disclosure.</strong> Data going where it should not. Typical controls: classification, encryption in transit and at rest, tight object permissions, redaction in support tools.</li>
+<li><strong>Denial of service.</strong> Making the system unusable. Typical controls: rate limits, quotas, capacity, failovers, and a tested backup (see the previous article).</li>
+<li><strong>Elevation of privilege.</strong> Doing more than the account was meant to do. Typical controls: least privilege, review of role grants, no standing admin, checked authorization on every request.</li>
+</ul>
+<p>Each letter is a question, not an accusation. “How could spoofing happen at this boundary?” is enough to start.</p>
+<h2>An afternoon workshop</h2>
+<ol>
+<li><strong>Pick one system</strong>, not the whole company. A public form, a billing API, or a backup path is a good first target. Confirm you are allowed to discuss its design.</li>
+<li><strong>Draw the parts and the trust boundaries.</strong> Who talks to whom, over which network, with which identity? A box for “the internet,” a box for “our app,” a box for “the database,” and the arrows between them is a start.</li>
+<li><strong>Walk each arrow with STRIDE.</strong> You will not find a serious item for every letter on every arrow. Write the ones that are plausible and painful. Skip science fiction.</li>
+<li><strong>Name an existing or missing control</strong> for each item. “Already have MFA,” “no audit log today,” “rate limit exists but is not documented.”</li>
+<li><strong>Decide.</strong> Mitigate, transfer, accept (with an owner and a review date), or avoid by changing the design. Acceptance without a name is not a decision.</li>
+<li><strong>Record a one-page result:</strong> the diagram (even a photo), the list, the decisions, and the date. Put a reminder to revisit after a major change.</li>
+</ol>
+<h2>Quality over volume</h2>
+<p>A useful model is short and owned. A 40-page matrix nobody updates is worse than five items you actually fixed. Involve someone who runs the system and someone who writes the code, not only a security specialist talking to an empty room. Do not demand that every intern produce a formal model of a weekend project; do demand a model before you open a payment path or a public data import.</p>
+<h2>A compact example table</h2>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>STRIDE question</th>
+<th>Plausible issue</th>
+<th>Decision sketch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser → web app</td>
+<td>Spoofing</td>
+<td>Session cookie stolen on a shared computer</td>
+<td>Short sessions, logout, <code>SameSite</code> cookies, MFA for admin</td>
+</tr>
+<tr>
+<td>Web app → database</td>
+<td>Information disclosure</td>
+<td>Support tool can read all rows</td>
+<td>Role-based views, redaction, ticketed access</td>
+</tr>
+<tr>
+<td>Admin → backup store</td>
+<td>Tampering / elevation</td>
+<td>Same admin can delete live data and backups</td>
+<td>Separate account, immutable copy, logged access</td>
+</tr>
+<tr>
+<td>Partner API → app</td>
+<td>Denial of service</td>
+<td>Unbounded import job</td>
+<td>Quota, async queue, alert on backlog</td>
+</tr>
+<tr>
+<td>App → logs</td>
+<td>Repudiation</td>
+<td>Logs rotate in a day, no forwarding</td>
+<td>Longer retention, protected store, a tested query</td>
+</tr>
+</tbody>
+</table>
+<p>When you write the one-page result, keep secrets, personal data and real account names out of casual tools. <a href="https://siberai.net/en">SiberAI</a> can help you turn workshop notes into a clearer standard. The <a href="https://siberai.net/en/security">security notes</a> are the reminder, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Threat modeling is a decision record, not a decoration.</li>
+<li>STRIDE is a mnemonic for six questions at each trust boundary.</li>
+<li>One system, one afternoon, one page beats an unfinished enterprise matrix.</li>
+<li>Every item needs a control or a named acceptance.</li>
+<li>Revisit after major changes, on systems you are authorized to design or run.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is STRIDE outdated?</strong><br/>
+A: The letters are old; the questions are not. Use another framework if your organisation standardised on one. The habit of drawing boundaries and recording decisions is the point.</p>
+<p><strong>Q: Do we need a threat-modeling tool?</strong><br/>
+A: Not to start. A tool helps when diagrams and libraries of components get large. It does not replace a conversation with the people who run the system.</p>
+<p><strong>Q: How is this different from a risk register?</strong><br/>
+A: A risk register may hold company-wide items. A threat model is tied to a design: this arrow, this trust boundary, this control. You can feed the serious leftovers into the register.</p>
+<p><strong>Q: Can we threat-model a vendor product?</strong><br/>
+A: You can model <em>your</em> use of it: what data you send, what identities you grant, what happens if the vendor is down. You cannot demand their internal design in a public blog post; ask through official security channels.</p>
+<p><strong>Q: Should every agile story have a model?</strong><br/>
+A: No. Model new trust boundaries and high-impact changes. A typo in a label does not need STRIDE.</p>
+<p><strong>Q: What if the workshop only finds obvious issues?</strong><br/>
+A: Good. Obvious issues that were not written down are how late incidents start. Fix those first.</p>
+<p><strong>Q: Where should a small team start?</strong><br/>
+A: Pick the path that handles money or personal data, draw four boxes, and walk the arrows once this week.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html">Previous: Ransomware preparedness and backups: practising the 3-2-1 rule before you need it</a>
+    <a href="/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html">Next: SIEM and log monitoring basics: what to collect, what to query, and how not to drown</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

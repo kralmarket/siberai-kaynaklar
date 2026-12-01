@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OWASP Top 10 explained for defenders: what each risk means and how to prevent it — SiberAI Kaynaklar</title>
+  <meta name="description" content="The OWASP Top 10 is a widely used overview of the most serious risks seen in web applications. It is not a checklist you tick once, and it is not a list of…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OWASP Top 10 explained for defenders: what each risk means and how to prevent it — SiberAI Kaynaklar">
+  <meta property="og:description" content="The OWASP Top 10 is a widely used overview of the most serious risks seen in web applications. It is not a checklist you tick once, and it is not a list of…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OWASP Top 10 explained for defenders: what each risk means and how to prevent it — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="The OWASP Top 10 is a widely used overview of the most serious risks seen in web applications. It is not a checklist you tick once, and it is not a list of…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "OWASP Top 10 explained for defenders: what each risk means and how to prevent it",
+      "description": "The OWASP Top 10 is a widely used overview of the most serious risks seen in web applications. It is not a checklist you tick once, and it is not a list of…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/03-owasp-top-10.tr.html">Savunmacılar için OWASP Top 10: her risk ne anlama gelir ve nasıl önlenir</a></p>
+    <h1>OWASP Top 10 explained for defenders: what each risk means and how to prevent it</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> The OWASP Top 10 is a widely used overview of the most serious risks seen in web applications. It is not a checklist you tick once, and it is not a list of attack recipes. Read each item as a class of design and implementation failures, then ask what control you would put in an application you maintain: input handling, authentication, access checks, cryptography, logging, and a supply chain you can actually inventory. This article uses the 2021 edition categories that teams still map their work to, and it stays on prevention. Practice only on applications you own or on official labs such as OWASP Juice Shop.</p>
+<h2>How to read the list without misunderstanding it</h2>
+<p>OWASP is a non-profit community. The Top 10 is built from data and expert input; category names and order can change between editions. Treat a category as a <em>risk theme</em>, not as a single bug. “Broken access control” covers many concrete mistakes. “Injection” is not one payload.</p>
+<p>Use the list in this order, every time:</p>
+<ol>
+<li>What user or component is trusted that should not be?</li>
+<li>What happens if that trust is wrong?</li>
+<li>Which control, already documented by OWASP or by your framework, removes the class of issue?</li>
+<li>How will you know the control is still in place next quarter?</li>
+</ol>
+<p>If you jump from a category name to “try this string in a form,” you are no longer reading the Top 10 as a defender.</p>
+<p>The official project pages and the Juice Shop documentation are the primary texts. This article is a field translation for people who ship or review software.</p>
+<h2>The ten categories, in defensive language</h2>
+<h3>A01: Broken access control</h3>
+<p>The application believes a user may do something the user’s role, tenancy or object ownership does not allow. Typical roots: missing checks on the server, trusting a hidden field or a client route, predictable object identifiers with no authorization, and CORS or directory rules that leak functions.</p>
+<p><strong>Prevention.</strong> Enforce authorization on the server for every request that reads or changes a sensitive object. Deny by default. Tie checks to the authenticated identity and to the object, not to the user interface. Test with accounts that must <em>not</em> succeed. Review “ID in the URL” features as a habit, not as an afterthought.</p>
+<h3>A02: Cryptographic failures</h3>
+<p>Sensitive data is stored or moved with weak, leftover or missing cryptography: outdated protocols, secrets in source code, passwords in reversible form, or backups that are clearer than the production database.</p>
+<p><strong>Prevention.</strong> Classify data first. Use current, well-known libraries — do not invent a cipher. Prefer platform-managed TLS and proven password hashing (see the companion article on hashing). Keep keys out of git and images. Encrypt backups with a key that is not sitting next to the files.</p>
+<h3>A03: Injection</h3>
+<p>Untrusted input is interpreted as a command or query: SQL, operating-system commands, LDAP, or template languages. The failure is almost always string concatenation mixed with authority.</p>
+<p><strong>Prevention.</strong> Use parameterized queries and safe APIs. Do not build OS commands from request data. Escape only where the framework tells you it is still required. Treat template engines as powerful; do not feed them raw user input. Input validation helps, but it is not a substitute for a safe API.</p>
+<h3>A04: Insecure design</h3>
+<p>The feature is unsafe even if the code is tidy: missing abuse cases, no rate limits on a costly action, a workflow that assumes every caller is honest, or a “temporary” debug path that became a product.</p>
+<p><strong>Prevention.</strong> Threat-model new features before you write them. Ask who benefits from abusing the step. Add limits, confirmations and separation of duties where a single request should not be enough. Insecure design is fixed by changing the flow, not by a one-line sanitizer.</p>
+<h3>A05: Security misconfiguration</h3>
+<p>Defaults left on, unused services exposed, verbose errors in production, missing security headers, cloud storage left listable, or a framework option that was never reviewed.</p>
+<p><strong>Prevention.</strong> Build a repeatable hardening baseline (the Linux and headers articles in this series complement this). Turn off what you do not need. Make production errors generic and send detail to logs you control. Scan configuration as part of deployment, not once a year.</p>
+<h3>A06: Vulnerable and outdated components</h3>
+<p>A library, image, plugin or agent you did not write has a known issue, and you have no inventory or upgrade path.</p>
+<p><strong>Prevention.</strong> Maintain a bill of materials. Subscribe to advisories for the stacks you actually run. Patch on a schedule, and have an emergency path for issues that are already being exploited in the wild. Remove dead dependencies. “It still works” is not a security status.</p>
+<h3>A07: Identification and authentication failures</h3>
+<p>Session handling, password reset, multi-factor, or “remember me” logic that lets someone become another user. Credential stuffing succeeds because the application has no resistance to repeated attempts.</p>
+<p><strong>Prevention.</strong> Use the framework’s session tools; do not roll your own cookies. Rate-limit authentication. Offer phishing-resistant second factors where you can. Invalidate sessions on password change and on logout. Store passwords only as modern slow hashes.</p>
+<h3>A08: Software and data integrity failures</h3>
+<p>Updates, CI artefacts or serialized objects are accepted without verifying origin. A pipeline that publishes whatever is in the branch, unsigned, is a trust problem waiting for a bad commit or a poisoned cache.</p>
+<p><strong>Prevention.</strong> Sign or at least checksum release artefacts and verify them on install. Restrict who can publish. Be cautious with deserialization of untrusted data — prefer plain data formats. Protect CI secrets as carefully as production keys.</p>
+<h3>A09: Security logging and monitoring failures</h3>
+<p>The event happened, but nobody can prove it, alert on it, or keep the log long enough. Missing login failures, no request identifiers, logs that contain secrets, or logs that nobody reads, all count.</p>
+<p><strong>Prevention.</strong> Log authentication outcomes, access-control failures and admin actions with a timestamp, a request id and the actor — not the password. Send logs somewhere an attacker on the web node cannot trivially erase. Test that an alert actually arrives.</p>
+<h3>A10: Server-side request forgery (SSRF)</h3>
+<p>The server fetches a URL supplied, in effect, by a user, and is talked into requesting internal services or cloud metadata that the user should never reach.</p>
+<p><strong>Prevention.</strong> Avoid fetching user-supplied URLs. If you must, allow-list schemes and destinations, block link-local and metadata addresses, and do not follow redirects blindly. Run the fetcher with the least network privilege you can.</p>
+<h2>A compact prevention map</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>First defensive question</th>
+<th>Control family</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broken access control</td>
+<td>Is this object allowed for this identity?</td>
+<td>Server-side authorization, deny by default</td>
+</tr>
+<tr>
+<td>Cryptographic failures</td>
+<td>Is this data classified and protected in transit and at rest?</td>
+<td>TLS, key management, modern hashing</td>
+</tr>
+<tr>
+<td>Injection</td>
+<td>Does any untrusted string become syntax?</td>
+<td>Parameterized APIs, no shell interpolation</td>
+</tr>
+<tr>
+<td>Insecure design</td>
+<td>What is the abuse case for this flow?</td>
+<td>Threat modelling, limits, step-up checks</td>
+</tr>
+<tr>
+<td>Misconfiguration</td>
+<td>What is still on by default?</td>
+<td>Baselines, headers, error hygiene</td>
+</tr>
+<tr>
+<td>Outdated components</td>
+<td>Can I list what we run and patch it?</td>
+<td>Inventory, advisories, upgrade path</td>
+</tr>
+<tr>
+<td>Auth failures</td>
+<td>Can someone become another user cheaply?</td>
+<td>Framework sessions, MFA, rate limits</td>
+</tr>
+<tr>
+<td>Integrity failures</td>
+<td>Do we verify what we install and run?</td>
+<td>Signed artefacts, tight CI, safe parsers</td>
+</tr>
+<tr>
+<td>Logging failures</td>
+<td>Would we notice and prove this next week?</td>
+<td>Useful logs, retention, tested alerts</td>
+</tr>
+<tr>
+<td>SSRF</td>
+<td>Why does this server fetch a caller-controlled URL?</td>
+<td>Allow-lists, no internal targets, least privilege</td>
+</tr>
+</tbody>
+</table>
+<h2>How to practice this safely</h2>
+<p>Work through official OWASP explanations and, in an isolated lab, through Juice Shop or a similar official app. Fix the issue in a copy of <em>your</em> code when you can: add the authorization check, the parameter binding, the header, the log line. Do not collect “payload lists” for use outside a scope you own.</p>
+<p>If you use a writing assistant to turn a review note into a clearer ticket, keep code secrets and production hostnames out of the prompt. <a href="https://siberai.net/en">SiberAI</a> is useful for summarising <em>your</em> findings in plain language; the <a href="https://siberai.net/en/security">security notes</a> are a reminder that prompts can leak. For product setup, stay on the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> rather than wiring an application’s raw error traces into a chat.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>The Top 10 is a risk map, not a recipe book and not a one-time audit form.</li>
+<li>Most categories collapse to trust, authorization, safe APIs, and the ability to notice failure.</li>
+<li>Prevention lives in design, frameworks and operations — not in a single filter.</li>
+<li>Practice on official labs or on code you maintain; do not “try the Top 10” on a live site you do not own.</li>
+<li>Write the control and the test that proves it is still there.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is the 2021 list still worth using if a newer edition exists?</strong><br/>
+A: Use the current official edition when you formally map a programme. The defensive questions in this article still apply; category numbers may move. Always prefer the text on OWASP’s own site.</p>
+<p><strong>Q: Does a Web Application Firewall replace these controls?</strong><br/>
+A: No. A WAF can buy time and add telemetry. Authorization, parameterized queries and safe design still have to exist in the application.</p>
+<p><strong>Q: Where should a small team start if everything looks red?</strong><br/>
+A: Access control on sensitive objects, authentication hygiene, parameterized database access, TLS, and an inventory of what you deploy. Those five remove a large share of real incidents.</p>
+<p><strong>Q: Are APIs in scope or only browser apps?</strong><br/>
+A: APIs are in scope. Hidden routes, object identifiers and SSRF often show up first in JSON APIs, not in HTML forms.</p>
+<p><strong>Q: How often should we revisit the list?</strong><br/>
+A: After each major feature, and at least when you plan a year of security work. The list is a conversation starter, not a quarterly rubber stamp.</p>
+<p><strong>Q: Can I publish screenshots of Juice Shop solutions?</strong><br/>
+A: Follow the project’s guidance and do not turn a teaching app into a copy-paste kit. Describe the <em>control</em> you would add in production software.</p>
+<p><strong>Q: Does “passing the Top 10” mean we are secure?</strong><br/>
+A: No. It means you have thought about common classes of risk. New features, new dependencies and new integrations can reintroduce the same classes tomorrow.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/02-legal-home-lab.en.html">Previous: Building a legal home lab: VMs, DVWA and safe practice on TryHackMe or Hack The Box</a>
+    <a href="/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html">Next: Authorized reconnaissance and OSINT: a methodology for tests you have permission to run</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

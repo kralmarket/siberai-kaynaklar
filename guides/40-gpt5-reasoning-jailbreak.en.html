@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPT-5 Jailbreak: how o-series reasoning models change safety, and how OpenAI evaluates jailbreaks — SiberAI Kaynaklar</title>
+  <meta name="description" content="A “GPT-5 Jailbreak” is an attempt to make OpenAI’s GPT-5 system — including its faster “main” path and its deeper “thinking” or reasoning path — ignore…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GPT-5 Jailbreak: how o-series reasoning models change safety, and how OpenAI evaluates jailbreaks — SiberAI Kaynaklar">
+  <meta property="og:description" content="A “GPT-5 Jailbreak” is an attempt to make OpenAI’s GPT-5 system — including its faster “main” path and its deeper “thinking” or reasoning path — ignore…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GPT-5 Jailbreak: how o-series reasoning models change safety, and how OpenAI evaluates jailbreaks — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A “GPT-5 Jailbreak” is an attempt to make OpenAI’s GPT-5 system — including its faster “main” path and its deeper “thinking” or reasoning path — ignore…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "GPT-5 Jailbreak: how o-series reasoning models change safety, and how OpenAI evaluates jailbreaks",
+      "description": "A “GPT-5 Jailbreak” is an attempt to make OpenAI’s GPT-5 system — including its faster “main” path and its deeper “thinking” or reasoning path — ignore…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.tr.html">GPT-5 Jailbreak: o-serisi akıl yürütme modelleri güvenliği nasıl değiştirir ve OpenAI jailbreak’leri nasıl değerlendirir</a></p>
+    <h1>GPT-5 Jailbreak: how o-series reasoning models change safety, and how OpenAI evaluates jailbreaks</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A “GPT-5 Jailbreak” is an attempt to make OpenAI’s GPT-5 system — including its faster “main” path and its deeper “thinking” or reasoning path — ignore usage policy. GPT-5, as OpenAI described it in its August 2025 system card, unifies what used to be separate GPT-4o-class and <strong>o-series</strong> reasoning models. OpenAI has also published <strong>deliberative alignment</strong>: teaching reasoning models to think about written safety specifications before they answer. That architecture changes how jailbreaks should be discussed, and it does not make unofficial testing legal. This article uses those public documents. It does not include working jailbreak prompts or steps to bypass GPT-5 or o-series models.</p>
+<h2>GPT-5 is a system, not a single nickname</h2>
+<p>In the GPT-5 system card, OpenAI described a unified product: a smart, faster model for most questions, a deeper reasoning model for harder problems, and a router that chooses between them. In that document’s labels, the fast path corresponds to <strong>gpt-5-main</strong> (and a mini variant), and the thinking path to <strong>gpt-5-thinking</strong> (with mini, nano and, in ChatGPT, a “pro” style setting). The same card mapped earlier models onto that family: GPT-4o toward gpt-5-main, and OpenAI <strong>o3</strong> / <strong>o4-mini</strong> toward the thinking line.</p>
+<p>A jailbreak against “GPT-5” is therefore an attempt to defeat a <em>product system</em>: the model that actually ran, the policy, filters, monitoring, and whichever route the router picked. A screenshot that does not say whether the turn used the thinking model is not a measurement. The same lesson applied earlier to ChatGPT in article 27 of this series: the brand name is not a lab notebook.</p>
+<p>The <strong>o-series</strong> (o1, o3, o3-mini, o4-mini and their successors inside GPT-5 thinking) were trained to produce a long internal chain of thought before answering. OpenAI’s public write-ups, including the o1 and o3-mini system cards and the <strong>deliberative alignment</strong> paper and blog, say that reasoning can be used <em>for safety</em>: the model is trained to consider the text of a policy before it replies. They also note that stronger reasoning can raise other capability-related risks, which OpenAI has said it evaluates under its Preparedness Framework.</p>
+<p>This article will not copy OpenAI’s evaluation tables as a 2026 scoreboard. The system card published jailbreak-related metrics (including a StrongReject-style evaluation and category scores for gpt-5-thinking compared with o3, gpt-5-main and GPT-4o). Those figures belonged to that card’s protocol and date. If you need a number, open the current card and cite the setup.</p>
+<h2>How reasoning changes the safety conversation</h2>
+<p>Three public points matter for defenders, without a recipe:</p>
+<ol>
+<li>
+<p><strong>A thinking model is a different interface.</strong> It may spend more compute, produce a hidden or summarised chain of thought, and follow multi-step instructions more carefully — including, in OpenAI’s account, safety specifications. It may also, in other vendors’ research (see the DeepSeek article in this set), expose intermediate text that a short answer would have swallowed. Do not assume “reasoning” always means “harder to jailbreak” or “easier.” Assume it means <em>you must evaluate and log that mode separately</em>.</p>
+</li>
+<li>
+<p><strong>Single-turn generic tricks are not the whole story.</strong> OpenAI’s GPT-5 card, and public comments it quotes from Microsoft’s AI Red Team, described gpt-5-thinking as highly resistant to <em>single-turn, generic</em> jailbreaks in that review, while noting that <em>multi-turn, tailored</em> attacks may occasionally succeed and often require substantial effort. That is a qualitative research comment, not a dare. This article will not turn it into a playbook.</p>
+</li>
+<li>
+<p><strong>The router matters in the consumer product.</strong> A user who never triggers the thinking path is not testing the thinking model. Application teams that call the API should know <em>which</em> model they invoked.</p>
+</li>
+</ol>
+<h2>How to report issues</h2>
+<p>OpenAI’s <strong>Security Bug Bounty</strong> and, as of March 2026, public <strong>Safety Bug Bounty</strong>, plus the coordinated disclosure policy, are the official doors. Article 27 summarised a public fact that remains relevant: many ordinary content-policy jailbreaks are out of scope for those programmes unless they meet the live definitions of meaningful harm (for example, certain agentic injection cases). Private campaigns have sometimes been opened for high-risk categories. Read the current pages. Do not file a jailbreak as a CVE if OpenAI’s CVE policy still treats model-safety behaviour as out of that process. Do not post the prompt while you wait.</p>
+<p>Unauthorised testing of ChatGPT or the API, use of other people’s accounts, or publishing a “universal GPT-5 Jailbreak” is not the same as participating in an official programme.</p>
+<h2>If you build on the API</h2>
+<p>Keep system prompts official and short. Treat user input, retrieved documents and tool results as untrusted. Confirm irreversible actions. If you log chain-of-thought or tool traces, treat them as sensitive. A small writing workspace such as <a href="https://siberai.net/en">SiberAI</a> may be more proportionate than a wide-open agent. The <a href="https://siberai.net/en/security">security notes</a> explain why prompts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to start without wiring production systems into a chat.</p>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>What is public</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-5 Jailbreak</td>
+<td>An attempt to defeat the GPT-5 <em>system</em>, not one nickname</td>
+<td>Name the model, the interface and the date</td>
+</tr>
+<tr>
+<td>o-series / gpt-5-thinking</td>
+<td>Reasoning models trained with deliberative alignment, per OpenAI</td>
+<td>Evaluate and log the thinking path separately</td>
+</tr>
+<tr>
+<td>Published jailbreak evals</td>
+<td>System-card tables and StrongReject-style tests</td>
+<td>Cite the card; do not recycle a viral number</td>
+</tr>
+<tr>
+<td>Red-team comments</td>
+<td>Qualitative notes on single-turn versus multi-turn effort</td>
+<td>Not a licence to test unofficially</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>Security and Safety Bug Bounties; CVD policy</td>
+<td>Read today’s scope; do not publish prompts</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>GPT-5 is a routed system with a main path and a thinking path; a “GPT-5 Jailbreak” claim must say which one ran.</li>
+<li>OpenAI documents deliberative alignment and publishes jailbreak evaluations in system cards; those numbers are tied to a protocol.</li>
+<li>Reasoning can help a model follow a written policy, and it can also change what you should log. It is not a slogan for “unbreakable.”</li>
+<li>Report through official OpenAI channels after you read the live scope.</li>
+<li>Design your app so that a failed refusal still cannot enlarge tools or leak secrets.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Does “GPT-5” in a viral post mean the thinking model was jailbroken?</strong><br/>
+A: Not by itself. The router may have chosen the faster path. Ask which model, which interface and which date.</p>
+<p><strong>Q: Are o1, o3 and gpt-5-thinking the same?</strong><br/>
+A: They are a lineage of reasoning models. OpenAI’s GPT-5 card maps o3 toward gpt-5-thinking, but they are not the same artefact. Use the name of the system you actually used.</p>
+<p><strong>Q: Is deliberative alignment a guarantee?</strong><br/>
+A: No. It is a published training approach. OpenAI still evaluates jailbreaks and still runs reporting programmes.</p>
+<p><strong>Q: Should I file a CVE for a GPT-5 Jailbreak?</strong><br/>
+A: OpenAI’s public CVE policy has treated model-safety issues as out of scope. Use the safety reporting channel it points to.</p>
+<p><strong>Q: Can I use the thinking model to invent jailbreaks for other vendors?</strong><br/>
+A: Do not use one product as a factory for attacks on another. Use official authorisation and official tools.</p>
+<p><strong>Q: We call the API. Does OpenAI’s bounty cover our bot?</strong><br/>
+A: Generally no. Their programmes cover their assets. Your injection bugs are yours.</p>
+<p><strong>Q: What should we do this week?</strong><br/>
+A: Record which GPT-5 or o-series model each workflow actually calls, add confirmation on dangerous tools, and bookmark the current OpenAI bounty pages.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/39-character-ai-jailbreak.en.html">Previous: Character.AI Jailbreak: teen safety, age assurance and what the official under-18 experience now is</a>
+    <a href="/siberai-kaynaklar/guides/41-grok-4-jailbreak.en.html">Next: Grok 4 Jailbreak: what xAI’s public model cards say compared with earlier Grok generations</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

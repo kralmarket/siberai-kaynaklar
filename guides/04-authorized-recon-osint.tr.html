@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yetkili keşif ve OSINT: izniniz olan testler için bir yöntem — SiberAI Kaynaklar</title>
+  <meta name="description" content="Keşif, test etmenize izin verilen bir sistem hakkında olguların disiplinli toplanmasıdır. Açık kaynak istihbaratı (OSINT) zaten kamuya açık bilgileri…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Yetkili keşif ve OSINT: izniniz olan testler için bir yöntem — SiberAI Kaynaklar">
+  <meta property="og:description" content="Keşif, test etmenize izin verilen bir sistem hakkında olguların disiplinli toplanmasıdır. Açık kaynak istihbaratı (OSINT) zaten kamuya açık bilgileri…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Yetkili keşif ve OSINT: izniniz olan testler için bir yöntem — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Keşif, test etmenize izin verilen bir sistem hakkında olguların disiplinli toplanmasıdır. Açık kaynak istihbaratı (OSINT) zaten kamuya açık bilgileri…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Yetkili keşif ve OSINT: izniniz olan testler için bir yöntem",
+      "description": "Keşif, test etmenize izin verilen bir sistem hakkında olguların disiplinli toplanmasıdır. Açık kaynak istihbaratı (OSINT) zaten kamuya açık bilgileri…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html">Authorized reconnaissance and OSINT: a methodology for tests you have permission to run</a></p>
+    <h1>Yetkili keşif ve OSINT: izniniz olan testler için bir yöntem</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Keşif, test etmenize izin verilen bir sistem hakkında olguların disiplinli toplanmasıdır. Açık kaynak istihbaratı (OSINT) zaten kamuya açık bilgileri kullanır. İkisi de oturum açma, bir kontrolü aşma veya insanların özel hayatını derleme ruhsatı değildir. Bu yöntem yazılı bir kapsamla başlar, kamuya açık veya kapsam içi kaynaklarda kalır, her olguyu kaynağıyla kaydeder ve bir sonraki adımın yetkisiz erişim gerektireceği anda durur. Sözleşmeli test uzmanları, program kapsamında kalan ödül katılımcıları ve kendi saldırı yüzeyini haritalayan savunmacılar için yazılmıştır.</p>
+<h2>Önce izin, sonra merak</h2>
+<p>Herhangi bir aramadan önce dört sorunun yanıtını yazın:</p>
+<ol>
+<li><strong>Bunu kim yetkilendirdi?</strong> Bir sözleşme, bir hata ödülü kapsam sayfası veya <em>kendi</em> kuruluşunuzun kamuya açık varlığını envantere almanız.</li>
+<li><strong>Kapsamda ne var?</strong> Alan adları, IP aralıkları, uygulamalar ve açıkça <em>kapsam dışı</em> varlıklar (üçüncü taraf SaaS, personelin kişisel hesapları, listelenmemiş bağlı şirketler).</li>
+<li><strong>Ne yasak?</strong> Personele sosyal mühendislik, postalara erişim, parola deneme ve iş kurallarının dışladığı her teknik.</li>
+<li><strong>Notlar nerede duracak ve kim görecek?</strong> Keşif notları sızarsa bir saldırgana yetecek ayrıntıyı sıkça barındırır.</li>
+</ol>
+<p>Yanıtlar bulanıksa başlamazsınız. “Şirket ünlü” bir kapsam değildir. “Bir alt alan buldum, öyleyse serbest” ödül raporlarının reddedilme ve kariyerlerin zedelenme yoludur.</p>
+<h2>İşi dürüst tutan tanımlar</h2>
+<ul>
+<li><strong>Keşif</strong>, yetkili bir testi veya savunma envanterini destekleyen yapılandırılmış bilgi toplamadır.</li>
+<li><strong>OSINT</strong>, <em>kamuya açık</em> kaynakların kullanımıdır: yayımlanmış siteler, genel DNS, şirket blogları, iş ilanları, sertifika şeffaflık günlükleri ve bir işletmecinin veya kişinin zaten görünür kıldığı benzer kayıtlar.</li>
+<li><strong>Saldırı yüzeyi</strong>, yetkisiz bir kişinin bir sistemle <em>etkileşebileceği</em> arayüzlerin kümesidir — sizin veya müşterinizin onu küçültebilmesi için haritalanır.</li>
+<li><strong>Etkin kontroller</strong> (dokunmanıza izin verilen bir servise bağlanmak) kamuya açık kayıtları okumakla aynı şey değildir. Bu çizgiyi yalnızca yetki söylediğinde ve yalnızca kapsam içi adreslerde geçin.</li>
+<li><strong>İfşa, takip veya özel kişiler hakkında dosya derlemek</strong> güvenlik testi değildir. Kurumsal bir iletişim sayfasında görünen personel adları, yetkili bir test için <em>rol bağlamı</em> olarak not edilebilir; ev adresleri, aile ayrıntıları ve kişisel hesaplar dosyanızın dışında kalır.</li>
+</ul>
+<h2>Yedi adımlık bir yöntem</h2>
+<h3>1. Kapsamı kâğıt üzerinde dondurun</h3>
+<p>Resmi alan ve aralık listesini laboratuvar günlüğüne kopyalayın. Tarih atın. Müşteri sonra bir varlık eklerse bir ek yazın. Kapsamı “yardımcı olmak için” kendiliğinizden genişletmeyin.</p>
+<h3>2. Kuruluşun zaten yayımladığını envantere alın</h3>
+<p>Kuruluşun kontrol ettiği kaynaklarla başlayın: kurumsal site, kariyer sayfaları, kamu belgeleri, durum sayfaları ve resmi sosyal hesaplar. Ürün adlarını, teknoloji ipuçlarını ve müşteriler için düşünülmüş iletişim yollarını kaydedin. İş ilanları sıkça yığınlardan söz eder; bunları kapsam <em>içinde</em> sonra doğrulanacak ipuçları olarak görün, rastgele bir bulut hesabını tarama gerekçesi olarak değil.</p>
+<h3>3. Kapsam içi alanlardaki kamuya açık adları ve sertifikaları haritalayın</h3>
+<p>Genel DNS ve sertifika şeffaflığı, tanıtım sitesinin duyurmadığı adları listeleyebilir. Size verilen alanlarda kalın. Bir ad açıkça üçüncü bir tarafa veya bir kişiye aitse kapsam dışı işaretleyip geçin. Amaç, hemen yokladığınız sürpriz yığını değil, müşterinin veya ödül programının doğrulayacağı <em>aday</em> varlıkların temiz bir listesidir.</p>
+<h3>4. Olgu, çıkarım ve boşlukları ayırın</h3>
+<p>Notlardaki her satır etiketlenmelidir:</p>
+<ul>
+<li><strong>Olgu:</strong> “Resmi belgeler sitesi bir AB durum sayfası listeliyor,” URL ve tarihle.</li>
+<li><strong>Çıkarım:</strong> “Kariyer sayfası Kubernetes’ten söz ediyor, ekip onu çalıştırıyor olabilir,” doğrulanmamış olarak açıkça işaretlenir.</li>
+<li><strong>Boşluk:</strong> “Kök alanda kamuya açık security.txt bulunamadı,” bir zafiyet olmasa da müşteri için işe yarar.</li>
+</ul>
+<p>Karışık notlar kurguya dönüşür. Kurgu kötü bir rapor olur.</p>
+<h3>5. Zaten kamuya açık olan teşhiri arayın, sonra <em>bildirin</em></h3>
+<p>Bazen bir belge, bir bulut listesi veya eski bir önizleme adı hiçbir oturum olmadan görünürdür. Kapsamdaysa kanıtı alın, durun ve kararlaştırılmış kanaldan sahibe söyleyin. Sorunu kanıtlamak için gerekenden çoğunu indirmeyin ve kamuya açık bir dosyayı özel bir sisteme basamak olarak kullanmayın. “Zaten açıktı” daha derin bir girişi yetkilendirmez.</p>
+<h3>6. Ancak yetki varsa, kapsam içi servislere nazikçe dokunun</h3>
+<p>İş kuralları canlı kontrollere izin veriyorsa, kapsam içi bir hostun hâlâ yanıt verdiğini doğrulayabilir veya işin izin verdiği en az gürültülü yolla bir servis başlığı toplayabilirsiniz. Bu ayrı bir yazının konusudur (bu serideki Nmap rehberine bakın). Doğrulanmış alanları taramaya veya varsayılan parolaları denemeye davet değildir. Yetki yalnızca OSINT ise kamuya açık kaynaklarda durursunuz.</p>
+<h3>7. Bir kupa listesi değil, bir yüzey haritası teslim edin</h3>
+<p>İşe yarar bir keşif raporu şunları içerir: bulunan kapsam içi varlıklar, müşterinin doğrulaması gerekenler, bilinçli olarak yok saydığınız kapsam dışı öğeler ve önerilen küçültmeler (unutulmuş bir adı emekli etmek, kamuya açık bir listeyi kilitlemek, bir iletişim dosyası eklemek). Kuruluşun iş amacıyla zaten yayımladığı dışında çalışanlara ait kişisel veriyi içermez.</p>
+<h2>Kamuya açık kaynak ve etkin test</h2>
+<table>
+<thead>
+<tr>
+<th>Etkinlik</th>
+<th>Tipik yetki</th>
+<th>Durma koşulu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resmi siteleri ve kamu belgelerini okumak</td>
+<td>Savunmacı veya kapsamı belli test uzmanı için genellikle izinli</td>
+<td>Verilmemiş bir hesap gerektiğinde</td>
+</tr>
+<tr>
+<td>Kapsam içi alanlar için genel DNS ve sertifika günlüklerini incelemek</td>
+<td>Genellikle OSINT olarak izinli</td>
+<td>Ad açıkça üçüncü bir tarafa veya bir kişiye aitse</td>
+</tr>
+<tr>
+<td>Kapsam içi bir hostun yanıt verdiğini doğrulamak</td>
+<td>Yalnızca iş etkin teste izin veriyorsa</td>
+<td>Aralık dışına çıktığınızda veya bırakmanız söylenen bir CDN kaynağına çarptığınızda</td>
+</tr>
+<tr>
+<td>Hesap açmak, parola tahmin etmek veya artakalmış kimlik bilgisi kullanmak</td>
+<td>“Keşif”in neredeyse hiçbir zaman parçası değildir</td>
+<td>Hemen — bu erişimdir, haritalama değil</td>
+</tr>
+<tr>
+<td>Personel veya müşteriler hakkında kişisel veri derlemek</td>
+<td>Bir test etkinliği değildir</td>
+<td>Başlamayın</td>
+</tr>
+</tbody>
+</table>
+<h2>Bir araç sayfasında görünmeyen etik</h2>
+<p>Notlar özensizse hız erdem değildir. Küçük bir siteyi örseleyecek veya yayımlanmış bir hız sınırını aşacak biçimde otomatik toplama yapmayın. Bir belge almak için meslektaş gibi davranmayın. Başkalarının verisinin kopyalarını işin gerektirdiğinden uzun tutmayın. Ödül programı “otomatik tarama yok” veya “üçüncü taraf servis yok” diyorsa o kural kazanır.</p>
+<p>Notları bir yazma asistanıyla toparlıyorsanız önce kişisel veriyi ve yayımlanmamış host listelerini çıkarın. <a href="https://siberai.net/tr">SiberAI</a> bir olgu/çıkarım/boşluk tablosunu okunabilir bir rapora çevirmenize yardım edebilir; müşterinin varlık listesinin ikinci bir kopyası olmamalıdır. <a href="https://siberai.net/tr/security">Güvenlik sayfası</a> duyarlı girdi için pratik bir hatırlatmadır; yalnızca yazmak için bir çalışma alanına ihtiyacınız varsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Kapsam, ad buldukça büyüyen bir duygu değil, bir belgedir.</li>
+<li>OSINT, kamuya açık bilgi artı disiplindir; bir arka kapı değildir.</li>
+<li>Olgu, çıkarım ve boşlukları etiketlemezseniz raporunuz güven uydurur.</li>
+<li>Kamuya açık teşhir raporlanır, merdiven olarak kullanılmaz.</li>
+<li>Sözleşme söylemedikçe insanlar kapsam içi varlık değildir; söylease bile sakladığınızı en aza indirin.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Bir şirketi arama motorunda aramak zaten “hacking” midir?</strong><br/>
+C: Kamuya açık sayfaları okumak bir girme değildir. Hesaplara, özel panellere veya kapsam dışı sistemlere geçmek öyledir. Etik soru ne topladığınız, neden topladığınız ve bunu yapmanızın istenip istenmediğidir.</p>
+<p><strong>S: Bir alt alan listede yoktu ama açıkça müşteriye ait. Test edebilir miyim?</strong><br/>
+C: Kaydedin ve sorun. Birçok ödül programı önce unutulmuş adın bildirilmesini ister. Sahipliğin izin olduğunu varsaymayın.</p>
+<p><strong>S: Çalışanları profillemek için kişi arama sitelerini kullanabilir miyim?</strong><br/>
+C: Nadir, açık bir kırmızı takım kuralı söylemedikçe profesyonel keşifin parçası olarak hayır — o zaman bile en aza indirin ve özel hayat ayrıntılarını saklamayın. İşe yarar işin çoğu buna hiç ihtiyaç duymaz.</p>
+<p><strong>S: Sitelerin arşiv kopyaları ne olacak?</strong><br/>
+C: Kamuya açık arşivler meşru OSINT olabilir. Eski bir sayfayı artık kamuya açık olmayan bir sisteme erişim ruhsatı gibi görmeyin ve arşivin hâlâ gösterdiği kişisel veride dikkatli olun.</p>
+<p><strong>S: Bunu yasal olarak nasıl pratik ederim?</strong><br/>
+C: <em>Kendi</em> projenizin kamuya açık alanlarını envantere alın veya bu amaçla kurulmuş laboratuvar ve eğitim senaryolarını kullanın. Portföy için rastgele bir marka seçmeyin.</p>
+<p><strong>S: Bulduğum her şeyin ekran görüntüsünü tutmalı mıyım?</strong><br/>
+C: Bildireceğiniz olgu için, tarihleriyle, asgari kanıtı tutun. Fazla görüntü sızıntı riskini artırır ve bulguyu nadiren iyileştirir.</p>
+<p><strong>S: Keşif, hemen bildirmem gereken bir olaya ne zaman dönüşür?</strong><br/>
+C: Canlı kişisel veriye, açık bir yedeğe veya istemediğiniz bir erişime rastladığınızda. Durun, daha fazla gezmeyin ve işin veya ödül ilkesinin acil iletişimini kullanın.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/03-owasp-top-10.tr.html">Önceki: Savunmacılar için OWASP Top 10: her risk ne anlama gelir ve nasıl önlenir</a>
+    <a href="/siberai-kaynaklar/guides/05-nmap-network-audit.tr.html">Sonraki: Ağ denetimi için Nmap: güvenli varsayılanlar, envanter ve sonuçları okumak</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

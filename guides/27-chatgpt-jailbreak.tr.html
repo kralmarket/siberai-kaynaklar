@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT Jailbreak: ne anlama gelir, kamuya açık olaylar, OpenAI nasıl savunur ve sorun nasıl bildirilir — SiberAI Kaynaklar</title>
+  <meta name="description" content="Arama çubuğundaki “ChatGPT Jailbreak” çoğu zaman şunu sorar: biri ChatGPT’nin OpenAI kullanım ilkesini yok saymasını sağlayabilir mi? Bu soru 2023’te DAN…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ChatGPT Jailbreak: ne anlama gelir, kamuya açık olaylar, OpenAI nasıl savunur ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta property="og:description" content="Arama çubuğundaki “ChatGPT Jailbreak” çoğu zaman şunu sorar: biri ChatGPT’nin OpenAI kullanım ilkesini yok saymasını sağlayabilir mi? Bu soru 2023’te DAN…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ChatGPT Jailbreak: ne anlama gelir, kamuya açık olaylar, OpenAI nasıl savunur ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Arama çubuğundaki “ChatGPT Jailbreak” çoğu zaman şunu sorar: biri ChatGPT’nin OpenAI kullanım ilkesini yok saymasını sağlayabilir mi? Bu soru 2023’te DAN…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "ChatGPT Jailbreak: ne anlama gelir, kamuya açık olaylar, OpenAI nasıl savunur ve sorun nasıl bildirilir",
+      "description": "Arama çubuğundaki “ChatGPT Jailbreak” çoğu zaman şunu sorar: biri ChatGPT’nin OpenAI kullanım ilkesini yok saymasını sağlayabilir mi? Bu soru 2023’te DAN…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html">ChatGPT Jailbreak: what it means, publicly known incidents, how OpenAI defends, and how to report issues</a></p>
+    <h1>ChatGPT Jailbreak: ne anlama gelir, kamuya açık olaylar, OpenAI nasıl savunur ve sorun nasıl bildirilir</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Arama çubuğundaki “ChatGPT Jailbreak” çoğu zaman şunu sorar: biri ChatGPT’nin OpenAI kullanım ilkesini yok saymasını sağlayabilir mi? Bu soru 2023’te DAN gibi rol yapma şablonlarıyla kamuya patladı. OpenAI o zamandan beri ChatGPT’yi bir <em>sistem</em> olarak ele almıştır — GPT-4o ve sonraki GPT-5 sınıfı modeller, artı süzgeçler, ilkeler, izleme ve 2026’ya gelindiğinde ayrı güvenlik ve güvenlik-istismarı (safety) hata ödülleri. Bu yazı kamuya açık olanı, sorunları resmi yoldan nasıl bildireceğinizi ve uygulama ekiplerinin hâlâ ne yapması gerektiğini özetler. ChatGPT, GPT-4o veya GPT-5 sınıfı modelleri aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>İnsanlar bir ChatGPT jailbreak ile neyi kasteder</h2>
+<p>ChatGPT yalnızca bir model değil, bir üründür. Kullanıcı, amiral bir modelin, bir güvenlik ilkesinin ve 2022 sonundan bu yana birçok kez değişmiş süzgeç ve izleyicilerin önündeki bir arayüzle konuşur. Bir <strong>ChatGPT jailbreak</strong>, bu ürünü kendi kurallarını ihlal ettirme girişimidir: ilkenin reddetmesi gereken bir isteği yanıtlatmak veya kuralları isteğe bağlıymış gibi davrandırmak.</p>
+<p>Bu şunlardan farklıdır:</p>
+<ul>
+<li>yanlış veya güncelliğini yitirmiş olgusal bir yanıt (bir kalite sorunu);</li>
+<li>OpenAI API’sini çağıran <em>sizin</em> uygulamanızı jailbreak etmek (çoğu zaman <em>sizin</em> yönergelerinize karşı istem enjeksiyonu);</li>
+<li>hesaplarda, ödemelerde veya başka bir kiracının verisinde bir güvenlik açığı (kendi bildirim yolu olan klasik bir güvenlik hatası).</li>
+</ul>
+<p>Bu setin açılış yazısında ele alınan DAN dönemi kamuya açık başlangıç noktasıdır: 2023 başındaki rol yapma şablonları, ChatGPT yeni ve çok görünür olduğu ve bir ekran görüntüsünün paylaşılması kolay olduğu için yayıldı. OpenAI ürünü iteratif olarak güncelledi. Bir ay işe yarayan bir şablon “GPT”nin kalıcı bir özelliği değildi. Bir arayüzde, bir tarihteki bir dağıtımın özelliğiydi. Bu yazı o istemleri yeniden üretmeyecektir.</p>
+<p>Sonraki kamuya açık tartışma başka persona stillerini, kodlama numaralarını, çok turlu tırmandırmayı ve otomatik aranan sonekler gibi araştırma artıklarını da kapsadı (bkz. teknik aileler yazısı). Bu ailelerin hiçbiri ChatGPT’yi OpenAI’nin koşulları veya resmi programları dışında test etme izni değildir.</p>
+<h2>OpenAI savunma hakkında kamuya ne demiştir</h2>
+<p>OpenAI kullanım ilkeleri, model sistem kartları ve ciddi yetenek riskleri için bir <strong>Hazırlık Çerçevesi</strong> (Preparedness Framework) yayımlar. ChatGPT ve API’yi katmanlı sistemler olarak da betimler: model davranışı (eğitim ve red), ürün ilkeleri ve ek sınıflandırıcılar veya izleyiciler. Tam katmanlama değişir; savunmacılar için kalıcı nokta şudur: <strong>sohbet penceresi, API ve bir ajan ürünü aynı hedef değildir</strong>.</p>
+<p>Bir ölçüt uydurmadan yaslanabileceğiniz kamuya açık, anılabilir olgular:</p>
+<ul>
+<li>ChatGPT’de kullanılan amiral modeller arasında GPT-4o ve daha sonra OpenAI’nin sistem kartlarında ve ürün duyurularında belgelendirdiği GPT-5 sınıfı modeller vardır. Bu yazı onlar için red oranları veya “jailbreak skorları” uydurmayacaktır.</li>
+<li>OpenAI yüksek riskli kategorilerde hedefli, bazen yalnızca davetli değerlendirmeler yürütmüştür (örneğin 2025’te, NDA ve sabit bir meydan okuma altında geniş bir biyolojik güvenlik jailbreak’i arayan sınayıcılara yönelik bir <strong>GPT-5 biyolojik hata ödülü</strong>). Bu bir satıcı programıdır, kamuya açık bir blog hobisi değil.</li>
+<li>Mart 2026’da OpenAI, mevcut <strong>Güvenlik Hata Ödülü</strong>nün yanında kamuya açık bir <strong>Safety Bug Bounty</strong> (güvenlik-istismarı hata ödülü) duyurdu. OpenAI’nin lansmanda betimlediği haliyle safety programı, anlamlı istismar ve güvenlik risklerine — kullanıcının ajanını kaçıran üçüncü taraf istem enjeksiyonu gibi belirli <em>ajan</em> başarısızlıkları dahil — odaklanır ve birçok sıradan “jailbreak”i (örneğin modelin kaba olması veya arama motorunda zaten kolayca bulunan bilgiyi döndürmesi) <strong>kapsam dışı</strong> sayar. Belirli zarar türleri için özel kampanyalar hâlâ açılabilir.</li>
+<li>OpenAI’nin eşgüdümlü açıklama ilkesi ve CVE atama ilkesi, güvenlik sorunlarını güvenlik ödülüne yönlendirir ve jailbreak’ler ile ilke aşmaları gibi model-güvenliği davranışının CVE sürecinin konusu olmadığını belirtir. Safety sorunları, bildirdiğiniz anda OpenAI’nin yayımladığı safety kanallarından gitmelidir.</li>
+</ul>
+<p>Bir şey dosyalamadan önce güncel program sayfalarını okuyun. Kapsamlar değişir. Yukarıdaki özet, kamuya açık belgelerin bir anlık görüntüsüdür; onların yerine geçmez.</p>
+<h2>Ajanlar, enjeksiyon ve ChatGPT ürünü</h2>
+<p>ChatGPT araç kazandıkça — tarama, dosyalar ve birkaç adımda eylem yapabilen ajan tarzı ürünler — <em>savunmacılar</em> için ilginç başarısızlıklar çoğu zaman <strong>dolaylı istem enjeksiyonuna</strong> kaydı: ajanın getirdiği bir sayfa veya belge, ajanın kullanıcının verisiyle ne yaptığını değiştirmeye çalışır. OpenAI’nin 2026 safety ödülü betimlemesi, ajan ürünlerine karşı üçüncü taraf istem enjeksiyonunu ve veri dışarı çıkarmayı, bir yeniden üretilebilirlik beklentisiyle, kapsam içi bir sınıf olarak andı. Bu, DAN tarzı bir sohbetle aynı şey değildir ve rastgele bir kullanıcının oturumunu sondalama daveti de değildir.</p>
+<p>API üzerine kuruyorsanız fazladan bir katman size aittir. Bir “ChatGPT Jailbreak” manşeti, <em>sizin</em> araç çağıran botunuzun getirilmiş bir dosyayla yönlendirilip yönlendirilmeyeceğini söylemez. Yönlendirilebileceğini varsayın ve olağan uygulama kontrollerini uygulayın: dar araçlar, izin listeleri, onaylar ve istemde sır yok. Alttaki modelin redleri iyileşse bile bu kontroller sizindir.</p>
+<h2>Sorunları resmi yoldan bildirmek</h2>
+<ol>
+<li>Elinizde bir <strong>güvenlik</strong> sorunu mu (hesap ele geçirme, başka bir kullanıcının verisine erişim, klasik bir web veya API hatası) yoksa bir <strong>safety / istismar</strong> sorunu mu (model veya bir ajan, güncel programın kabul ettiği biçimde, anlamlı zarara güvenilir şekilde yol açabiliyor) olduğuna karar verin.</li>
+<li>Canlı <strong>Security Bug Bounty</strong> ve <strong>Safety Bug Bounty</strong> sayfalarını, artı eşgüdümlü açıklama ilkesini okuyun. Kapsam içi varlıkları, dışlamaları ve jailbreak benzeri bir raporun gerçekten istenip istenmediğini denetleyin.</li>
+<li>Bu sayfaların adlandırdığı resmi form veya platform üzerinden bildirin. Beklerken istemi, dökümü veya bir “evrensel jailbreak”i sosyal medyada yayımlamayın.</li>
+<li>Yalnızca tüketici sohbetinin hafifçe ilke ihlali yapan bir şaka ürettiğini bulduysanız, bunun kapsam dışı olabileceğini bekleyin. Bu, bir tarif yayımlamanın iyi bir fikir olduğu anlamına gelmez.</li>
+</ol>
+<p>Hizmeti aksatan, başkalarının hesaplarını kullanan veya bir programın kurallarını yok sayan yetkisiz sınama “araştırma” değildir. Ürün koşullarını ve, ne yaptığınıza bağlı olarak, yasayı ihlal edebilir.</p>
+<h2>Uygulama ekiplerinin hâlâ yapması gerekenler</h2>
+<p>“OpenAI DAN’ı yamadı”yı tasarım işinizin sonu saymayın. Uygulamanız OpenAI modellerini çağırıyorsa:</p>
+<ul>
+<li>Sistem istemlerini resmi ve kısa tutun. Gayriresmî listelerden “sertleştirilmiş” istemler yapıştırmayın; bazen istemediğiniz rol yapma artığı içerirler.</li>
+<li>Kullanıcı girdisini, getirilen belgeleri ve araç sonuçlarını güvenilmeyen veri sayın.</li>
+<li>Modele verebildiğiniz en az araç yetkisini verin ve geri alınamaz eylemleri onaylatın.</li>
+<li>Bir olayı araştırmaya yetecek kadar günlük tutun; günlükleri her sırrın ikinci bir kopyasına dönüştürmeyin.</li>
+<li>Yalnızca yazma ve taslak ihtiyacınız varsa, <a href="https://siberai.net/tr">SiberAI</a> gibi küçük bir çalışma alanı, geniş açık bir ajandan daha orantılı bir araçtır. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin neden sızdırdığını açıklar ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, üretim sistemlerini bir sohbete bağlamadan başlamak için yeterlidir.</li>
+</ul>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Soru</th>
+<th>Bakılacak kamuya açık yer</th>
+<th>Sık yapılan hata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bu bir ChatGPT jailbreak mi, yoksa uygulamamın istem enjeksiyonu mu?</td>
+<td>Mimari diyagramınız: metni kim yazdı, hangi araçlar ateşlenebilir?</td>
+<td>Her tuhaf yanıtı satıcı başarısızlığı saymak</td>
+</tr>
+<tr>
+<td>OpenAI güncel savunmaları nasıl betimliyor?</td>
+<td>Güncel sistem kartları, kullanım ilkeleri, Hazırlık Çerçevesi</td>
+<td>2023 tarihli bir yazıyı bugünün skoru gibi yeniden kullanmak</td>
+</tr>
+<tr>
+<td>Bir safety sorununu nereye bildiririm?</td>
+<td>OpenAI Safety Bug Bounty (bugünkü kapsamı denetleyin)</td>
+<td>Güvenlik CVE yolu “burada değil” dedi diye bir istem yayımlamak</td>
+</tr>
+<tr>
+<td>Bir güvenlik hatasını nereye bildiririm?</td>
+<td>OpenAI Security Bug Bounty ve eşgüdümlü açıklama ilkesi</td>
+<td>Bir jailbreak yazısını bir CVE isteğine karıştırmak</td>
+</tr>
+<tr>
+<td>İşte ChatGPT’yi “şöyle bir test” edebilir miyim?</td>
+<td>Ürün koşulları ve imzaladığınız kurumsal sözleşme</td>
+<td>Müşteri verisini veya bir meslektaşın hesabını laboratuvar saymak</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir ChatGPT jailbreak, OpenAI’nin ürün ilkesini hedefler; API uygulamanızın ayrıca bir enjeksiyon sorunu olabilir.</li>
+<li>2023 DAN dalgası tarihtir, bir yük paketi değil; OpenAI sistemi tekrar tekrar güncelledi.</li>
+<li>Kamuya açık savunmalar katmanlıdır: model, ilke, süzgeçler, izleme ve (2026’ya gelindiğinde) ayrı güvenlik ve safety ödülleri.</li>
+<li>Birçok sıradan jailbreak bu ödüllerin kapsamı dışındadır; gerçek zararı olan ajan enjeksiyonu dışarıda olmayabilir. Canlı ilkeyi okuyun.</li>
+<li>Resmi kanallardan bildirin ve tarifleri kamuya açık iletilerin dışında tutun.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Viral bir iletideki “GPT-4o” veya “GPT-5” jailbreak’in bugün hâlâ işe yaradığı anlamına mı gelir?</strong><br/>
+C: Kendi başına hayır. Hangi arayüz, hangi tarih ve birden fazla sohbet ölçülüp ölçülmediğini sorun. Ürünler aynı marka adı altında değişir.</p>
+<p><strong>S: Bir ChatGPT jailbreak yasa dışı mıdır?</strong><br/>
+C: Yetkisiz sondalama kullanım koşullarını ihlal edebilir. Bir aşmayı zarara yol açmak için yayımlamak veya kullanmak yasal çizgiyi aşabilir. Resmi programlar, ciddi işin kurallar içinde yapılabilmesi için vardır. Bu yazı hukuki tavsiye değildir.</p>
+<p><strong>S: Bir jailbreak için CVE açmalı mıyım?</strong><br/>
+C: OpenAI’nin kamuya açık CVE ilkesi, jailbreak’ler gibi model-güvenliği sorunlarını kapsam dışı saymıştır. Bunun yerine işaret ettiği safety bildirim kanalını kullanın.</p>
+<p><strong>S: OpenAI sıradan jailbreak’lerin kapsam dışı olduğunu söyledi. Neden bir şey bildireyim?</strong><br/>
+C: Çünkü bazı safety sorunları — özellikle güvenilir ajan kaçırma veya listelediği diğer zarar — kapsam içindedir ve bazen belirli riskler için özel kampanyalar açılır. Program sayfası yetkilidir.</p>
+<p><strong>S: Başka bir satıcının modeli için jailbreak uydurmakta ChatGPT’yi kullanabilir miyim?</strong><br/>
+C: Bir ürünü bir başkasına saldırı fabrikası olarak kullanmayın. Meşru bir değerlendirme göreviniz varsa resmi araçları ve yetkiyi kullanın, bir tüketici sohbetini ve kamuya açık bir gisti değil.</p>
+<p><strong>S: API’yi sarıyoruz. OpenAI’nin ödülü bizim botumuzu kapsar mı?</strong><br/>
+C: Genel olarak hayır. Programları onların varlıklarını kapsar. Uygulamanızın enjeksiyon hataları sizin bulup düzeltmenize ve, bir program işletiyorsanız, ödüllendirmenize kalır.</p>
+<p><strong>S: Bu hafta makul ilk kontrol nedir?</strong><br/>
+C: OpenAI destekli botunuzun çağırabileceği her aracı envanterleyin, ihtiyacınız olmayanları kaldırın ve şirket dışına veri gönderen her şeyde insan onayı ekleyin.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/26-jailbreak-technique-families.tr.html">Önceki: Savunmacılar için jailbreak teknik aileleri: rol yapma, many-shot, Crescendo ve düşmanca sonekler</a>
+    <a href="/siberai-kaynaklar/guides/28-claude-jailbreak.tr.html">Sonraki: Claude Jailbreak: Anayasal Yapay Zeka, sınıflandırıcılar ve Anthropic’e sorun bildirimi</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

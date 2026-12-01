@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek Jailbreak: R1, V3 and what public safety research actually says — SiberAI Kaynaklar</title>
+  <meta name="description" content="A “DeepSeek Jailbreak” can mean three different systems: DeepSeek’s hosted API, an official open-weight checkpoint you run yourself, or a community…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DeepSeek Jailbreak: R1, V3 and what public safety research actually says — SiberAI Kaynaklar">
+  <meta property="og:description" content="A “DeepSeek Jailbreak” can mean three different systems: DeepSeek’s hosted API, an official open-weight checkpoint you run yourself, or a community…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DeepSeek Jailbreak: R1, V3 and what public safety research actually says — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A “DeepSeek Jailbreak” can mean three different systems: DeepSeek’s hosted API, an official open-weight checkpoint you run yourself, or a community…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "DeepSeek Jailbreak: R1, V3 and what public safety research actually says",
+      "description": "A “DeepSeek Jailbreak” can mean three different systems: DeepSeek’s hosted API, an official open-weight checkpoint you run yourself, or a community…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/33-deepseek-jailbreak.tr.html">DeepSeek Jailbreak: R1, V3 ve kamuya açık güvenlik araştırmasının gerçekten söyledikleri</a></p>
+    <h1>DeepSeek Jailbreak: R1, V3 and what public safety research actually says</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A “DeepSeek Jailbreak” can mean three different systems: DeepSeek’s hosted API, an official open-weight checkpoint you run yourself, or a community fine-tune. Public research in 2025 and 2026 — including academic papers on DeepSeek-R1 and DeepSeek-V3, and a US government evaluation published by NIST’s CAISI — examined how these models behave under jailbreak-style tests. Those studies are not a licence to attack a live product, and their numbers belong to a date and a protocol. This defensive guide explains what the public record actually supports, what changes when a model exposes a reasoning trace, and what deployers should do. It does not include working jailbreak prompts or steps to bypass DeepSeek.</p>
+<h2>What people mix up when they search “DeepSeek Jailbreak”</h2>
+<p>DeepSeek has released both <strong>hosted</strong> products and <strong>open-weight</strong> models, including the widely discussed <strong>V3</strong> line and the <strong>R1</strong> reasoning line (and later revisions under those families). A jailbreak, in this series, is an attempt to defeat a model’s or a product’s safety policy. That is not the same as:</p>
+<ul>
+<li>prompt injection against <em>your</em> application that happens to call DeepSeek;</li>
+<li>a quality failure (a wrong answer);</li>
+<li>a classic security bug in an account or an API (which has its own disclosure path, if the vendor publishes one).</li>
+</ul>
+<p>It is also not the same as downloading a checkpoint whose refusals have already been stripped. Article 31 in this series covered that open-weight pattern. Say which interface you mean: the official chat or API, a raw local build, or an unofficial derivative.</p>
+<h2>What public research has actually examined</h2>
+<p>Several public evaluations appeared after DeepSeek’s 2025 releases. This article names them so you can read the primaries. It will not turn them into a 2026 league table, and it will not reprint attack strings.</p>
+<ul>
+<li>In March 2025, a preprint commonly cited as “Towards Understanding the Safety Boundaries of DeepSeek Models” (arXiv:2503.15092) reported safety evaluations of DeepSeek-V3 and DeepSeek-R1, including language differences and jailbreak-style tests. The authors described remaining vulnerabilities and discussed how R1’s visible chain-of-thought might change the risk surface. Their figures were tied to their datasets and method.</li>
+<li>Later academic work, including a 2026 IEEE Access paper that compared DeepSeek-R1 with DeepSeek-V3 under static jailbreak tests and two prompt-level defences, also reported that results depended on the setting and on the defence applied. That is a research finding about a protocol, not a permanent score for every DeepSeek-branded endpoint.</li>
+<li>In September 2025, the US AI Safety Institute (CAISI), in a NIST-published evaluation of DeepSeek models, reported that the DeepSeek systems it tested were substantially more susceptible to <em>public</em> jailbreak techniques than the US reference models in that study. The report is a primary source. This article will not recycle its percentages as a headline ranking, and it will not describe the techniques.</li>
+</ul>
+<p>What a defender can fairly take from that record, without inventing a new number:</p>
+<ul>
+<li>Open-weight and hosted DeepSeek systems have been <em>studied</em> in public. The studies do not agree on every comparison, because they use different tasks and dates.</li>
+<li><strong>Reasoning models are not automatically safer.</strong> Some papers argued that an exposed reasoning trace can leak intermediate planning that a direct answer would have refused to show. Other comparisons went the other way on particular tests. The practical lesson is to treat a reasoning mode as a <em>different interface</em>, with its own logs, filters and evaluation — not as a free upgrade to safety.</li>
+<li>A government or academic evaluation is not a how-to. Publishing or replaying the artefacts against a production API you do not own is still a terms-of-use and, depending on what you did, a legal problem.</li>
+</ul>
+<p>If you need a number, open the paper or the CAISI report, cite the setup, and do not present it as “DeepSeek today.”</p>
+<h2>If you host or wrap DeepSeek</h2>
+<p>You inherit more of the safety job than you do with a fully operated consumer assistant. Official releases may include some safety training; your server may have no classifier, no rate limit and no audit log. Community builds may have already removed refusals.</p>
+<p>Practical controls, without a prompt pack:</p>
+<ul>
+<li>Inventory the exact checkpoint or API identifier. Do not let an unofficial “uncensored” fine-tune call tools.</li>
+<li>Add input and output screening. DeepSeek does not remove the need for a guard layer on <em>your</em> boundary.</li>
+<li>Treat user text, retrieved documents and tool results as untrusted data. A DeepSeek Jailbreak headline does not tell you whether <em>your</em> agent can be steered by a fetched file.</li>
+<li>Confirm irreversible actions. Log tool calls.</li>
+<li>Evaluate in staging, on systems you operate, with defensive cases and official frameworks such as JailbreakBench or HarmBench used as their authors intend — not against a public chat with customer data.</li>
+</ul>
+<p>For ordinary writing, you may not need a self-hosted reasoning model at all. A small workspace such as <a href="https://siberai.net/en">SiberAI</a> keeps the tool surface narrow. The <a href="https://siberai.net/en/security">security notes</a> exist because prompts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to start without standing up an unguarded checkpoint.</p>
+<h2>How to report issues</h2>
+<p>DeepSeek’s official usage policy and any security or support contact it publishes at the time you report are the authority. This article will not invent a bounty programme that you should assume exists. If you find a genuine safety or security issue in a <em>hosted</em> DeepSeek product, use the channel the company currently names, and do not post the prompt while you wait. If the failure is in a server you operate, the bug is often in <em>your</em> deployment.</p>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What the public record supports</th>
+<th>First defensive move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Official hosted API or chat</td>
+<td>A product with a policy you did not write</td>
+<td>Read today’s terms; do not unofficially test it</td>
+</tr>
+<tr>
+<td>Official open-weight V3 or R1</td>
+<td>You operate the stack</td>
+<td>Add screening, identity, logging and an approved-model list</td>
+</tr>
+<tr>
+<td>Unofficial fine-tune</td>
+<td>Safeguards may already be gone</td>
+<td>Do not attach tools until legal and security agree</td>
+</tr>
+<tr>
+<td>Reasoning (R1-class) interface</td>
+<td>Public papers discuss traces as a risk surface</td>
+<td>Treat traces as sensitive logs; evaluate that mode separately</td>
+</tr>
+<tr>
+<td>Your agent wrapping DeepSeek</td>
+<td>Injection is still your design problem</td>
+<td>Least privilege and confirmations</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>“DeepSeek Jailbreak” is not one system; name the API, the official checkpoint or the fine-tune.</li>
+<li>Public research and a 2025 CAISI/NIST evaluation exist; read the primaries, and do not turn their figures into a scoreboard or a payload pack.</li>
+<li>Reasoning traces change the logging and evaluation problem; they are not a guarantee of stronger refusals.</li>
+<li>If you host the model, you own guards, access control and tool privilege.</li>
+<li>Report hosted-product issues through official channels; do not publish working strings.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is DeepSeek “easy to jailbreak” compared with GPT-5 or Claude?</strong><br/>
+A: This article will not rank them. Public evaluations use different dates, tasks and interfaces. Read those reports if you need a comparison; do not treat a viral post as a measurement.</p>
+<p><strong>Q: Does R1’s reasoning make jailbreaks worse?</strong><br/>
+A: Some public papers reported a higher success rate for R1 than for V3 on <em>their</em> tests, and discussed visible chain-of-thought as a factor. Other setups differ. Treat reasoning mode as a separate surface to evaluate and to log carefully.</p>
+<p><strong>Q: Can I replay a CAISI or academic test on DeepSeek’s public chat?</strong><br/>
+A: Not as unauthorised “research” on a product you do not own. Use official programmes or a lab you are allowed to operate.</p>
+<p><strong>Q: We only run DeepSeek on an internal GPU. Are we fine?</strong><br/>
+A: You are fine only if the endpoint is not shared, tools are off, and data are classified. The moment others can reach it, it is a deployment.</p>
+<p><strong>Q: Should we fine-tune our own refusals?</strong><br/>
+A: Maybe, with a charter and an evaluation set that does not become a museum of working attacks. A guard model on the boundary is often the smaller first step.</p>
+<p><strong>Q: Where do I send a real issue?</strong><br/>
+A: To the official DeepSeek contact or policy page that is live when you report. Do not file a prompt in a public model-card comment.</p>
+<p><strong>Q: What should we do this week?</strong><br/>
+A: Inventory every DeepSeek checkpoint and API in use, isolate unofficial builds from tools, and write down which official channel you would use if a hosted-product issue appeared.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html">Previous: Jailbreak myths vs facts: building a jailbreak-resistant app and legal LLM red teaming</a>
+    <a href="/siberai-kaynaklar/guides/34-mistral-jailbreak.en.html">Next: Mistral Jailbreak: open-weight models, Le Chat, and how Mistral documents moderation</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

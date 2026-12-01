@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRIDE ile tehdit modelleme: ekiplerin gerçekten bitirdiği hafif bir yöntem — SiberAI Kaynaklar</title>
+  <meta name="description" content="Tehdit modelleme, bir sistemi yayımlamadan veya zaten işlettiğiniz bir sistemi değiştirmeden önce “ne yanlış gidebilir ve buna ne yapacağız?” diye sormanın…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="STRIDE ile tehdit modelleme: ekiplerin gerçekten bitirdiği hafif bir yöntem — SiberAI Kaynaklar">
+  <meta property="og:description" content="Tehdit modelleme, bir sistemi yayımlamadan veya zaten işlettiğiniz bir sistemi değiştirmeden önce “ne yanlış gidebilir ve buna ne yapacağız?” diye sormanın…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="STRIDE ile tehdit modelleme: ekiplerin gerçekten bitirdiği hafif bir yöntem — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Tehdit modelleme, bir sistemi yayımlamadan veya zaten işlettiğiniz bir sistemi değiştirmeden önce “ne yanlış gidebilir ve buna ne yapacağız?” diye sormanın…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "STRIDE ile tehdit modelleme: ekiplerin gerçekten bitirdiği hafif bir yöntem",
+      "description": "Tehdit modelleme, bir sistemi yayımlamadan veya zaten işlettiğiniz bir sistemi değiştirmeden önce “ne yanlış gidebilir ve buna ne yapacağız?” diye sormanın…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/20-threat-modeling-stride.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html">Threat modeling with STRIDE: a lightweight method teams actually finish</a></p>
+    <h1>STRIDE ile tehdit modelleme: ekiplerin gerçekten bitirdiği hafif bir yöntem</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Tehdit modelleme, bir sistemi yayımlamadan veya zaten işlettiğiniz bir sistemi değiştirmeden önce “ne yanlış gidebilir ve buna ne yapacağız?” diye sormanın yapılandırılmış yoludur. STRIDE — Spoofing (kimliğe bürünme), Tampering (kurcalama), Repudiation (inkâr), Information disclosure (bilgi ifşası), Denial of service (hizmet reddi), Elevation of privilege (yetki yükseltme) — bir din değil, bir bellek yardımcısıdır. Bu rehber, tasarlamaya veya işletmeye yetkili olduğunuz bir sistemde bir öğleden sonra yürütebileceğiniz kısa bir çalıştayı gösterir. Sömürü tekniklerinin bir kataloğu değildir.</p>
+<p>Geç bir sızma testi, zaten var olan bir hatayı bulabilir. Bir model, tasarım hâlâ ucuza değişebilirken eksik bir kontrolü fark etmeye çalışır: kimliği doğrulanmamış bir yönetici yolu, bir ödemeyi kimin değiştirdiğini kanıtlayamayan bir günlük, sahipsiz bir dosya paylaşımı. Yine sınamalara ve incelemelere ihtiyacınız vardır. Model, nereye bakacağınızı ve hangi riskleri zaten kabul ettiğinizi söyler.</p>
+<p>İlk günde özel bir araç gerekmez. Bir yazı tahtası, güven sınırlarının bir çizimi ve kararları kaydeden bir not yeter. Kuruluşunuz zaten bir standart kullanıyorsa (bazı ekipler PASTA, LINDDUN veya bir satıcı şablonunu tercih eder) onu koruyun; STRIDE burada öğretilmesi kolay olduğu için durur.</p>
+<p>Yöntemin değeri, harflerin İngilizce olmasında değil, her okun bir soru üretmesindedir. “Bu okta kimliğe bürünme nasıl olur?” diye sormak, bir saldırı tarifini ezberlemekten daha güvenlidir ve daha hızlıdır. Çalıştayın sahibi de net olmalıdır: bir güvenlik uzmanının boş bir odaya konuşması değil, sistemi işleten ve kodu yazan kişilerin aynı çizime bakması. Aksi halde model, kimsenin uygulamadığı bir slayt olur. Kısa tutun ki gerçekten bitsin; bitmeyen bir matris, hiç başlamamış bir çalıştaydan daha ağırdır ve sonraki çeyrekte kimse onu güncellemez. Bu yüzden ilk hedef bütün şirket değil, tek bir sistem olmalıdır.</p>
+<p>Küçük bir ekipte bile bu alışkanlık bir ay içinde yerleşebilir: her yüksek etkili değişiklikten sonra bir sayfa, bir tarih, bir sahip. Üç ayda bir, kabul edilmiş risklerin hâlâ kabul edilebilir olup olmadığına bakın. Kabul, unutmak demek değildir; adı olan, tarihi olan ve yeniden konuşulacak bir karardır. Bu ayrımı yazılı tutmak, “o riski konuşmuştuk sanırım” cümlesinden çok daha ucuzdur ve yeni gelen birinin aynı tartışmayı sıfırdan açmasını da azaltır. Bir sayfalık sonuç dosyasını da herkesin bulabileceği bir yerde tutun; özel bir klasörde kaybolan model, unutulmuş bir karardır. Üç ay sonra aynı çizimi açıp “bu ok hâlâ böyle mi?” diye sormak, modeli canlı tutmanın en ucuz yoludur ve pahalı yeni bir modelleme aracı satın almayı da gerektirmez, yalnızca sahibinden istenen, takvimli ve kısa bir bakış küçük ve orta boy çoğu ekip için çoğu zaman ilk yıl boyunca bütünüyle yeterlidir.</p>
+<h2>Altı harf, savunmacı dilde</h2>
+<ul>
+<li><strong>Spoofing (kimliğe bürünme).</strong> Başka bir kullanıcı, hizmet veya ana makine gibi görünmek. Tipik kontroller: kimlik doğrulama, hizmetler arasında karşılıklı TLS, güvenebileceğiniz bir kayıt.</li>
+<li><strong>Tampering (kurcalama).</strong> Aktarımda veya dururken veriyi veya kodu değiştirmek. Tipik kontroller: bütünlük denetimleri, imzalı güncellemeler, en az yetkili yazma yolları, korunan yedekler.</li>
+<li><strong>Repudiation (inkâr).</strong> Kanıtlayamadığınız için bir eylemi inkâr edebilmek. Tipik kontroller: yeterince tam, zamanı eşlenmiş ve sessizce düzenlenmesi zor günlükler.</li>
+<li><strong>Information disclosure (bilgi ifşası).</strong> Verinin gitmemesi gereken yere gitmesi. Tipik kontroller: sınıflandırma, aktarımda ve dururken şifreleme, sıkı nesne izinleri, destek araçlarında kırmızı hareket.</li>
+<li><strong>Denial of service (hizmet reddi).</strong> Sistemi kullanılamaz kılmak. Tipik kontroller: hız sınırları, kotalar, kapasite, devretmeler ve sınanmış bir yedek (önceki yazıya bakın).</li>
+<li><strong>Elevation of privilege (yetki yükseltme).</strong> Hesabın yapması istenenden çoğunu yapmak. Tipik kontroller: en az yetki, rol haklarının incelenmesi, sürekli duran yönetici yok, her istekte denetlenen yetkilendirme.</li>
+</ul>
+<p>Her harf bir suçlama değil, bir sorudur. “Bu sınırda kimliğe bürünme nasıl olabilir?” başlamak için yeterlidir.</p>
+<h2>Bir öğleden sonra çalıştayı</h2>
+<ol>
+<li><strong>Bütün şirketi değil, bir sistemi seçin.</strong> Kamuya açık bir form, bir faturalama API’si veya bir yedek yolu iyi bir ilk hedeftir. Tasarımını konuşmaya izinli olduğunuzu doğrulayın.</li>
+<li><strong>Parçaları ve güven sınırlarını çizin.</strong> Kim kiminle, hangi ağ üzerinden, hangi kimlikle konuşur? “İnternet,” “uygulamamız,” “veritabanı” kutuları ve aradaki oklar bir başlangıçtır.</li>
+<li><strong>Her oku STRIDE ile yürüyün.</strong> Her okta her harf için ciddi bir madde bulamayacaksınız. İnanılır ve acı verici olanları yazın. Bilim kurguyu atlayın.</li>
+<li><strong>Her madde için var olan veya eksik bir kontrol adlandırın.</strong> “MFA zaten var,” “bugün denetim günlüğü yok,” “hız sınırı var ama belgelenmemiş.”</li>
+<li><strong>Karar verin.</strong> Azaltın, devredin, kabul edin (bir sahip ve bir gözden geçirme tarihiyle) veya tasarımı değiştirerek kaçının. Adsız kabul, bir karar değildir.</li>
+<li><strong>Bir sayfalık sonucu kaydedin:</strong> çizim (bir fotoğraf bile), liste, kararlar ve tarih. Büyük bir değişiklikten sonra yeniden bakmak için bir anımsatıcı koyun.</li>
+</ol>
+<h2>Hacimden çok nitelik</h2>
+<p>İşine yarar bir model kısa ve sahiplidir. Kimsenin güncellemediği 40 sayfalık bir matris, gerçekten düzelttiğiniz beş maddeden daha kötüdür. Yalnızca boş bir odaya konuşan bir güvenlik uzmanını değil, sistemi işleten ve kodu yazan birini dahil edin. Her stajyerden bir hafta sonu projesinin resmi modelini istemeyin; bir ödeme yolu veya kamuya açık bir veri içe aktarımı açmadan önce bir model isteyin.</p>
+<h2>Kısa bir örnek tablo</h2>
+<table>
+<thead>
+<tr>
+<th>Sınır</th>
+<th>STRIDE sorusu</th>
+<th>İnanılır sorun</th>
+<th>Karar taslağı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tarayıcı → web uygulaması</td>
+<td>Kimliğe bürünme</td>
+<td>Paylaşılan bir bilgisayarda oturum çerezi çalınması</td>
+<td>Kısa oturumlar, çıkış, <code>SameSite</code> çerezleri, yönetici için MFA</td>
+</tr>
+<tr>
+<td>Web uygulaması → veritabanı</td>
+<td>Bilgi ifşası</td>
+<td>Destek aracı tüm satırları okuyabilir</td>
+<td>Role dayalı görünümler, kırmızı hareket, kayıtlı erişim</td>
+</tr>
+<tr>
+<td>Yönetici → yedek deposu</td>
+<td>Kurcalama / yetki yükseltme</td>
+<td>Aynı yönetici canlı veriyi ve yedekleri silebilir</td>
+<td>Ayrı hesap, değişmez kopya, günlüklenmiş erişim</td>
+</tr>
+<tr>
+<td>İş ortağı API’si → uygulama</td>
+<td>Hizmet reddi</td>
+<td>Sınırsız içe aktarma işi</td>
+<td>Kota, eşzamansız kuyruk, birikmeye uyarı</td>
+</tr>
+<tr>
+<td>Uygulama → günlükler</td>
+<td>İnkâr</td>
+<td>Günlükler bir günde dönüyor, iletim yok</td>
+<td>Daha uzun saklama, korunan depo, sınanmış bir sorgu</td>
+</tr>
+</tbody>
+</table>
+<p>Bir sayfalık sonucu yazarken sırları, kişisel veriyi ve gerçek hesap adlarını gelişigüzel araçların dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> çalıştay notlarını daha net bir standarda çevirmenize yardım edebilir. Hatırlatma <a href="https://siberai.net/tr/security">güvenlik notlarıdır</a>; yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Tehdit modelleme bir süs değil, bir karar kaydıdır.</li>
+<li>STRIDE, her güven sınırında altı soru için bir bellek yardımcısıdır.</li>
+<li>Bir sistem, bir öğleden sonra, bir sayfa, bitmeyen bir kurumsal matrisi yener.</li>
+<li>Her maddenin bir kontrolü veya adlı bir kabulü olmalıdır.</li>
+<li>Tasarlamaya veya işletmeye yetkili olduğunuz sistemlerde, büyük değişikliklerden sonra yeniden bakın.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: STRIDE eski midir?</strong><br/>
+C: Harfler eskidir; sorular değildir. Kuruluşunuz başka bir çerçevede standartlaştıysa onu kullanın. Nokta, sınırları çizmek ve kararları kaydetmektir.</p>
+<p><strong>S: Bir tehdit modelleme aracı gerekir mi?</strong><br/>
+C: Başlamak için hayır. Çizimler ve bileşen kitaplıkları büyüdüğünde bir araç yardım eder. Sistemi işleten kişilerle bir konuşmanın yerini tutmaz.</p>
+<p><strong>S: Bu bir risk sicilinden nasıl farklıdır?</strong><br/>
+C: Bir risk sicili şirket geneli maddeler tutabilir. Bir tehdit modeli bir tasarıma bağlıdır: bu ok, bu güven sınırı, bu kontrol. Ciddi artıkları sicile besleyebilirsiniz.</p>
+<p><strong>S: Bir satıcı ürününü tehdit modelleyebilir miyiz?</strong><br/>
+C: <em>Sizin</em> kullanımınızı modelleyebilirsiniz: hangi veriyi gönderdiğiniz, hangi kimlikleri verdiğiniz, satıcı durursa ne olacağı. İç tasarımlarını kamuya açık bir yazıda talep edemezsiniz; resmi güvenlik kanallarından sorun.</p>
+<p><strong>S: Her çevik hikâyenin bir modeli olmalı mı?</strong><br/>
+C: Hayır. Yeni güven sınırlarını ve yüksek etkili değişiklikleri modelleyin. Bir etiketteki yazım hatası STRIDE gerektirmez.</p>
+<p><strong>S: Çalıştay yalnızca bariz sorunlar bulursa?</strong><br/>
+C: İyi. Yazılmamış bariz sorunlar, geç olayların nasıl başladığıdır. Önce onları düzeltin.</p>
+<p><strong>S: Küçük bir ekip nereden başlamalı?</strong><br/>
+C: Para veya kişisel veri işleyen yolu seçin, dört kutu çizin ve okları bu hafta bir kez yürüyün.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/19-ransomware-backups-321.tr.html">Önceki: Fidye yazılımı hazırlığı ve yedekler: 3-2-1 kuralını ihtiyaç duymadan önce pratik etmek</a>
+    <a href="/siberai-kaynaklar/guides/21-siem-log-monitoring.tr.html">Sonraki: SIEM ve günlük izleme temelleri: ne toplanır, ne sorgulanır ve boğulmamak</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

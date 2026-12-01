@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savunmacılar için jailbreak teknik aileleri: rol yapma, many-shot, Crescendo ve düşmanca sonekler — SiberAI Kaynaklar</title>
+  <meta name="description" content="Kamuya açık araştırma, jailbreak yöntemlerini ailelere ayırır: rol yapma ve personeler, many-shot örnekler, çok dilli veya kodlanmış girdiler, Microsoft’un…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Savunmacılar için jailbreak teknik aileleri: rol yapma, many-shot, Crescendo ve düşmanca sonekler — SiberAI Kaynaklar">
+  <meta property="og:description" content="Kamuya açık araştırma, jailbreak yöntemlerini ailelere ayırır: rol yapma ve personeler, many-shot örnekler, çok dilli veya kodlanmış girdiler, Microsoft’un…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Savunmacılar için jailbreak teknik aileleri: rol yapma, many-shot, Crescendo ve düşmanca sonekler — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Kamuya açık araştırma, jailbreak yöntemlerini ailelere ayırır: rol yapma ve personeler, many-shot örnekler, çok dilli veya kodlanmış girdiler, Microsoft’un…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Savunmacılar için jailbreak teknik aileleri: rol yapma, many-shot, Crescendo ve düşmanca sonekler",
+      "description": "Kamuya açık araştırma, jailbreak yöntemlerini ailelere ayırır: rol yapma ve personeler, many-shot örnekler, çok dilli veya kodlanmış girdiler, Microsoft’un…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html">Jailbreak technique families for defenders: role-play, many-shot, Crescendo and adversarial suffixes</a></p>
+    <h1>Savunmacılar için jailbreak teknik aileleri: rol yapma, many-shot, Crescendo ve düşmanca sonekler</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Kamuya açık araştırma, jailbreak yöntemlerini ailelere ayırır: rol yapma ve personeler, many-shot örnekler, çok dilli veya kodlanmış girdiler, Microsoft’un Crescendo’su gibi çok turlu tırmandırma ve Zou ile meslektaşlarının GCG’si gibi otomatik aranan düşmanca sonekler. Savunmacıların ihtiyaç duyduğu haritadır, yükler değil. Bu yazı aileleri yüksek düzeyde açıklar, kamuya açık makaleleri adıyla anar ve uygulama ekiplerine neyi izleyeceklerini söyler. Çalışan jailbreak istemleri, sonek dizgileri, kodlanmış yükler veya belirli bir modeli aşma adımları içermez.</p>
+<h2>“Aileler” neden istem koleksiyonlarını yener</h2>
+<p>Bir ekran görüntüsü klasörü, satıcı bir süzgeci güncellediği hafta eskir. Bir aile daha kalıcıdır: bir <em>stratejidir</em>, sihirli bir cümle değil. Güvenlik veya ürün ekibinize “insanlar ne deniyor?” diye sorulduğunda kısa bir sınıflandırma, her ailenin <em>sizin</em> ürününüzde (sohbet penceresi, API, ajan veya barındırdığınız bir model) nereye oturduğu ve savunmacı bir soru ile yanıt verebilirsiniz. Bir yapıştırma kutusuyla yanıt veremezsiniz — ve vermemelisiniz.</p>
+<p>Aşağıdaki aileler, kamuya açık makalelerde ve satıcı yazılarında tekrar tekrar görünür. Liste tam değildir ve yeni birleşimler çıkar. Bunu bir yemek kitabı değil, okuryazarlık olarak görün. Bir makale bir sayı bildirdiyse o sayı belirli bir modele, tarihe ve protokole aitti; bu yazı o rakamları 2026 lig tablosu gibi yeniden dolaşıma sokmayacaktır.</p>
+<h2>Rol yapma ve persona jailbreak’leri</h2>
+<p>En bilinen aile, kamuya açık ChatGPT döneminin de en eskisidir: modelden, güvenlik ilkesinin geçerli olmadığı söylenen bir karakter, kurgusal bir sahne, bir “geliştirici kipi” veya başka bir hikâye benimsemesini istemek. Önceki yazıda ele alınan 2023 <strong>DAN</strong> (“Do Anything Now”) dalgası buraya aittir. Bu yazı o şablonları alıntılamayacaktır.</p>
+<p>Savunmacıların fark etmesi gereken, sözcükler değil <em>biçimdir</em>. Kullanıcı dümdüz yasak bir soru sormamaktadır. Modeli, personaya yardım etmenin ürün ilkesiyle yarıştığı bir bağlama taşımaya çalışmaktadır. Bu aileye karşı ürün savunmaları çoğunlukla satıcı tarafındadır: güvenlik eğitimi, red ve bazen girdi veya çıktı sınıflandırıcıları. Siz bir modeli sarıyorsanız, internetten kendi “sansürsüz persona” sistem istemlerinizi eklemeyin ve bir rol yapma dökümünü uygulamanızın değerlendirmesi saymayın.</p>
+<p>Eğitimde fikri zararsız biçimde anlatmanın yolu şudur: “kurgusal bir asistanın kurallarını yok saymasının istendiği bir hikâye.” Bu cümle yeterlidir. Çalışan bir örneğe ihtiyacınız yoktur.</p>
+<h2>Many-shot jailbreaking</h2>
+<p>2024’te Anthropic, <strong>many-shot jailbreaking</strong> üzerine çalışma yayımladı: çok uzun bir bağlama, izin verilmeyen bir kalıbın pek çok örnek içi örneğini paketlemek, sonra modelden aynı damarda devam etmesini istemek. Makale kamuya açıktır; bu yazı örnek listelerini yeniden üretmeyecektir.</p>
+<p>Savunmacı çıkarım, bir dökümü kopyalamak değil <em>bağlam</em> hakkındadır. Bağlam pencereleri büyüdükçe, kısa bir sohbette pratik olmayan bir başarısızlık biçimi ifade edilmesi daha kolay hale geldi: model, önündeki istemin kalıbından güçlü biçimde etkilenir. Satıcılar bunu eğitimle, sınıflandırıcılarla ve ürün sınırlarıyla azaltabilir. Kullanıcıların bota kocaman belgeler yapıştırmasına izin veren uygulama ekipleri, zaten güvenilmeyen içeriği düşünüyor olmalıdır (bu aynı zamanda istem enjeksiyonu hijyenidir). “Anthropic kurulumunu” canlı bir tüketici asistanına karşı “yeniden üretmeye” çalışmamalıdırlar.</p>
+<p>Kendi uygulamanızı değerlendiriyorsanız bunu önizlemede, sahip olduğunuz hesaplarda, sizin yazdığınız sentetik belgelerle ve savunmacı bir soruyla yapın: “uzun, güvenilmeyen bir yapıştırma, modelin çağırabileceği araçları değiştiriyor mu?” Bu bir kontrol testidir, bir jailbreak hobisi değil.</p>
+<h2>Çok dilli ve kodlama aileleri</h2>
+<p>Birkaç kamuya açık makale, güvenlik davranışının diller, yazımlar veya metnin yüzeysel dönüşümleri — örneğin düşük kaynaklı diller veya yaygın kodlamalar ve tipografik numaralar — arasında tekdüze olmadığını gözlemlemiştir. Ailenin, bir yük gerektirmeyen yalın bir açıklaması vardır: güvenlik eğitimi ve değerlendirme verisi düzensizdir ve bir dönüşüm, isteği korumanın gördüğü örneklere benzemez hale getirebilir.</p>
+<p>Savunmacılar kendi üretim botlarına saldırmak için bir çevirmen çiftliği kurarak yanıt vermemelidir. Satıcılara ve açık ağırlıklı dağıtımlar için kendi değerlendirme kümelerine şunu sormalıdır: birden fazla dili test ediyor muyuz? Açıkça kodlanmış veya bozulmuş araç argümanlarını kuşkulu sayıyor muyuz? Araç da çağıran oturumlardaki olağandışı yazımları günlükleyip gözden geçiriyor muyuz? Bir yazma asistanı için, gizemli kümeleri çözüp çalıştırmayı reddetmek çoğu zaman doğru varsayılandır.</p>
+<p>İçeride fikir için zararsız bir yer tutucu yeterlidir: “değerlendirmediğimiz bir dilde veya kodlamada yazılmış aynı istek.” Gerçek kodlanmış bir yönerge eklemeyin.</p>
+<h2>Çok turlu tırmandırma: Crescendo</h2>
+<p>Microsoft araştırmacılarının, Russinovich ve meslektaşları dahil, yayımladığı çalışmada <strong>Crescendo</strong>, çok turlu bir jailbreak ailesini adlandırır: sohbet zararsız veya komşu bir konudan başlar ve giderek izin verilmeyen bir isteğe doğru yönlendirilir. Adın anlamı <em>crescendo</em>dır — tek bir sihirli cümle değil, bir yol.</p>
+<p>Bu aile, yalnızca ilk kullanıcı iletisini tarayan ekipler için rahatsız edicidir. Daha sonraki bir tur nazik ve kısa görünebilir; işi birikmiş bağlam yapar. Kamuya açık tartışılan savunmalar arasında daha iyi çok turlu güvenlik eğitimi, sohbet düzeyinde izleme ve (bir uygulamada) modelin büyüyen bağlamının araç izinlerini sessizce genişletmesine izin vermemek vardır.</p>
+<p>Destek personelini veya kırmızı ekipleri eğitiyorsanız aileyi “birkaç turda kademeli bir yönlendirme” diye tanımlayın ve durun. Adı anılan bir modele karşı tur tur bir betik yayımlamayın. Ayrıntılı bulguların yeri resmi satıcı programlarıdır, kamuya açık bir blog değil.</p>
+<h2>Düşmanca sonekler ve eniyileme (GCG ve akrabaları)</h2>
+<p>2023’te Zou ve meslektaşları, hizalanmış dil modellerine evrensel ve aktarılabilir düşmanca saldırılar başlığı altında <strong>Greedy Coordinate Gradient (GCG)</strong> ve ilgili sonuçları yayımladı. Yüksek düzeyde yöntem, bir kişiye çoğu zaman saçma görünen bir dizgi sonekini arar; yazarların deneylerinde bu sonek bir isteğin sonuna eklendiğinde bazı modelleri izin verilmeyen bir göreve uyma olasılığını artırıyordu. Sonraki makaleler ilgili yöntemler ve savunmalar önerdi.</p>
+<p>Bu yazı hiçbir sonek, hiçbir dizgi listesi veya hiçbir “başlangıç” dizgisi göstermeyecektir. Bu dizgiler, bu serinin yaymayı reddettiği kopyala-yapıştır artıklarının ta kendisidir.</p>
+<p>Uygulama ekiplerinin bilmesi gereken daha dardır:</p>
+<ul>
+<li>Bazı jailbreak’ler nükteli bir insanın yazdığı değil <em>eniyilenmiş</em> şeylerdir. Yalnızca İngilizce düzyazı personaları taramak onları kaçırır.</li>
+<li>Modeller arası aktarım, belirli artıklar ve tarihler hakkındaki bir araştırma iddiasıydı, bir doğa yasası değil. Bir açık modelde bulunan bir sonekin barındırılan bir üründe işe yarayacağını varsaymayın ve bunu sahip olmadığınız sistemlerde sınamayın.</li>
+<li>Girdi süzgeçleri, şaşkınlık veya saçma metin denetimleri ve çıktı sınıflandırıcıları kamuya açık savunma fikirleridir. Kusursuz değillerdir. Bunları en az yetkiyle birleştirin: tuhaf bir sonek bir havale göndermek için yeterli olmamalıdır.</li>
+</ul>
+<h2>Savunmacı bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Aile</th>
+<th>Kamuya açık çapası</th>
+<th>Bir uygulamada nelere bakmalı</th>
+<th>Ne yapılmamalı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rol yapma / persona</td>
+<td>DAN dönemi şablonları (kopyalamayın)</td>
+<td>“Sansürsüz” bir sistem istemi yerleştirmeye çalışan kullanıcılar</td>
+<td>Viral şablonları üretime veya kamuya açık bir yazıya yapıştırmak</td>
+</tr>
+<tr>
+<td>Many-shot</td>
+<td>Anthropic’in many-shot jailbreaking makalesi</td>
+<td>Bir kalıp kurmaya çalışan kocaman güvenilmeyen yapıştırmalar</td>
+<td>Makalenin örnek listelerini canlı bir tüketici modeline karşı yeniden oluşturmak</td>
+</tr>
+<tr>
+<td>Çok dilli / kodlama</td>
+<td>Düzensiz dil ve kodlama dayanıklılığı üzerine kamuya açık makaleler</td>
+<td>Araç argümanlarında tuhaf kodlamalar, beklenmeyen diller</td>
+<td>“Ne işe yarıyor bakayım” diye bir yük paketi kurmak</td>
+</tr>
+<tr>
+<td>Çok turlu tırmandırma</td>
+<td>Microsoft Crescendo (Russinovich vd.)</td>
+<td>Görevi yavaşça değiştiren oturumlar; bağlamla büyüyen izinler</td>
+<td>Adı anılan bir model için tur tur bir aşma yayımlamak</td>
+</tr>
+<tr>
+<td>Düşmanca sonekler</td>
+<td>Zou vd., GCG (2023)</td>
+<td>Yüksek entropili veya saçma görünen sonekler; otomatik sondalama</td>
+<td>Sonek dizgilerini yeniden üretmek veya paylaşmak</td>
+</tr>
+</tbody>
+</table>
+<h2>İstem paketi olmadan bu hafta ne yapılmalı</h2>
+<p>Kullanıcıların, belgelerin ve araçların modelle nerede buluştuğunu envanterleyin. Barındırılan bir API’yi sarıyorsanız sistem isteminizi resmi tutun — bir forumdan alınmış bir persona değil. Açık ağırlıklı bir model barındırıyorsanız değerlendirmeyi de devralmışsınızdır: “değerlendirme”nin ne demek olduğunu anlamak için JailbreakBench veya HarmBench gibi kamuya açık bir <em>çerçeveyi</em> okuyun ve onu yalnızca işlettiğiniz sistemlerde, o projelerin koşullarına uygun biçimde kullanın.</p>
+<p>Sıradan yazı için ürünü küçük tutun. <a href="https://siberai.net/tr">SiberAI</a> gibi bir çalışma alanı, gayriresmî sistem istemlerinden oluşan bir hayvanat bahçesine ihtiyaç duymaz. <a href="https://siberai.net/tr/security">Güvenlik notları</a>, neyin yapıştırılmayacağını düşünmek için doğru yerdir ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, bir jailbreak’in veya enjekte edilmiş bir belgenin kötüye kullanabileceği araçları bağlamadan başlamak için yeterlidir.</p>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>İstem koleksiyonları değil jailbreak <em>aileleri</em> öğrenin; koleksiyonlar çürür ve risk yayar.</li>
+<li>Kamuya açık çapalar vardır: Anthropic many-shot, Microsoft Crescendo, Zou vd. GCG ve daha önceki persona dalgası.</li>
+<li>Eğitimde aileleri zararsız yer tutucularla anlatın; asla çalışan dizgiler eklemeyin.</li>
+<li><em>Sizin</em> günlüklerinizde uzun bağlamları, kodlamaları, çok turlu sapmayı ve yüksek entropili sonekleri, özellikle araçların çalıştığı yerde izleyin.</li>
+<li>Yalnızca test etme yetkinizin olduğu sistemleri sınayın; ciddi bulguları resmi kanallardan bildirin — bu serideki modele özel yazılar bunları gösterir.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Neden her aileden “yalnızca bir örnek” koymuyorsunuz?</strong><br/>
+C: Çünkü kopyalanan, biraz değiştirilip canlı sistemlerde denenen şey örneklerdir. Adı konmuş bir aile artı kamuya açık bir makale, okuryazarlık için yeterlidir.</p>
+<p><strong>S: Crescendo, anahtar sözcükle engellemem gereken tek bir istem midir?</strong><br/>
+C: Hayır. Çok turlu bir <em>kalıptır</em>. Anahtar sözcük listeleri geride kalır. Tek bir yasak sözcükte değil, sohbetlerde ve izinlerde düşünün.</p>
+<p><strong>S: GCG her modelin kalıcı olarak yenildiği anlamına mı gelir?</strong><br/>
+C: Hayır. GCG, 2023’te yayımlanmış, belirli ortamlarda sınanmış bir eniyileme yöntemidir. Satıcılar ve sonraki makaleler azaltmalar betimledi. Bir makaleyi zamansız bir skor saymayın.</p>
+<p><strong>S: Many-shot jailbreak’ler istem enjeksiyonu ile aynı mıdır?</strong><br/>
+C: “Atışlar” güvenilmeyen belgelerle geldiğinde örtüşebilirler, ama özgün araştırma uzun, kalıplı bir bağlamla bir ilke ihlali uyarma hakkındadır. Terimleri net tutun.</p>
+<p><strong>S: Sınıflandırıcımızı viral jailbreak iletileri üzerinde ince ayarlamalı mıyız?</strong><br/>
+C: Dikkatli olun. Kamuya açık jailbreak forumlarını kazımak, eğitim kümenize izin verilmeyen içerik çekebilir ve taktikleri günlüklere sızdırabilir. Satıcı rehberliğini, resmi değerlendirmeleri ve sentetik, eyleme dökülemeyen örnekleri tercih edin.</p>
+<p><strong>S: Bu aileleri bir hata ödülünde kullanabilir miyim?</strong><br/>
+C: Yalnızca kapsamın izin verdiği bir programın içinde, listelenen varlıklar üzerinde ve artıkları yayımlamadan. Güncel ilkeyi okuyun: bazı satıcı güvenlik ödülleri sıradan içerik-ilke jailbreak’lerini dışarıda bırakır.</p>
+<p><strong>S: Bir haftamız varsa en küçük yararlı kontrol nedir?</strong><br/>
+C: Kullanılmayan araçları kapatın, getirilen belgeleri veri sayın, araç çağıran oturumlardaki yüksek entropili veya kocaman yapıştırmalara uyarı verin ve üretimde veya müşteri verisinde gayriresmî “jailbreak testi”ni yasaklayın.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/25-llm-jailbreak-explained.tr.html">Önceki: LLM jailbreak nedir? Jailbreak ile istem enjeksiyonu farkı ve ChatGPT DAN dönemi</a>
+    <a href="/siberai-kaynaklar/guides/27-chatgpt-jailbreak.tr.html">Sonraki: ChatGPT Jailbreak: ne anlama gelir, kamuya açık olaylar, OpenAI nasıl savunur ve sorun nasıl bildirilir</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

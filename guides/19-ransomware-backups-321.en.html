@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ransomware preparedness and backups: practising the 3-2-1 rule before you need it — SiberAI Kaynaklar</title>
+  <meta name="description" content="Ransomware is often less about a mysterious new strain and more about whether you can restore clean data without paying anyone. The 3-2-1 rule — three…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ransomware preparedness and backups: practising the 3-2-1 rule before you need it — SiberAI Kaynaklar">
+  <meta property="og:description" content="Ransomware is often less about a mysterious new strain and more about whether you can restore clean data without paying anyone. The 3-2-1 rule — three…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ransomware preparedness and backups: practising the 3-2-1 rule before you need it — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Ransomware is often less about a mysterious new strain and more about whether you can restore clean data without paying anyone. The 3-2-1 rule — three…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Ransomware preparedness and backups: practising the 3-2-1 rule before you need it",
+      "description": "Ransomware is often less about a mysterious new strain and more about whether you can restore clean data without paying anyone. The 3-2-1 rule — three…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/19-ransomware-backups-321.tr.html">Fidye yazılımı hazırlığı ve yedekler: 3-2-1 kuralını ihtiyaç duymadan önce pratik etmek</a></p>
+    <h1>Ransomware preparedness and backups: practising the 3-2-1 rule before you need it</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Ransomware is often less about a mysterious new strain and more about whether you can restore clean data without paying anyone. The 3-2-1 rule — three copies, two different media or systems, one copy offline or otherwise out of the same blast radius — is still the backbone. This guide is about inventory, backup design, restore tests, and a calm first response. It does not include malware samples, decryptors, or advice on negotiating with criminals.</p>
+<h2>What you are preparing for</h2>
+<p>A typical incident looks like this: a device or a server you operate can no longer be trusted, files are unreadable or missing, and someone is demanding payment. The technical details vary. The questions that decide the week do not: Do you know what must come back first? Is there a copy the incident cannot reach? Have you ever restored it? Who is allowed to say “we will not pay” and who calls the people you are required to notify?</p>
+<p>Paying is a legal, ethical and practical decision for leadership and counsel, not a tip in a technical article. Technical teams should assume that a payment does not guarantee a good decryptor, does not undo data theft, and does not replace the need for a rebuild. Write that assumption down before the crisis, in language leadership has already seen. A short, dated note about who decides, who speaks, and who is allowed to start a restore will save more time on day one than a late argument in a crowded chat.</p>
+<h2>The 3-2-1 rule, in plain language</h2>
+<ul>
+<li><strong>Three copies</strong> of important data: the live system plus at least two backups (or one backup and a replica you can actually use).</li>
+<li><strong>Two different kinds of storage or systems</strong>, so a single vendor outage or a single disk family failure is not fatal. That might be a disk and a cloud object store, or two clouds, or a disk and a removable drive you control.</li>
+<li><strong>One copy that is offline, immutable, or in a separate account</strong> the production administrators cannot quietly overwrite. If the same domain admin can delete the backup, you have two copies in one blast radius, not a third copy.</li>
+</ul>
+<p>Immutability (object lock, append-only, or a vendor “vault” mode) is how many teams implement that third copy in 2026. Offline still works. The point is independence, not a brand.</p>
+<h2>A preparation sequence you can run this quarter</h2>
+<ol>
+<li><strong>Inventory what “important” means.</strong> Name systems, the data they hold, the maximum downtime you can tolerate, and how old a restore may be (recovery time and recovery point, in ordinary language).</li>
+<li><strong>Draw the backup paths.</strong> Who runs the job, where it lands, which credentials it uses, and whether those credentials exist on the same servers you would rebuild.</li>
+<li><strong>Make the off-blast-radius copy real.</strong> A different cloud account, a vault with a break-glass role, or media that is not mounted all week. Write who can open it.</li>
+<li><strong>Test a restore on a calendar.</strong> Pick a file, a mailbox, and one whole system. Restore to an isolated location, not by overwriting production “to see.” Time it. Write what broke (expired credentials, missing system-state, unsynced encryption keys).</li>
+<li><strong>Protect the backup identity.</strong> The account that can delete all snapshots is a privileged account: MFA, tight network path, no everyday use, logged.</li>
+<li><strong>Write a first-day card.</strong> Who isolates a host (see the incident-response article in this series), who stops a suspected-compromised backup job from running <em>again</em>, who preserves evidence, and who talks to customers. Keep malware analysis out of production and out of casual machines.</li>
+</ol>
+<h2>What not to do on day one</h2>
+<p>Do not power through by opening attachments from the criminal. Do not run unknown “unlock” tools from a forum on the only copy you have. Do not wipe every disk before you have a snapshot or an image your process requires. Do not advertise vulnerability details in a public post while the incident is live.</p>
+<p>Rebuild from known-good media and from the independent backup, after you understand how the first host was reached — at least at the level of “stolen password,” “exposed service,” or “malicious document on an unpatched workstation.” The earlier MFA, patching and phishing articles are how you shrink the chance of a second event.</p>
+<h2>A comparison for backup designs</h2>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Helps when</th>
+<th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only a disk on the same server</td>
+<td>Yesterday’s typo</td>
+<td>The server is encrypted or stolen</td>
+</tr>
+<tr>
+<td>Nightly copy to another folder in the same account</td>
+<td>Hardware failure</td>
+<td>The same credentials delete both copies</td>
+</tr>
+<tr>
+<td>Replicated disk plus an immutable or offline copy</td>
+<td>Many ransomware events, if restores are tested</td>
+<td>Nobody has tested the restore, or keys are only on the live system</td>
+</tr>
+<tr>
+<td>“The vendor backs it up” with no documented test</td>
+<td>A comfortable assumption</td>
+<td>You cannot say how old the copy is or how to get it back</td>
+</tr>
+</tbody>
+</table>
+<p>When you write the first-day card and the restore notes, keep vault credentials and customer file lists out of casual chat. <a href="https://siberai.net/en">SiberAI</a> can help you turn the sequence into a one-page runbook. The <a href="https://siberai.net/en/security">security notes</a> exist because incident notes leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Independent, tested backups beat a hope that payment will fix it.</li>
+<li>3-2-1 still holds: three copies, two systems, one copy outside the blast radius.</li>
+<li>Restore tests on a calendar are the control; a job marked “green” is not.</li>
+<li>Protect the backup identity as a privileged account.</li>
+<li>First-day work is isolation, evidence, and a known-good rebuild — not unofficial decryptors.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is one cloud region a “second system”?</strong><br/>
+A: It can protect you from a local disk failure. It does not, by itself, protect you from credentials that can delete every object in the account. Use a separate account, immutability, or an offline copy for the third copy.</p>
+<p><strong>Q: How often should we test a restore?</strong><br/>
+A: At least quarterly for a critical system, and after any change to the backup product or the encryption keys. A yearly surprise is how teams discover a year of unusable copies.</p>
+<p><strong>Q: Are desktop “Previous Versions” enough?</strong><br/>
+A: They help with a deleted file. They often live on the same machine or the same identity, so they are not a ransomware plan.</p>
+<p><strong>Q: Should we keep a list of every file?</strong><br/>
+A: Keep a list of <em>systems and data classes</em>, plus a restore priority. A perfect file inventory that nobody updates is less useful than a short, owned list.</p>
+<p><strong>Q: What about backups of laptops?</strong><br/>
+A: Yes, if they hold unique work. Pair that with less local privilege, MFA, and a habit of not storing the only copy of a contract on one disk.</p>
+<p><strong>Q: Do immutable backups replace incident response?</strong><br/>
+A: No. They give you a way back. You still need to find the entry point and to decide what is safe to reconnect.</p>
+<p><strong>Q: Where do we start this month if we have almost nothing?</strong><br/>
+A: Pick the two systems you could not work without, copy them to a place the admin daily-driver cannot delete, and restore one file this week in an isolated folder.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html">Previous: MFA, passkeys and account takeover prevention: a practical defence for 2026</a>
+    <a href="/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html">Next: Threat modeling with STRIDE: a lightweight method teams actually finish</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

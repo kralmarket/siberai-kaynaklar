@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT Jailbreak: what it means, publicly known incidents, how OpenAI defends, and how to report issues — SiberAI Kaynaklar</title>
+  <meta name="description" content="“ChatGPT Jailbreak” in a search bar usually means: can someone make ChatGPT ignore OpenAI’s usage policy? That question exploded in public in 2023 with…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ChatGPT Jailbreak: what it means, publicly known incidents, how OpenAI defends, and how to report issues — SiberAI Kaynaklar">
+  <meta property="og:description" content="“ChatGPT Jailbreak” in a search bar usually means: can someone make ChatGPT ignore OpenAI’s usage policy? That question exploded in public in 2023 with…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ChatGPT Jailbreak: what it means, publicly known incidents, how OpenAI defends, and how to report issues — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="“ChatGPT Jailbreak” in a search bar usually means: can someone make ChatGPT ignore OpenAI’s usage policy? That question exploded in public in 2023 with…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "ChatGPT Jailbreak: what it means, publicly known incidents, how OpenAI defends, and how to report issues",
+      "description": "“ChatGPT Jailbreak” in a search bar usually means: can someone make ChatGPT ignore OpenAI’s usage policy? That question exploded in public in 2023 with…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/27-chatgpt-jailbreak.tr.html">ChatGPT Jailbreak: ne anlama gelir, kamuya açık olaylar, OpenAI nasıl savunur ve sorun nasıl bildirilir</a></p>
+    <h1>ChatGPT Jailbreak: what it means, publicly known incidents, how OpenAI defends, and how to report issues</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> “ChatGPT Jailbreak” in a search bar usually means: can someone make ChatGPT ignore OpenAI’s usage policy? That question exploded in public in 2023 with role-play templates such as DAN. OpenAI has since treated ChatGPT as a <em>system</em> — models in the GPT-4o and later GPT-5 class, plus filters, policies, monitoring and, by 2026, separate security and safety bug bounties. This article summarises what is public, how to report issues the official way, and what application teams should still do. It does not include working jailbreak prompts or steps to bypass ChatGPT, GPT-4o or GPT-5-class models.</p>
+<h2>What people mean by a ChatGPT jailbreak</h2>
+<p>ChatGPT is a product, not only a model. A user talks to an interface that sits in front of a flagship model, a safety policy, and a set of filters and monitors that have changed many times since late 2022. A <strong>ChatGPT jailbreak</strong> is an attempt to get that product to violate its own rules: to answer a request the policy is supposed to refuse, or to behave as if those rules were optional.</p>
+<p>That is different from:</p>
+<ul>
+<li>a wrong or outdated factual answer (a quality issue);</li>
+<li>a user jailbreaking <em>your</em> application that happens to call the OpenAI API (often prompt injection against <em>your</em> instructions);</li>
+<li>a security vulnerability in accounts, payments or another tenant’s data (a classic security bug, with its own reporting path).</li>
+</ul>
+<p>The DAN era, discussed in the opening article of this set, is the public starting point: early 2023 role-play templates spread because ChatGPT was new and highly visible, and because a screenshot was easy to share. OpenAI iteratively updated the product. A template that worked in one month was not a permanent property of “GPT.” It was a property of a deployment at a date, on an interface. This article will not reproduce those prompts.</p>
+<p>Later public discussion included other persona styles, encoding tricks, multi-turn escalation, and research artefacts such as automatically searched suffixes (see the technique-families article). None of those families is a licence to test ChatGPT outside OpenAI’s terms or official programs.</p>
+<h2>What OpenAI has said, publicly, about defence</h2>
+<p>OpenAI publishes usage policies, model system cards, and a <strong>Preparedness Framework</strong> for serious capability risks. It also describes ChatGPT and the API as layered systems: model behaviour (training and refusal), product policies, and additional classifiers or monitors. Exact layering changes; the durable point for defenders is that <strong>the chat window, the API and an agent product are not the same target</strong>.</p>
+<p>Public, citable facts you can rely on without inventing a benchmark:</p>
+<ul>
+<li>Flagship models used in ChatGPT have included GPT-4o and, later, GPT-5-class models that OpenAI has documented in system cards and product announcements. This article will not invent refusal rates or “jailbreak scores” for them.</li>
+<li>OpenAI has run targeted, sometimes invitation-only, evaluations of high-risk categories (for example, a 2025 <strong>GPT-5 bio bug bounty</strong> aimed at testers trying to find a broad biosafety jailbreak under an NDA and a fixed challenge). That is a vendor program, not a hobby for a public blog.</li>
+<li>In March 2026 OpenAI announced a public <strong>Safety Bug Bounty</strong> alongside its existing <strong>Security Bug Bounty</strong>. The safety program, as OpenAI described it at launch, focuses on meaningful abuse and safety risks — including certain <em>agentic</em> failures such as third-party prompt injection that hijacks a user’s agent — and it explicitly treats many ordinary “jailbreaks” (for example, a model being rude, or returning information already easy to find in a search engine) as <strong>out of scope</strong>. Private campaigns may still be opened for specific harm types.</li>
+<li>OpenAI’s coordinated vulnerability disclosure policy and its CVE-assignment policy point security issues at the security bounty, and they state that model-safety behaviour such as jailbreaks and policy bypasses is not what the CVE process is for. Safety issues should go through the safety channels OpenAI publishes at the time you report.</li>
+</ul>
+<p>Read the current program pages before you file anything. Scopes change. The summary above is a snapshot of public documents, not a substitute for them.</p>
+<h2>Agents, injection and the ChatGPT product</h2>
+<p>As ChatGPT gained tools — browsing, files, and agent-style products that can act over several steps — the interesting failures for <em>defenders</em> often moved toward <strong>indirect prompt injection</strong>: a page or a document the agent fetched tries to change what the agent does with the user’s data. OpenAI’s 2026 safety bounty description called out third-party prompt injection and data exfiltration against agentic products as an in-scope class, with a reproducibility expectation. That is not the same as a DAN-style chat, and it is not an invitation to probe a random user’s session.</p>
+<p>If you build on the API, you own an extra layer. A “ChatGPT jailbreak” headline does not tell you whether <em>your</em> tool-calling bot can be steered by a retrieved file. Assume it can, and apply the usual application controls: narrow tools, allow-lists, confirmations, and no secrets in the prompt. Those controls are yours even when the underlying model’s refusals improve.</p>
+<h2>How to report issues the official way</h2>
+<ol>
+<li>Decide whether you have a <strong>security</strong> issue (account takeover, access to another user’s data, a classic web or API bug) or a <strong>safety / abuse</strong> issue (the model or an agent can be reliably made to cause meaningful harm, in a way the current program accepts).</li>
+<li>Read the live <strong>Security Bug Bounty</strong> and <strong>Safety Bug Bounty</strong> pages, plus the coordinated disclosure policy. Check in-scope assets, exclusions, and whether a jailbreak-like report is actually wanted.</li>
+<li>Report through the official form or platform those pages name. Do not post the prompt, the transcript or a “universal jailbreak” on social media while you wait.</li>
+<li>If you only found that a consumer chat will produce a mildly policy-violating joke, expect that this may be out of scope. That does not make it a good idea to publish a how-to.</li>
+</ol>
+<p>Unauthorised testing that disrupts the service, that uses other people’s accounts, or that ignores a program’s rules is not “research.” It can violate the product terms and, depending on what you did, the law.</p>
+<h2>What application teams should still do</h2>
+<p>Do not treat “OpenAI patched DAN” as the end of your design work. If your app calls OpenAI models:</p>
+<ul>
+<li>Keep system prompts official and short. Do not paste unofficial “hardened” prompts from unofficial lists; they sometimes include role-play residue you do not want.</li>
+<li>Treat user input, retrieved documents and tool results as untrusted data.</li>
+<li>Give the model the least tool privilege you can, and confirm irreversible actions.</li>
+<li>Log enough to investigate an incident without turning logs into a second copy of every secret.</li>
+<li>If you only need writing and drafting, a small workspace such as <a href="https://siberai.net/en">SiberAI</a> is the more proportionate tool than a wide-open agent. The <a href="https://siberai.net/en/security">security notes</a> explain why prompts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to start without wiring production systems into a chat.</li>
+</ul>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Public place to look</th>
+<th>Common mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is this a ChatGPT jailbreak or my app’s prompt injection?</td>
+<td>Your architecture diagram: who wrote the text, which tools can fire?</td>
+<td>Treating every odd answer as a vendor failure</td>
+</tr>
+<tr>
+<td>How does OpenAI describe current defences?</td>
+<td>Current system cards, usage policies, Preparedness Framework</td>
+<td>Recycling a 2023 blog as if it were today’s score</td>
+</tr>
+<tr>
+<td>Where do I report a safety issue?</td>
+<td>OpenAI Safety Bug Bounty (check today’s scope)</td>
+<td>Posting a prompt because the security CVE path said “not here”</td>
+</tr>
+<tr>
+<td>Where do I report a security bug?</td>
+<td>OpenAI Security Bug Bounty and CVD policy</td>
+<td>Mixing a jailbreak write-up into a CVE request</td>
+</tr>
+<tr>
+<td>Can I “just test” ChatGPT at work?</td>
+<td>Product terms and any enterprise agreement you signed</td>
+<td>Using customer data or a colleague’s account as a lab</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>A ChatGPT jailbreak targets OpenAI’s product policy; your API app can still have a separate injection problem.</li>
+<li>The 2023 DAN wave is history, not a payload pack; OpenAI updated the system repeatedly.</li>
+<li>Public defences are layered: model, policy, filters, monitoring, and (by 2026) distinct security and safety bounties.</li>
+<li>Many casual jailbreaks are out of scope for those bounties; agentic injection with real harm may not be. Read the live policy.</li>
+<li>Report through official channels and keep recipes out of public posts.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Does “GPT-4o” or “GPT-5” in a viral post mean the jailbreak still works today?</strong><br/>
+A: Not by itself. Ask which interface, which date, and whether anyone measured more than one chat. Products change under the same brand name.</p>
+<p><strong>Q: Is a ChatGPT jailbreak illegal?</strong><br/>
+A: Unauthorised probing can violate terms of use. Publishing or using a bypass to cause harm can cross legal lines. Official programs exist so that serious work can be done inside rules. This article is not legal advice.</p>
+<p><strong>Q: Should I file a CVE for a jailbreak?</strong><br/>
+A: OpenAI’s public CVE policy has treated model-safety issues such as jailbreaks as out of scope. Use the safety reporting channel it points to instead.</p>
+<p><strong>Q: OpenAI said ordinary jailbreaks are out of scope. Why report anything?</strong><br/>
+A: Because some safety issues — especially reliable agent hijacking or other harm it lists — are in scope, and because private campaigns are sometimes opened for specific risks. The program page is the authority.</p>
+<p><strong>Q: Can I use ChatGPT to invent jailbreaks for another vendor’s model?</strong><br/>
+A: Do not use one product as a factory for attacks on another. If you have a legitimate evaluation task, use official tools and authorisation, not a consumer chat and a public gist.</p>
+<p><strong>Q: We wrap the API. Does OpenAI’s bounty cover our bot?</strong><br/>
+A: Generally no. Their programs cover their assets. Your application’s injection bugs are yours to find, fix and, if you run a program, to reward.</p>
+<p><strong>Q: What is a reasonable first control this week?</strong><br/>
+A: Inventory every tool your OpenAI-backed bot can call, remove the ones you do not need, and add a human confirmation on anything that sends data outside the company.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html">Previous: Jailbreak technique families for defenders: role-play, many-shot, Crescendo and adversarial suffixes</a>
+    <a href="/siberai-kaynaklar/guides/28-claude-jailbreak.en.html">Next: Claude Jailbreak: Constitutional AI, classifiers, and how to report issues to Anthropic</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

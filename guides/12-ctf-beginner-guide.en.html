@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A beginner’s CTF guide: how to learn from challenges without crossing legal lines — SiberAI Kaynaklar</title>
+  <meta name="description" content="A capture-the-flag (CTF) event is a game on infrastructure the organiser invites you to use. You learn methodology, patience and write-ups, not a licence to…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A beginner’s CTF guide: how to learn from challenges without crossing legal lines — SiberAI Kaynaklar">
+  <meta property="og:description" content="A capture-the-flag (CTF) event is a game on infrastructure the organiser invites you to use. You learn methodology, patience and write-ups, not a licence to…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="A beginner’s CTF guide: how to learn from challenges without crossing legal lines — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A capture-the-flag (CTF) event is a game on infrastructure the organiser invites you to use. You learn methodology, patience and write-ups, not a licence to…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "A beginner’s CTF guide: how to learn from challenges without crossing legal lines",
+      "description": "A capture-the-flag (CTF) event is a game on infrastructure the organiser invites you to use. You learn methodology, patience and write-ups, not a licence to…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/12-ctf-beginner-guide.tr.html">Yeni başlayanlar için CTF rehberi: yasal çizgiyi aşmadan yarışmalardan öğrenmek</a></p>
+    <h1>A beginner’s CTF guide: how to learn from challenges without crossing legal lines</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A capture-the-flag (CTF) event is a <em>game</em> on infrastructure the organiser invites you to use. You learn methodology, patience and write-ups, not a licence to reuse the same tricks on the public internet. Start with officially hosted beginner competitions or always-on practice platforms, keep notes, play only the targets you were given, and write the defensive lesson after each flag. This is a study guide. It does not include challenge solutions or a catalogue of attacks.</p>
+<h2>What a CTF is, and what it is not</h2>
+<p>In a typical CTF you are given a challenge description, a target that the organiser controls, and a goal such as finding a short string called a flag. Categories often include web, cryptography, reverse engineering, forensics, and miscellaneous puzzles. Jeopardy-style events present a board of independent tasks; attack-defence events are a different, usually more advanced format and are a poor first weekend.</p>
+<p>A CTF is not:</p>
+<ul>
+<li>Permission to scan or exploit systems outside the event.</li>
+<li>A substitute for a legal home lab or for paid work on a real network.</li>
+<li>A reason to publish spoilers that ruin someone else’s learning, or to dump malware samples onto unsuspecting classmates.</li>
+<li>Proof that you are ready for unsolicited “research” on random companies.</li>
+</ul>
+<p>If a challenge ever asks you, in effect, to break into a third-party service that is not part of the event, stop and ask an organiser. Good events do not do this.</p>
+<h2>How to choose a first event</h2>
+<ol>
+<li><strong>Prefer official, well-known beginner tracks.</strong> University clubs, established conference CTFs with a “newbie” track, and legal practice sites that host CTF-style rooms are safer than an anonymous invite with no rules.</li>
+<li><strong>Read the rules before you register.</strong> Look for the scope (only event IPs and hostnames), the code of conduct, and the policy on collaboration and write-ups.</li>
+<li><strong>Start solo or with one partner.</strong> A large team can hide the fact that you are only watching someone else type.</li>
+<li><strong>Budget time, not flags.</strong> A four-hour session with two challenges understood is better than a sleepless night of copy-pasted answers.</li>
+<li><strong>Use a dedicated study machine or VM</strong> so that challenge files stay off your daily-driver and off your employer’s laptop.</li>
+</ol>
+<p>Always-on platforms (for example beginner-friendly rooms on TryHackMe, or similarly official practice hosts) are an excellent rehearsal for a live weekend event, because they already come with terms and a legal range.</p>
+<h2>A study method that transfers to real work</h2>
+<h3>Before you open the target</h3>
+<p>Write what the challenge <em>says</em> it is, what you are allowed to touch, and what a successful flag would demonstrate (a web logic issue, a misread file format, a cryptography mistake). If you cannot phrase the goal without naming a hostile technique, you are not ready to start; read one concept first.</p>
+<h3>While you work</h3>
+<ul>
+<li>Change one variable at a time. Note the observation, not only the idea.</li>
+<li>When you use a tool, write why, in a sentence a future you will understand.</li>
+<li>If you are stuck for twenty minutes, reread the challenge text and your notes before you open a general search. Many flags hide in a sentence you skipped.</li>
+<li>Do not ask a public channel for a full solution during a live scored event if the rules forbid it. After the event, official write-ups and your own notes are the right teachers.</li>
+</ul>
+<h3>After a flag, or after you give up</h3>
+<p>Write a short private retrospective: what the mistake in the <em>challenge application or file</em> was, how a defender would have made the issue boring, and what you will practise next. Then stop. The habit of closing with a defensive sentence is what separates a learner from someone who only collects strings.</p>
+<h2>Team play and ethics</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Acceptable in most beginner events</th>
+<th>Not acceptable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sharing ideas with a registered teammate</td>
+<td>Yes, if the rules allow team play</td>
+<td>Sharing live flags in a public chat during the event</td>
+</tr>
+<tr>
+<td>Using public documentation and man pages</td>
+<td>Yes</td>
+<td>Pasting the whole challenge into a random forum asking for the flag</td>
+</tr>
+<tr>
+<td>Taking a break and returning</td>
+<td>Yes — recommended</td>
+<td>Attacking the scoring system, other teams’ machines (unless it is an official attack-defence event), or the organisers’ personal accounts</td>
+</tr>
+<tr>
+<td>Writing a blog after the event</td>
+<td>If the organiser allows write-ups, and you delay if asked</td>
+<td>Publishing a walkthrough the same morning against their wishes, or including malware in a casual download</td>
+</tr>
+</tbody>
+</table>
+<p>If you are an organiser or a club lead, publish the scope in plain language and offer a beginner path. Do not hide a real third-party target in a “puzzle.”</p>
+<h2>Tools, hints, and study assistants</h2>
+<p>You may use the same ordinary tools you use in a lab: a browser’s developer tools, a hex viewer, a programming language you already know. Install only software you understand, from official sources, inside the study VM. Treat mystery “auto-solvers” as a learning dead end.</p>
+<p>A language model can quiz you on a <em>concept</em> (“explain how a padding oracle is usually <em>prevented</em>”) or help you rephrase your retrospective. It should not receive an entire live challenge so that it can finish the event for you, and it should not receive proprietary or personal data found in a challenge file. <a href="https://siberai.net/en">SiberAI</a> is reasonable for those concept drills and for editing your notes; keep flags and challenge binaries out of the prompt. The <a href="https://siberai.net/en/security">security page</a> is a reminder that files can contain more than a puzzle, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you already have a workspace for writing.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>A CTF is invited practice on the organiser’s targets, not a general hunting licence.</li>
+<li>Read the rules, use a dedicated VM, and budget understood challenges rather than a flag count.</li>
+<li>Notes and a defensive retrospective transfer to real work; spoiler-chasing does not.</li>
+<li>Team play is collaboration inside the rules, not a leak of live flags.</li>
+<li>When the event ends, leave the targets alone.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Are CTF techniques legal to reuse at work?</strong><br/>
+A: Only on systems you are authorized to test, in the way that authorization allows. A flag on Saturday is not a mandate on Monday.</p>
+<p><strong>Q: I found a challenge that looks like a real company’s login page. What should I do?</strong><br/>
+A: Compare the hostname with the official scope. If it is not clearly an event asset, stop and ask the organiser. Do not try credentials.</p>
+<p><strong>Q: Should I publish every solution?</strong><br/>
+A: Follow the event’s write-up policy. When you do publish, delay if asked, and describe the lesson without turning the post into a copy-paste kit for a live system.</p>
+<p><strong>Q: Is it cheating to use write-ups on an always-on practice site?</strong><br/>
+A: After you have tried, and if the platform allows it, a write-up can be a teacher. During a scored live event, using hidden solutions is usually cheating. Read the rules.</p>
+<p><strong>Q: Do I need a special Linux distribution?</strong><br/>
+A: No. A plain updated Linux VM and official tool packages are enough to start. Collecting distributions is not the same as finishing challenges.</p>
+<p><strong>Q: How do I handle a file that might be hostile?</strong><br/>
+A: Keep it in the study VM, do not forward it to friends, and follow the organiser’s handling notes. If a file feels out of place for a beginner event, stop and ask.</p>
+<p><strong>Q: What should I do after my first event?</strong><br/>
+A: Pick one weak category, study the underlying concept with official documentation, and practise on a legal platform. Resist signing up for three overlapping events in the same month.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html">Previous: Bug bounty methodology and responsible disclosure: stay in scope, report clearly, follow the rules</a>
+    <a href="/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html">Next: AI and LLM security for defenders: prompt injection, data leaks and practical mitigations</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

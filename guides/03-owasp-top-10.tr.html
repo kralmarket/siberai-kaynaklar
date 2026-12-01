@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savunmacılar için OWASP Top 10: her risk ne anlama gelir ve nasıl önlenir — SiberAI Kaynaklar</title>
+  <meta name="description" content="OWASP Top 10, web uygulamalarında görülen en ciddi risklere dair yaygın kullanılan bir bakıştır. Bir kez işaretlenen bir kontrol listesi değildir ve bir…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Savunmacılar için OWASP Top 10: her risk ne anlama gelir ve nasıl önlenir — SiberAI Kaynaklar">
+  <meta property="og:description" content="OWASP Top 10, web uygulamalarında görülen en ciddi risklere dair yaygın kullanılan bir bakıştır. Bir kez işaretlenen bir kontrol listesi değildir ve bir…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Savunmacılar için OWASP Top 10: her risk ne anlama gelir ve nasıl önlenir — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="OWASP Top 10, web uygulamalarında görülen en ciddi risklere dair yaygın kullanılan bir bakıştır. Bir kez işaretlenen bir kontrol listesi değildir ve bir…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Savunmacılar için OWASP Top 10: her risk ne anlama gelir ve nasıl önlenir",
+      "description": "OWASP Top 10, web uygulamalarında görülen en ciddi risklere dair yaygın kullanılan bir bakıştır. Bir kez işaretlenen bir kontrol listesi değildir ve bir…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/03-owasp-top-10.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/03-owasp-top-10.en.html">OWASP Top 10 explained for defenders: what each risk means and how to prevent it</a></p>
+    <h1>Savunmacılar için OWASP Top 10: her risk ne anlama gelir ve nasıl önlenir</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> OWASP Top 10, web uygulamalarında görülen en ciddi risklere dair yaygın kullanılan bir bakıştır. Bir kez işaretlenen bir kontrol listesi değildir ve bir saldırı tarifi listesi de değildir. Her maddeyi bir tasarım ve uygulama başarısızlığı sınıfı olarak okuyun, sonra bakımını yaptığınız bir uygulamada hangi kontrolü koyacağınızı sorun: girdi işleme, kimlik doğrulama, erişim denetimi, kriptografi, günlükleme ve gerçekten envanterini çıkarabileceğiniz bir tedarik zinciri. Bu yazı, ekiplerin hâlâ işlerini eşlediği 2021 baskısı kategorilerini kullanır ve önlemede kalır. Yalnızca sahip olduğunuz uygulamalarda veya OWASP Juice Shop gibi resmi laboratuvarlarda pratik yapın.</p>
+<h2>Listeyi yanlış anlamadan okumak</h2>
+<p>OWASP, kâr amacı gütmeyen bir topluluktur. Top 10 veri ve uzman katkısıyla oluşur; kategori adları ve sıra baskılar arasında değişebilir. Bir kategoriyi tek bir hata değil, bir <em>risk teması</em> olarak görün. “Bozuk erişim denetimi” birçok somut yanlışı kapsar. “Enjeksiyon” tek bir girdi değildir.</p>
+<p>Listeyi her seferinde şu sırayla kullanın:</p>
+<ol>
+<li>Güvenilmemesi gereken hangi kullanıcı veya bileşene güveniliyor?</li>
+<li>Bu güven yanlışsa ne olur?</li>
+<li>OWASP’ın veya çerçevenizin zaten belgellediği hangi kontrol bu sorun sınıfını kaldırır?</li>
+<li>Gelecek çeyrekte kontrolün hâlâ yerinde olduğunu nasıl bileceksiniz?</li>
+</ol>
+<p>Kategori adından “forma şu dizgiyi dene”ye atlıyorsanız, Top 10’u artık savunmacı olarak okumuyorsunuz demektir.</p>
+<p>Asıl metin, resmi proje sayfaları ve Juice Shop belgeleridir. Bu yazı, yazılım yayımlayan veya inceleyen kişiler için bir saha çevirisidir.</p>
+<h2>On kategori, savunma dilinde</h2>
+<h3>A01: Bozuk erişim denetimi</h3>
+<p>Uygulama, kullanıcının rolünün, kiracılığının veya nesne sahipliğinin izin vermediği bir şeyi yapabileceğine inanır. Tipik kökler: sunucuda eksik kontroller, gizli bir alana veya istemci yoluna güvenmek, yetkilendirmesiz tahmin edilebilir nesne kimlikleri, işlev sızdıran CORS veya dizin kuralları.</p>
+<p><strong>Önleme.</strong> Duyarlı bir nesneyi okuyan veya değiştiren her istek için yetkilendirmeyi sunucuda uygulayın. Varsayılan olarak reddedin. Kontrolleri kullanıcı arayüzüne değil, doğrulanmış kimliğe ve nesneye bağlayın. <em>Başaramaması gereken</em> hesaplarla test edin. “URL’deki kimlik” özelliklerini sonradan değil, alışkanlık olarak gözden geçirin.</p>
+<h3>A02: Kriptografik başarısızlıklar</h3>
+<p>Duyarlı veri zayıf, artakalmış veya eksik kriptografi ile saklanır veya taşınır: eski protokoller, kaynak kodundaki sırlar, tersine çevrilebilir parolalar veya üretim veritabanından daha açık yedekler.</p>
+<p><strong>Önleme.</strong> Önce veriyi sınıflandırın. Güncel, iyi bilinen kitaplıklar kullanın; bir şifre icat etmeyin. Platformun yönettiği TLS’i ve kanıtlanmış parola karmalarını tercih edin (karmalar üzerine ayrı yazıya bakın). Anahtarları git ve kalıpların dışında tutun. Yedekleri, dosyaların yanında durmayan bir anahtarla şifreleyin.</p>
+<h3>A03: Enjeksiyon</h3>
+<p>Güvenilmeyen girdi bir komut veya sorgu olarak yorumlanır: SQL, işletim sistemi komutları, LDAP veya şablon dilleri. Başarısızlık neredeyse her zaman yetkiyle karışmış dizgi birleştirmesidir.</p>
+<p><strong>Önleme.</strong> Parametreli sorgular ve güvenli API’ler kullanın. İstek verisinden işletim sistemi komutu kurmayın. Çerçeve hâlâ gerekli diyorsa kaçış kullanın. Şablon motorlarını güçlü kabul edin; onlara ham kullanıcı girdisi vermeyin. Girdi doğrulama yardım eder ama güvenli API’nin yerini tutmaz.</p>
+<h3>A04: Güvensiz tasarım</h3>
+<p>Kod düzenli olsa bile özellik güvensizdir: kötüye kullanım senaryolarının düşünülmemesi, maliyetli bir eylemde hız sınırı olmaması, her çağıranın dürüst olduğunu varsayan bir iş akışı veya ürüne dönüşmüş “geçici” bir hata ayıklama yolu.</p>
+<p><strong>Önleme.</strong> Yeni özellikleri yazmadan önce tehdit modelleyin. Bu adımı kötüye kullanmaktan kimin yarar sağlayacağını sorun. Tek bir isteğin yetmeyeceği yerlere sınır, onay ve görev ayrılığı ekleyin. Güvensiz tasarım, tek satırlık bir temizleyiciyle değil, akışı değiştirerek onarılır.</p>
+<h3>A05: Güvenlik yanlış yapılandırması</h3>
+<p>Açık bırakılmış varsayılanlar, kullanılmayan servislerin teşhiri, üretimde ayrıntılı hatalar, eksik güvenlik başlıkları, listelenebilir bırakılmış bulut depolama veya hiç gözden geçirilmemiş bir çerçeve seçeneği.</p>
+<p><strong>Önleme.</strong> Yinelenabilir bir sıkılaştırma tabanı kurun (bu serideki Linux ve başlık yazıları bunu tamamlar). İhtiyacınız olmayanı kapatın. Üretim hatalarını genel tutun, ayrıntıyı kontrolünüzdeki günlüklere gönderin. Yapılandırmayı yılda bir değil, dağıtımın parçası olarak tarayın.</p>
+<h3>A06: Zararlı ve güncel olmayan bileşenler</h3>
+<p>Sizin yazmadığınız bir kitaplık, kalıp, eklenti veya aracının bilinen bir sorunu vardır ve envanteriniz veya yükseltme yolunuz yoktur.</p>
+<p><strong>Önleme.</strong> Bir malzeme listesi tutun. Fiilen çalıştırdığınız yığınların bildirimlerine abone olun. Takvime göre yama yapın ve halihazırda kötüye kullanılan sorunlar için acil bir yolunuz olsun. Ölü bağımlılıkları kaldırın. “Hâlâ çalışıyor” bir güvenlik durumu değildir.</p>
+<h3>A07: Kimlik ve kimlik doğrulama başarısızlıkları</h3>
+<p>Oturum yönetimi, parola sıfırlama, çok faktörlü doğrulama veya “beni hatırla” mantığı birinin başka kullanıcı olmasına izin verir. Kimlik bilgisi doldurma, uygulamanın tekrarlı denemelere direnci olmadığı için başarılı olur.</p>
+<p><strong>Önleme.</strong> Çerçevenizin oturum araçlarını kullanın; kendi çerezlerinizi icat etmeyin. Kimlik doğrulamayı hız sınırlayın. Yapabildiğiniz yerde oltalamaya dirençli ikinci faktör sunun. Parola değişiminde ve çıkışta oturumları geçersiz kılın. Parolaları yalnızca modern, yavaş karmalar olarak saklayın.</p>
+<h3>A08: Yazılım ve veri bütünlüğü başarısızlıkları</h3>
+<p>Güncellemeler, CI ürünleri veya serileştirilmiş nesneler, köken doğrulanmadan kabul edilir. Dalda ne varsa imzasız yayımlayan bir boru hattı, kötü bir işleme veya zehirlenmiş bir önbelleğe hazır bir güven sorunudur.</p>
+<p><strong>Önleme.</strong> Sürüm ürünlerini imzalayın veya en azından sağlama toplamı alın ve kurulumda doğrulayın. Kimlerin yayımlayabileceğini kısıtlayın. Güvenilmeyen verinin serileştirme çözümü konusunda temkinli olun; yalın veri biçimlerini tercih edin. CI sırlarını üretim anahtarları kadar koruyun.</p>
+<h3>A09: Güvenlik günlükleme ve izleme başarısızlıkları</h3>
+<p>Olay olmuştur ama kimse bunu kanıtlayamaz, uyarı üretemez veya günlüğü yeterince uzun tutamaz. Eksik oturum açma başarısızlıkları, istek kimliği olmaması, sır içeren günlükler veya kimsenin okumadığı günlükler bu kapsama girer.</p>
+<p><strong>Önleme.</strong> Kimlik doğrulama sonuçlarını, erişim denetimi başarısızlıklarını ve yönetici eylemlerini zaman damgası, istek kimliği ve aktörle kaydedin — parola ile değil. Günlükleri, web düğümündeki bir saldırganın kolayca silemeyeceği bir yere gönderin. Bir uyarının gerçekten ulaştığını test edin.</p>
+<h3>A10: Sunucu tarafı istek sahteciliği (SSRF)</h3>
+<p>Sunucu, fiilen kullanıcının verdiği bir URL’yi çeker ve kullanıcıya hiç ulaşmaması gereken iç servislere veya bulut üst verisine istek yapmaya ikna edilir.</p>
+<p><strong>Önleme.</strong> Kullanıcının verdiği URL’leri çekmekten kaçının. Zorundaysanız şema ve hedefleri izin listesine alın, bağlantı-yerel ve üst veri adreslerini engelleyin, yönlendirmeleri körü körüne izlemeyin. Çekiciyi verebileceğiniz en az ağ yetkisiyle çalıştırın.</p>
+<h2>Kısa bir önleme haritası</h2>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>İlk savunma sorusu</th>
+<th>Kontrol ailesi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bozuk erişim denetimi</td>
+<td>Bu nesne bu kimlik için izinli mi?</td>
+<td>Sunucu tarafı yetkilendirme, varsayılan red</td>
+</tr>
+<tr>
+<td>Kriptografik başarısızlıklar</td>
+<td>Bu veri sınıflandırıldı mı, yolda ve dururken korunuyor mu?</td>
+<td>TLS, anahtar yönetimi, modern karma</td>
+</tr>
+<tr>
+<td>Enjeksiyon</td>
+<td>Güvenilmeyen bir dizgi sözdizimine dönüşüyor mu?</td>
+<td>Parametreli API’ler, kabuk birleştirmesi yok</td>
+</tr>
+<tr>
+<td>Güvensiz tasarım</td>
+<td>Bu akışın kötüye kullanım senaryosu nedir?</td>
+<td>Tehdit modelleme, sınırlar, ek doğrulama</td>
+</tr>
+<tr>
+<td>Yanlış yapılandırma</td>
+<td>Varsayılan olarak hâlâ ne açık?</td>
+<td>Taban çizgileri, başlıklar, hata hijyeni</td>
+</tr>
+<tr>
+<td>Eski bileşenler</td>
+<td>Ne çalıştırdığımızı listeleyip yamalayabilir miyiz?</td>
+<td>Envanter, bildirimler, yükseltme yolu</td>
+</tr>
+<tr>
+<td>Doğrulama başarısızlıkları</td>
+<td>Biri ucuzca başka kullanıcı olabilir mi?</td>
+<td>Çerçeve oturumları, MFA, hız sınırları</td>
+</tr>
+<tr>
+<td>Bütünlük başarısızlıkları</td>
+<td>Kurup çalıştırdığımızı doğruluyor muyuz?</td>
+<td>İmzalı ürünler, sıkı CI, güvenli ayrıştırıcılar</td>
+</tr>
+<tr>
+<td>Günlükleme başarısızlıkları</td>
+<td>Bunu gelecek hafta fark edip kanıtlar mıydık?</td>
+<td>İşe yarar günlükler, saklama, test edilmiş uyarılar</td>
+</tr>
+<tr>
+<td>SSRF</td>
+<td>Bu sunucu neden çağıranın kontrolündeki bir URL’yi çekiyor?</td>
+<td>İzin listeleri, iç hedef yok, en az yetki</td>
+</tr>
+</tbody>
+</table>
+<h2>Bunu güvenli biçimde nasıl çalışırsınız</h2>
+<p>Resmi OWASP açıklamalarını ve yalıtılmış bir laboratuvarda Juice Shop veya benzer resmi bir uygulamayı çalışın. Yapabiliyorsanız sorunu <em>sizin</em> kodunuzun bir kopyasında onarın: yetkilendirme kontrolünü, parametre bağlamayı, başlığı, günlük satırını ekleyin. Sahip olmadığınız bir kapsam dışında kullanılacak “girdi listeleri” biriktirmeyin.</p>
+<p>Bir inceleme notunu daha net bir iş kaydına çevirmek için bir yazma asistanı kullanıyorsanız, kod sırlarını ve üretim makine adlarını istemin dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> <em>sizin</em> bulgularınızı sade dille özetlemekte işe yarar; <a href="https://siberai.net/tr/security">güvenlik notları</a> istemlerin sızıntı yapabileceğini hatırlatır. Ürün kurulumu için uygulamanın ham hata izlerini sohbete bağlamaktansa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıçta</a> kalın.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Top 10 bir risk haritasıdır; tarif kitabı veya tek seferlik denetim formu değildir.</li>
+<li>Çoğu kategori güvene, yetkilendirmeye, güvenli API’lere ve başarısızlığı fark etme yeteneğine indirgenir.</li>
+<li>Önleme tasarımda, çerçevelerde ve işletimdedir — tek bir süzgeçte değil.</li>
+<li>Resmi laboratuvarlarda veya bakımını yaptığınız kodda pratik yapın; sahip olmadığınız canlı bir sitede “Top 10’u denemeyin.”</li>
+<li>Kontrolü ve hâlâ yerinde olduğunu kanıtlayan testi yazın.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Daha yeni bir baskı varken 2021 listesi hâlâ işe yarar mı?</strong><br/>
+C: Bir programı resmi olarak eşlerken güncel resmi baskıyı kullanın. Bu yazıdaki savunma soruları yine geçerlidir; kategori numaraları kayabilir. Her zaman OWASP’ın kendi sitesindeki metni tercih edin.</p>
+<p><strong>S: Bir web uygulama duvarı bu kontrollerin yerini tutar mı?</strong><br/>
+C: Hayır. WAF zaman kazandırabilir ve telemetri ekleyebilir. Yetkilendirme, parametreli sorgular ve güvenli tasarım yine uygulamada bulunmalıdır.</p>
+<p><strong>S: Her şey kırmızı görünüyorsa küçük bir ekip nereden başlamalı?</strong><br/>
+C: Duyarlı nesnelerde erişim denetimi, kimlik doğrulama hijyeni, parametreli veritabanı erişimi, TLS ve dağıttıklarınızın envanteri. Bu beşli gerçek olayların büyük bir payını azaltır.</p>
+<p><strong>S: Kapsamda yalnızca tarayıcı uygulamaları mı var, API’ler de var mı?</strong><br/>
+C: API’ler kapsamdadır. Gizli yollar, nesne kimlikleri ve SSRF çoğu zaman önce JSON API’lerinde, HTML formlarında değil, görünür.</p>
+<p><strong>S: Listeyi ne sıklıkla yeniden ele almalıyız?</strong><br/>
+C: Her büyük özellikten sonra ve en azından bir yıllık güvenlik işini planlarken. Liste bir konuşma başlatıcıdır, üç aylık bir lastik damga değildir.</p>
+<p><strong>S: Juice Shop çözümlerinin ekran görüntülerini yayımlayabilir miyim?</strong><br/>
+C: Projenin yol gösterimine uyun ve bir öğretim uygulamasını kopyala-yapıştır kitine çevirmeyin. Üretim yazılımında ekleyeceğiniz <em>kontrolü</em> tarif edin.</p>
+<p><strong>S: “Top 10’u geçmek” güvenli olduğumuz anlamına mı gelir?</strong><br/>
+C: Hayır. Yaygın risk sınıflarını düşündüğünüz anlamına gelir. Yeni özellikler, yeni bağımlılıklar ve yeni entegrasyonlar aynı sınıfları yarın yeniden getirebilir.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/02-legal-home-lab.tr.html">Önceki: Yasal bir ev laboratuvarı kurmak: sanal makineler, DVWA ve TryHackMe veya Hack The Box’ta güvenli pratik</a>
+    <a href="/siberai-kaynaklar/guides/04-authorized-recon-osint.tr.html">Sonraki: Yetkili keşif ve OSINT: izniniz olan testler için bir yöntem</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

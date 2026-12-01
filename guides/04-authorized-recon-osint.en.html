@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authorized reconnaissance and OSINT: a methodology for tests you have permission to run — SiberAI Kaynaklar</title>
+  <meta name="description" content="Reconnaissance is the disciplined collection of facts about a system you are allowed to test. Open-source intelligence (OSINT) uses information that is…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Authorized reconnaissance and OSINT: a methodology for tests you have permission to run — SiberAI Kaynaklar">
+  <meta property="og:description" content="Reconnaissance is the disciplined collection of facts about a system you are allowed to test. Open-source intelligence (OSINT) uses information that is…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Authorized reconnaissance and OSINT: a methodology for tests you have permission to run — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Reconnaissance is the disciplined collection of facts about a system you are allowed to test. Open-source intelligence (OSINT) uses information that is…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Authorized reconnaissance and OSINT: a methodology for tests you have permission to run",
+      "description": "Reconnaissance is the disciplined collection of facts about a system you are allowed to test. Open-source intelligence (OSINT) uses information that is…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/04-authorized-recon-osint.tr.html">Yetkili keşif ve OSINT: izniniz olan testler için bir yöntem</a></p>
+    <h1>Authorized reconnaissance and OSINT: a methodology for tests you have permission to run</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Reconnaissance is the disciplined collection of facts about a system you are allowed to test. Open-source intelligence (OSINT) uses information that is already public. Neither activity is a licence to log in, to bypass a control, or to harvest people’s private lives. This methodology starts with a written scope, stays on public or in-scope sources, records every fact with its origin, and stops at the moment the next step would require unauthorized access. It is written for contracted testers, bounty participants who stay in program scope, and defenders mapping their own attack surface.</p>
+<h2>Permission first, then curiosity</h2>
+<p>Write, before any search, the answers to four questions:</p>
+<ol>
+<li><strong>Who authorized this?</strong> A contract, a bug-bounty scope page, or the fact that you are inventorying <em>your</em> organisation’s public presence.</li>
+<li><strong>What is in scope?</strong> Domain names, IP ranges, applications, and explicitly <em>out-of-scope</em> properties (third-party SaaS, personal staff accounts, subsidiaries not listed).</li>
+<li><strong>What is forbidden?</strong> Social engineering of staff, access to mailboxes, password guessing, and any technique the engagement rules exclude.</li>
+<li><strong>Where will notes live, and who can see them?</strong> Recon notes often contain enough detail to help an attacker if they leak.</li>
+</ol>
+<p>If those answers are vague, you do not start. “The company is famous” is not a scope. “I found a subdomain so it must be fair game” is how bounty reports get rejected and how careers get damaged.</p>
+<h2>Definitions that keep the work honest</h2>
+<ul>
+<li><strong>Reconnaissance</strong> is structured information gathering in support of an authorized test or of a defensive inventory.</li>
+<li><strong>OSINT</strong> is the use of <em>public</em> sources: published websites, public DNS, company blogs, job ads, certificate transparency logs, and similar records that a site operator or a person has already made visible.</li>
+<li><strong>Attack surface</strong> is the set of interfaces where an unauthorized person <em>could</em> interact with a system — mapped so that you or your client can shrink it.</li>
+<li><strong>Active checks</strong> (connecting to a service you were told you may touch) are not the same as reading public records. Cross that line only when the authorization says you may, and only on in-scope addresses.</li>
+<li><strong>Doxxing, stalking, or compiling dossiers on private individuals</strong> is not security testing. Staff names that appear on a corporate contacts page may be noted as <em>role context</em> for an authorized test; home addresses, family details and personal accounts stay out of your file.</li>
+</ul>
+<h2>A seven-step methodology</h2>
+<h3>1. Freeze the scope on paper</h3>
+<p>Copy the official list of domains and ranges into the lab journal. Date it. If the client later adds a property, write an amendment. Do not “helpfully” expand the scope on your own.</p>
+<h3>2. Inventory what the organisation already publishes</h3>
+<p>Start with sources the organisation controls: the corporate site, careers pages, public documentation, status pages, and official social accounts. Record product names, technology hints, and contact paths that are meant for customers. Job advertisements often mention stacks; treat them as hints to verify later <em>inside</em> scope, not as a reason to scan a random cloud account.</p>
+<h3>3. Map public names and certificates that sit on in-scope domains</h3>
+<p>Public DNS and certificate transparency can list names the marketing site does not advertise. Stay on the domains you were given. When a name clearly belongs to a third party or to a person, mark it out of scope and move on. The goal is a clean list of <em>candidate</em> assets for the client or the bounty program to confirm, not a pile of surprises you immediately probe.</p>
+<h3>4. Separate facts, inferences and gaps</h3>
+<p>Every line in the notes should be tagged:</p>
+<ul>
+<li><strong>Fact:</strong> “The official docs site lists an EU status page,” with the URL and date.</li>
+<li><strong>Inference:</strong> “The careers page mentions Kubernetes, so the team may run it,” clearly labelled as unconfirmed.</li>
+<li><strong>Gap:</strong> “No public security.txt found on the apex domain,” which is useful for the client even if it is not a vulnerability.</li>
+</ul>
+<p>Mixed notes become fiction. Fiction becomes a bad report.</p>
+<h3>5. Look for exposure that is already public, then <em>report</em> it</h3>
+<p>Sometimes a document, a cloud listing, or an old staging name is already visible without any login. If it is in scope, capture the evidence, stop, and tell the owner through the agreed channel. Do not download more than you need to prove the issue, and do not use a public file as a stepping stone into a private system. “It was already open” does not authorize a deeper intrusion.</p>
+<h3>6. Only then, if authorized, touch in-scope services gently</h3>
+<p>If the rules of engagement allow live checks, you may confirm that an in-scope host still answers, or collect a banner, in the least noisy way the engagement permits. That is a different article (see the Nmap guide in this series). It is not an invitation to crawl authenticated areas or to try default passwords. When the authorization is OSINT-only, you stop at public sources.</p>
+<h3>7. Hand over a surface map, not a trophy list</h3>
+<p>A useful recon report includes: in-scope assets found, assets that need the client’s confirmation, out-of-scope items you deliberately ignored, and recommended reductions (retire a forgotten name, lock a public listing, add a contact file). It does not include personal data about employees beyond what the organisation already published for a business purpose.</p>
+<h2>Public source versus active test</h2>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Typical authorization</th>
+<th>Stop condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading official websites and public docs</td>
+<td>Usually allowed for a defender or a scoped tester</td>
+<td>When you would need an account you were not given</td>
+</tr>
+<tr>
+<td>Reviewing public DNS and certificate logs for in-scope domains</td>
+<td>Usually allowed as OSINT</td>
+<td>When a name is clearly a third party or a person</td>
+</tr>
+<tr>
+<td>Confirming that an in-scope host answers</td>
+<td>Only if the engagement allows active testing</td>
+<td>At the first sign you are off-range or hitting a third-party CDN origin you were told to leave alone</td>
+</tr>
+<tr>
+<td>Creating accounts, guessing passwords, or using leftover credentials</td>
+<td>Almost never part of “recon”</td>
+<td>Immediately — this is access, not mapping</td>
+</tr>
+<tr>
+<td>Collecting personal data about staff or customers</td>
+<td>Not a testing activity</td>
+<td>Do not start</td>
+</tr>
+</tbody>
+</table>
+<h2>Ethics that do not appear on a tool page</h2>
+<p>Speed is not a virtue if the notes are sloppy. Do not automate collection in a way that hammers a small site or evades a published rate limit. Do not impersonate a colleague to get a document. Do not keep copies of other people’s data longer than the engagement requires. When a bounty program says “no automated scanning” or “no third-party services,” that rule wins.</p>
+<p>If you tidy notes with a writing assistant, strip personal data and unreleased host lists first. <a href="https://siberai.net/en">SiberAI</a> can help you turn a fact/inference/gap table into a readable report; it should not become a second copy of a client’s asset list. The <a href="https://siberai.net/en/security">security page</a> is a practical reminder about sensitive input, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a workspace for writing.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Scope is a document, not a feeling that grows as you find names.</li>
+<li>OSINT is public information plus discipline; it is not a back door.</li>
+<li>Tag facts, inferences and gaps or your report will invent confidence.</li>
+<li>Public exposure is reported, not used as a ladder.</li>
+<li>People are not in-scope assets unless a contract says so, and even then you minimise what you keep.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is looking up a company in a search engine already “hacking”?</strong><br/>
+A: Reading public pages is not intrusion. Crossing into accounts, private panels or off-scope systems is. The ethics question is what you collect, why, and whether you were asked to.</p>
+<p><strong>Q: A subdomain was not on the list but clearly belongs to the client. Can I test it?</strong><br/>
+A: Record it and ask. Many bounty programs want a report of the forgotten name first. Do not assume ownership equals permission.</p>
+<p><strong>Q: May I use people-search sites to profile employees?</strong><br/>
+A: Not as part of professional reconnaissance unless a rare, explicit red-team rule says so — and even then, minimise and do not store personal life details. Most useful work never needs this.</p>
+<p><strong>Q: What about archived copies of websites?</strong><br/>
+A: Public archives can be legitimate OSINT. Do not treat an old page as a licence to access a system that is no longer public, and be careful with personal data that an archive still shows.</p>
+<p><strong>Q: How do I practice this legally?</strong><br/>
+A: Inventory <em>your</em> project’s public domains, or use lab and training scenarios that were built for this purpose. Do not pick a random brand “for a portfolio.”</p>
+<p><strong>Q: Should I keep screenshots of everything I find?</strong><br/>
+A: Keep the minimum evidence for the fact you will report, with dates. Excess screenshots increase leak risk and rarely improve the finding.</p>
+<p><strong>Q: When does recon become an incident I must report immediately?</strong><br/>
+A: When you stumble on live personal data, an open backup, or access you did not intend to have. Stop, do not explore further, and use the emergency contact in the engagement or bounty policy.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/03-owasp-top-10.en.html">Previous: OWASP Top 10 explained for defenders: what each risk means and how to prevent it</a>
+    <a href="/siberai-kaynaklar/guides/05-nmap-network-audit.en.html">Next: Nmap for network auditing: safe defaults, inventories and reading the results</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

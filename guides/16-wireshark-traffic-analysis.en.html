@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireshark traffic analysis for beginners: authorized captures, filters and what to look for — SiberAI Kaynaklar</title>
+  <meta name="description" content="Wireshark is a microscope for network packets. Used on traffic you are allowed to see, it teaches you how your own services talk, how TLS looks from the…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Wireshark traffic analysis for beginners: authorized captures, filters and what to look for — SiberAI Kaynaklar">
+  <meta property="og:description" content="Wireshark is a microscope for network packets. Used on traffic you are allowed to see, it teaches you how your own services talk, how TLS looks from the…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wireshark traffic analysis for beginners: authorized captures, filters and what to look for — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Wireshark is a microscope for network packets. Used on traffic you are allowed to see, it teaches you how your own services talk, how TLS looks from the…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Wireshark traffic analysis for beginners: authorized captures, filters and what to look for",
+      "description": "Wireshark is a microscope for network packets. Used on traffic you are allowed to see, it teaches you how your own services talk, how TLS looks from the…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.tr.html">Yeni başlayanlar için Wireshark trafik çözümlemesi: yetkili yakalamalar, süzgeçler ve nelere bakılacağı</a></p>
+    <h1>Wireshark traffic analysis for beginners: authorized captures, filters and what to look for</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Wireshark is a microscope for network packets. Used on traffic you are allowed to see, it teaches you how your own services talk, how TLS looks from the outside, and how to evidence a misconfigured host. Used on someone else’s network without permission, it is interception. This guide stays on the legal, defensive side: how to capture in a lab you own, how to filter, and how to read a few common patterns. It is not a guide to decrypting other people’s sessions or to “hacking Wi-Fi.”</p>
+<h2>Permission first, then the packet</h2>
+<p>Capture only:</p>
+<ul>
+<li>on a host or lab you own,</li>
+<li>on a network whose owner has given you written permission,</li>
+<li>or in a classroom / official range that explicitly allows packet capture.</li>
+</ul>
+<p>Do not enable monitor mode on a café, a neighbour, or a client office “just to practise.” Packet capture can include credentials, personal data and session cookies. Store traces the way you store logs: access-controlled, with a deletion date, and never pasted into a public chat.</p>
+<p>If you are not sure whether you may capture, stop and ask. A trace you should not have taken is worse than a lab you have not set up yet.</p>
+<h2>What you are actually looking at</h2>
+<p>A packet capture is a time-ordered set of frames. For daily defensive work you will mostly care about:</p>
+<ul>
+<li><strong>Who talked to whom</strong> — addresses and ports, not the poetry of the payload.</li>
+<li><strong>Whether a session is encrypted</strong> — TLS or its absence. Cleartext HTTP, Telnet or older protocols on a modern network are findings, not colour.</li>
+<li><strong>Whether a name resolution or handshake failed</strong> — useful when a host “cannot reach the update server.”</li>
+<li><strong>Volume and timing</strong> — a workstation that suddenly opens thousands of connections may be misconfigured or compromised; prove it in a lab or on systems you own, then follow your incident process.</li>
+</ul>
+<p>Wireshark will happily show application data when a protocol is cleartext. That is why traces are sensitive even when the capture was authorized.</p>
+<h2>A beginner lab you can build legally</h2>
+<ol>
+<li>Use the home lab from earlier in this series, or a single virtual machine and a second VM that runs a service you installed (a web server you configured yourself is enough).</li>
+<li>Capture on the virtual switch or on the loopback/local interface, depending on what your hypervisor documents. Start from a known-good baseline: boot, browse <em>your</em> site, stop the capture.</li>
+<li>Save the file with a date and a short description (<code>2026-11-lab-http-baseline.pcapng</code>). Do not mix lab traces with production traces.</li>
+<li>If you later capture on a production host you administer, use a written change, the narrowest interface, and a stop condition. Prefer <code>dumpcap</code> or an equivalent with a ring buffer over an unbounded GUI capture that fills a disk.</li>
+</ol>
+<h2>Filters that teach without drowning you</h2>
+<p>Display filters are how you stay sane. Learn a small set thoroughly:</p>
+<ul>
+<li><code>ip.addr == 192.0.2.10</code> — one host you own (use your real lab address).</li>
+<li><code>tcp.port == 443</code> or <code>udp.port == 53</code> — one service.</li>
+<li><code>tls</code> or <code>http</code> — protocol family, when those dissectors apply.</li>
+<li><code>dns</code> — name lookups, often the first explanation for “it feels slow.”</li>
+<li><code>tcp.flags.syn == 1 and tcp.flags.ack == 0</code> — new connection attempts, useful in a lab when you want to see who started a handshake.</li>
+</ul>
+<p>Avoid turning Wireshark into a signature catalogue of “malicious packets.” Your first skill is <em>explaining a conversation you already understand</em> on a system you control.</p>
+<h2>A short reading sequence</h2>
+<ol>
+<li>Look at the Conversations or Endpoints window. Is the set of peers what you expected for this host?</li>
+<li>Follow a single TCP stream of a service you ran. Confirm whether the payload is encrypted.</li>
+<li>Check DNS for names you expected the host to resolve, and for failures.</li>
+<li>If you are diagnosing <em>your</em> TLS service, inspect the handshake at a high level: offered versions, certificate names that should match your site. Do not attempt to break someone else’s encryption.</li>
+<li>Write a two-paragraph note: what you captured, what you expected, what you saw. The note is the product; the colourful packet list is not.</li>
+</ol>
+<h2>Habits and pitfalls</h2>
+<table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written permission, or a lab you own</td>
+<td>Capture without it is interception, not study</td>
+</tr>
+<tr>
+<td>Ring buffers and stop conditions</td>
+<td>Unbounded captures fill disks and retain data you did not mean to keep</td>
+</tr>
+<tr>
+<td>Display filters before scrolling</td>
+<td>Raw traces hide the conversation in noise</td>
+</tr>
+<tr>
+<td>Treat traces as personal data</td>
+<td>Cleartext and even metadata can be sensitive</td>
+</tr>
+<tr>
+<td>Official documentation for decryption keys</td>
+<td>Only decrypt traffic you are authorized to see, with keys you legitimately hold (for example your own web server)</td>
+</tr>
+</tbody>
+</table>
+<p>When you write that two-paragraph note, keep packet payloads and cookies out of casual tools. <a href="https://siberai.net/en">SiberAI</a> can help you turn a lab write-up into a clearer internal guide. Keep traces off the prompt; the <a href="https://siberai.net/en/security">security notes</a> exist for that reason, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Permission, or a lab you own, comes before any capture.</li>
+<li>Traces are sensitive even when authorized; store and delete them on purpose.</li>
+<li>Learn a few display filters; explain one conversation at a time.</li>
+<li>Look for unexpected peers, cleartext, and failed handshakes on systems you administer.</li>
+<li>The written note is the skill; the tool is only a microscope.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is capturing on my own home Wi-Fi always allowed?</strong><br/>
+A: Capturing traffic <em>to and from machines you own</em> is the usual starting point. Capturing a guest’s or a family member’s traffic without a clear, informed agreement is a different question — when in doubt, use a dedicated lab network.</p>
+<p><strong>Q: Can I decrypt HTTPS in Wireshark?</strong><br/>
+A: Only for services whose keys you legitimately have (for example a development server you run), using the methods the official documentation describes. Do not collect other people’s keys, and do not treat “HTTPS decryption” as a goal on a foreign network.</p>
+<p><strong>Q: tcpdump versus Wireshark?</strong><br/>
+A: <code>tcpdump</code> or <code>dumpcap</code> is often better for a controlled capture on a server. Wireshark is better for interactive analysis of a file you already have. You can capture with one and read with the other.</p>
+<p><strong>Q: Why is my capture full of “noise”?</strong><br/>
+A: Broadcast, mDNS, and background updates fill traces. Filter to the address and port you care about. In a lab, isolate the virtual network so you do not record the rest of the house.</p>
+<p><strong>Q: Can I use a public pcap sample from the internet?</strong><br/>
+A: Some training datasets are published for that purpose; use reputable sources and treat the files as untrusted (they are still data). Do not download “malware pcaps” from random forums onto a production machine.</p>
+<p><strong>Q: What should I practise first?</strong><br/>
+A: HTTP and DNS to a server you installed, then the same conversation after you enable TLS on that server. Write what changed.</p>
+<p><strong>Q: Does this replace a SIEM?</strong><br/>
+A: No. Packet capture is for deep inspection of a moment. Logs and flow records scale better for day-to-day monitoring; a later article in this series covers that.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html">Previous: Active Directory security basics for blue teams: inventory, hardening and what to watch</a>
+    <a href="/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html">Next: Secure coding for defenders: preventing SQL injection and XSS with the actual fixes</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

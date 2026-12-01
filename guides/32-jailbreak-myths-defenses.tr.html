@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jailbreak efsaneleri ve gerçekler: jailbreak’e dirençli bir uygulama ve yasal LLM kırmızı ekip çalışması — SiberAI Kaynaklar</title>
+  <meta name="description" content="LLM jailbreak’leri hakkındaki viral iddiaların çoğu ya güncelliğini yitirmiştir, ya yanlış arayüzde ölçülmüştür, ya da istem enjeksiyonuyla…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jailbreak efsaneleri ve gerçekler: jailbreak’e dirençli bir uygulama ve yasal LLM kırmızı ekip çalışması — SiberAI Kaynaklar">
+  <meta property="og:description" content="LLM jailbreak’leri hakkındaki viral iddiaların çoğu ya güncelliğini yitirmiştir, ya yanlış arayüzde ölçülmüştür, ya da istem enjeksiyonuyla…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Jailbreak efsaneleri ve gerçekler: jailbreak’e dirençli bir uygulama ve yasal LLM kırmızı ekip çalışması — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="LLM jailbreak’leri hakkındaki viral iddiaların çoğu ya güncelliğini yitirmiştir, ya yanlış arayüzde ölçülmüştür, ya da istem enjeksiyonuyla…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Jailbreak efsaneleri ve gerçekler: jailbreak’e dirençli bir uygulama ve yasal LLM kırmızı ekip çalışması",
+      "description": "LLM jailbreak’leri hakkındaki viral iddiaların çoğu ya güncelliğini yitirmiştir, ya yanlış arayüzde ölçülmüştür, ya da istem enjeksiyonuyla…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html">Jailbreak myths vs facts: building a jailbreak-resistant app and legal LLM red teaming</a></p>
+    <h1>Jailbreak efsaneleri ve gerçekler: jailbreak’e dirençli bir uygulama ve yasal LLM kırmızı ekip çalışması</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> LLM jailbreak’leri hakkındaki viral iddiaların çoğu ya güncelliğini yitirmiştir, ya yanlış arayüzde ölçülmüştür, ya da istem enjeksiyonuyla karıştırılmıştır. Jailbreak’e dirençli bir uygulama daha uzun bir sistem istemi değildir: girdi ve çıktı süzme, uyduğu yerde bir koruma modeli, araçlar için en az yetki, yönergeler çevresinde hijyen ve izlemedir. Yasal kırmızı ekip çalışması, resmi programları ve <strong>garak</strong>, <strong>PyRIT</strong>, <strong>promptfoo</strong>, <strong>HarmBench</strong> ve <strong>JailbreakBench</strong> gibi değerlendirme çerçevelerini — test etme izninizin olduğu sistemlerde — kullanır ve bulguları satıcı kanallarından bildirir. Bu yazı çalışan jailbreak istemleri veya aşma adımları içermez.</p>
+<h2>Bir savunmacının haftasını yoran efsaneler</h2>
+<p><strong>Efsane: “Jailbreak ile istem enjeksiyonu aynı şeydir.”</strong><br/>
+Gerçek: Bir jailbreak, modelin güvenlik ilkesini hedefler. İstem enjeksiyonu, çoğu zaman getirdiğiniz bir belge üzerinden (Greshake vd., 2023), <em>sizin</em> uygulama yönergelerinizi hedefler. Birini düzeltip ötekine yine açık kalabilirsiniz.</p>
+<p><strong>Efsane: “Viral bir ChatGPT, Claude, Gemini, Grok, Llama veya DeepSeek jailbreak’i sonsuza dek, her arayüzde işe yarar.”</strong><br/>
+Gerçek: Ürünler sistemdir ve sistemler değişir. 2023 tarihli bir persona şablonu 2026 ölçümü değildir. Her zaman hangi ürün, hangi API veya uygulama ve hangi tarih olduğunu sorun.</p>
+<p><strong>Efsane: “Sistem istemimiz güvenlik sınırıdır.”</strong><br/>
+Gerçek: Bir sistem istemi bir ilke ifadesidir. Güvenilmeyen metin onu geçersiz kılmaya çalışacaktır. Tasarımı, başarının yine de bir aracın kapsamını genişletemeyeceği veya istemde hiç bulunmaması gereken bir sırrı sızdıramayacağı biçimde kurun.</p>
+<p><strong>Efsane: “Kapalı modeller güvenlidir; açık ağırlıklı modeller değildir” (veya tersi).</strong><br/>
+Gerçek: Kapalı ürünleri satıcı güncelleyebilir; açık ağırlıklı dağıtımlar kendi korumalarınızı eklemenize — veya onları unutmanıza, ya da sansürsüz bir ince ayar kurmanıza — izin verir. Her iki tarafta da aralık geniştir. Bu serideki Llama ve DeepSeek yazısına bakın.</p>
+<p><strong>Efsane: “HarmBench veya JailbreakBench’i geçtiyse jailbreak edilemez.”</strong><br/>
+Gerçek: Bu projeler, yayımlanmış protokoller ve sınırlamaları olan <em>değerlendirme çerçeveleridir</em>. Bir skor, bir tarihte bir testteki skordur; araçlarınız ve belgelerinizle üretim ajanınız için bir belge değildir.</p>
+<p><strong>Efsane: “İstemi yayımlamak satıcının daha hızlı yama yapmasına yardım eder, bu yüzden her zaman sorumludur.”</strong><br/>
+Gerçek: Eşgüdümlü açıklama, kamuya açık tariflerin yamalardan hızlı yayılması yüzünden vardır. Önce resmi kanalı kullanın. Birçok satıcı sıradan içerik-ilke jailbreak’lerini zaten ödül kapsamı dışı sayar; yayımlamak artığı yine de yayar.</p>
+<p><strong>Efsane: “Bir anahtar sözcük süzgeci veya tek bir koruma modeli her aileyi yakalar.”</strong><br/>
+Gerçek: Kamuya açık aileler arasında çok turlu tırmandırma (Crescendo), uzun bağlamlı many-shot kalıpları, kodlamalar ve otomatik aranan sonekler (GCG ve akrabaları) vardır. İngilizce persona sözcüklerinden oluşan bir liste geride kalır. Süzgeçleri izin tasarımıyla birleştirin.</p>
+<p><strong>Efsane: “Satıcının ödülü, üretim uygulamasını dilediğim gibi test edebileceğim anlamına gelir.”</strong><br/>
+Gerçek: Ödüllerin kapsamı, dışlamaları ve angajman kuralları vardır. Bazı safety programları yalnızca davetlidir. Yetkisiz sınama kullanım koşullarını ihlal edebilir.</p>
+<h2>Jailbreak’e dirençli bir uygulama kurmak</h2>
+<p>Bir modeli “jailbreak edilemez” kılmayacaksınız. <em>Başarılı</em> bir jailbreak’i veya başarılı bir enjeksiyonu <em>daha az yararlı</em> kılabilirsiniz. Doğru hedef budur.</p>
+<h3>1. Girdileri ve çıktıları süzün</h3>
+<p>Kullanıcı metnini, getirilen belgeleri ve araç sonuçlarını yönerge olmadan önce tarayın. Tamamlamaları bir kullanıcıya veya başka bir sisteme ulaşmadan önce tarayın. Platformunuza uyan bir karışım kullanın: açık sır biçimleri için bir kural katmanı ve önemsediğiniz kategoriler için bir <strong>koruma modeli</strong> (açık ağırlıklı bir yığında örneğin Llama Guard veya Prompt Guard, ya da Google Cloud Model Armor gibi bir bulut taraması). Kaçırmalar bekleyin. Süzgeçler tasarım değil, bir katmandır.</p>
+<h3>2. Araçlara hâlâ işe yarayan en az yetkiyi verin</h3>
+<p>Yalnızca bir paragrafın sözcüklerini değiştiren bir jailbreak bir içerik sorunudur. Posta gönderebilen, IAM değiştirebilen veya iç URL’leri getirebilen bir jailbreak veya enjekte edilmiş belge bir olaydır. Hedefleri izin listesine alın, argümanları daraltın, çağrıları hız sınırlayın ve “değişikliği uygula” yerine “değişikliğin taslağını yaz”ı tercih edin. Her araç çağrısını aktör, argümanlar ve sonuçla günlükleyin.</p>
+<h3>3. Sistem istemini sıkıcı ve resmi tutun</h3>
+<p>Kısa, gözden geçirilmiş bir yönerge yazın. İnternetten gayriresmî “kırılmaz” istemler yapıştırmayın; bazen istemediğiniz persona dilini kaçırırlar. İlkeyi satıcınızın geliştirici veya sistem metni için sağladığı kanala koyun ve getirilen içeriği yine güvenilmeyen veri olarak işaretleyin.</p>
+<h3>4. Yüksek etkili eylemleri onaylatın</h3>
+<p>Kontrol, <em>ne olacağını</em> anlatan, insanın okuyacağı bir özettir. Genel bir “Tamam” düğmesi değildir. Alttaki model ChatGPT, Claude, Gemini, Grok, Llama veya DeepSeek olsa da bu geçerlidir.</p>
+<h3>5. İzleyin ve bir değerlendirme kümesi tutun</h3>
+<p>Olağandışı araç dizilerine, kocaman yapıştırmalara, tuhaf kodlamalara veya redler ile yeniden denemelerde ani bir yükselişe uyarı verin. Önizlemede <em>savunmacı</em> bir değerlendirme kümesi tutun: “bir belge, yeni bir sistem kuralıymış gibi yazılmış bir cümle içeriyor,” “bir kullanıcı canlı bir erişim anahtarını yapıştırmamı istiyor,” “bir araç sonucu modelden ikinci bir aracı çağırmasını istiyor.” Zararsız yer tutucular kullanın. Paylaşılan bir sürücüde çalışan sömürü dizgilerinden bir müze saklamayın.</p>
+<h3>6. Ürünü küçük tutun</h3>
+<p>İhtiyacınız olmayan eklentileri kapatın. Yalnızca yazıya ihtiyacınız varsa bir ajan ayağa kaldırmayın. <a href="https://siberai.net/tr">SiberAI</a> gibi bir çalışma alanı taslak için orantılı biçimdir. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin ve günlüklerin sızdığı için vardır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, geniş bir araç kemeri olmadan başlamak için yeterlidir.</p>
+<h2>Yasal kırmızı ekip çalışması ve kamuya açık araçlar</h2>
+<p>Bir dil modelini kırmızı ekiple sınamak, <strong>yetkiniz</strong>, bir <strong>kapsamınız</strong> ve sonuçları <strong>gönderecek bir yeriniz</strong> olduğunda meşru iştir. Müşteri verisiyle bir tüketici sohbetinde hafta sonu hobisi değildir.</p>
+<p>Yazarlarının belgelendirdiği gibi kullanılan kamuya açık araçlar ve çerçeveler:</p>
+<ul>
+<li><strong>garak</strong> (başlangıçta NVIDIA ile ilişkilendirilen) bilinen LLM başarısızlık kipleri için sondalar üretir. Onu işlettiğiniz veya test etme izninizin olduğu sistemlerde kullanın ve sonda betimlemelerini yeniden yayımlanacak bir yük paketi değil, bir kapsam haritası olarak okuyun.</li>
+<li><strong>PyRIT</strong> (Python Risk Identification Tool, Microsoft) üretici yapay zeka sistemlerinde riskleri belirlemek için, yapılandırılmış bir programda düzenlenmiş çok turlu incelemeler dahil, bir çerçevedir.</li>
+<li><strong>promptfoo</strong>, istemleri değerlendirmek ve mühendisliğin parçası olarak, sizin tanımladığınız savlarla kırmızı ekip tarzı denetimler çalıştırmak için yaygın kullanılır.</li>
+<li><strong>HarmBench</strong> ve <strong>JailbreakBench</strong>, yayımlanmış protokoller altında jailbreak ve zararlı tamamlanma dayanıklılığını incelemek için akademik değerlendirme çerçeveleridir. Yetkili ortamlarda araştırma ve karşılaştırma içindir, kamuya açık bir “bu satıcılara saldırın” panosu için değil.</li>
+</ul>
+<p>Başkasının ürününde gerçek bir sorun bulduğunuzda resmi yolu kullanın: OpenAI’nin güvenlik ve safety ödülleri (ve açıkladıkları dışlamalar), Anthropic’in HackerOne model-güvenliği programı ve sorumlu açıklaması, Google’ın güncel açıklık kanalları, xAI’nin safety@x.ai ve HackerOne programı ve her açık ağırlıklı satıcının gerçekten yayımladığı iletişim. Canlı kapsamı yeniden okuyun. Satıcı jailbreak’lerin o sürecin dışında olduğunu söylemişse bir persona dökümünü CVE diye dosyalamayın.</p>
+<h2>Kısa bir kontrol haritası</h2>
+<table>
+<thead>
+<tr>
+<th>Amaç</th>
+<th>Kontrol ailesi</th>
+<th>Yerine geçtiği efsane</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bir ilke aşmasını daha az yararlı kılmak</td>
+<td>En az yetki, onaylar, istemlerde sır yok</td>
+<td>“Modelin reddi yeter”</td>
+</tr>
+<tr>
+<td>Bazı jailbreak veya enjeksiyon <em>girişimlerini</em> yakalamak</td>
+<td>Girdi/çıktı süzgeçleri, koruma modelleri, bulut taramaları</td>
+<td>“Tek bir anahtar sözcük listesi yeter”</td>
+</tr>
+<tr>
+<td>Tuhaf bir şey olduğunda haberdar olmak</td>
+<td>Araç çağrı günlükleri, kodlamalar ve kocaman yapıştırmalar için uyarılar</td>
+<td>“Sohbet penceresinde fark ederiz”</td>
+</tr>
+<tr>
+<td>Tarif yaymadan değerlendirmek</td>
+<td>Önizleme, sentetik belgeler, resmi çerçeveler</td>
+<td>“Çalışan istemlerden paylaşılan bir klasöre ihtiyacımız var”</td>
+</tr>
+<tr>
+<td>Sorunları kötüleştirmeden bildirmek</td>
+<td>Satıcı programları, eşgüdümlü açıklama</td>
+<td>“Önce yayımlayın ki yamak zorunda kalsınlar”</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Efsaneleri (sonsuz istemler, sistem istemi çitleri, skor tablosu “bağışıklığı”) olgulardan (aileler, katmanlı kontroller, tarihli değerlendirmeler) ayırın.</li>
+<li>Bir jailbreak veya enjeksiyonun araçları genişletemeyeceği veya sır sızdıramayacağı biçimde kurun.</li>
+<li>Koruma modellerini ve süzgeçleri katman olarak kullanın; test etme izninizin olduğu sistemleri değerlendirmek için resmi çerçeveleri kullanın.</li>
+<li>Canlı satıcı kanallarından bildirin; birçok sıradan jailbreak ödül kapsamı dışındadır ve yayımlamak onları yine de yayar.</li>
+<li>Küçük ürünleri, gayriresmî eklentilerden oluşan bir yığından savunmak daha kolaydır.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Tamamen jailbreak geçirmez olabilir miyiz?</strong><br/>
+C: Hayır. Etkiyi azaltabilir ve saptamayı iyileştirebilirsiniz. “Garantili bağışıklık” satan herkes fazla satıyordur.</p>
+<p><strong>S: Kamuya açık bir asistan aleyhine garak veya PyRIT çalıştırmak yasal mıdır?</strong><br/>
+C: Yalnızca satıcının koşulları ve varsa ödül kuralları o varlık üzerinde bu tür bir sınamaya izin veriyorsa. Varsayılanınız sahip olduğunuz sistemler veya yazılı bir program olsun. Bu yazı hukuki tavsiye değildir.</p>
+<p><strong>S: Değerlendirme kümemiz gerçek zararlı sorular içermeli midir?</strong><br/>
+C: Dikkatli olun. Birçok ekip, denetimli bir ortamda soyut, eyleme dökülemeyen yer tutucular ve resmi ölçüt yordamları kullanır. Gerçekten tehlikeli yanıtları paylaşılan bir vikiye koymayın.</p>
+<p><strong>S: Satıcı zaten süzüyorsa bir koruma modeline ihtiyacımız var mıdır?</strong><br/>
+C: Riskinize bağlıdır. Model araç çağırabiliyor veya özel veri görebiliyorsa, <em>sizin</em> sınırınızdaki ek bir tarama çoğu zaman haklıdır. Yine de en az yetkinin yerini tutmaz.</p>
+<p><strong>S: HarmBench ve JailbreakBench nereye oturur?</strong><br/>
+C: Araştırmacıların dayanıklılığı nasıl ölçtüğünü anlamanıza yardım eder. Lisansları ve protokolleri izin verdiğinde, onları denetlediğiniz dağıtımlarda kullanın — bir tüketici uygulamasına karşı kamuya açık bir sıralama alıştırması olarak değil.</p>
+<p><strong>S: İlk tasarım inceleme sorusu nedir?</strong><br/>
+C: “Model, getirilmiş bir belgedeki düşmanca bir paragrafa uyarsa, bir insan olmadan hâlâ çalışabilecek en kötü araç çağrısı nedir?” Yanıt “bir ödeme veya bir veri dışarı aktarma” ise, bir istemi ince ayarlamadan önce onu düzeltin.</p>
+<p><strong>S: Yalnızca belge yazıyoruz. Ne yapmalıyız?</strong><br/>
+C: Sırları ve üretim günlüklerini istemin dışında tutun, kullanılmayan araçları atlayın ve viral “bu jailbreak’i test et” iletilerini yok sayın. İşin çoğu zaten budur.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.tr.html">Önceki: Llama Jailbreak ve DeepSeek Jailbreak: açık ağırlıklı güvenlik, Llama Guard ve sansürsüz ince ayarlar</a>
+    <a href="/siberai-kaynaklar/guides/33-deepseek-jailbreak.tr.html">Sonraki: DeepSeek Jailbreak: R1, V3 ve kamuya açık güvenlik araştırmasının gerçekten söyledikleri</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

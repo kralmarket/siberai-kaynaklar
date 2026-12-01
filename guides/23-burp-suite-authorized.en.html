@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burp Suite basics for authorized web testing: a careful first week — SiberAI Kaynaklar</title>
+  <meta name="description" content="Burp Suite is a popular intercepting proxy and toolkit for examining HTTP(S) between a browser and a web application. Used with written permission, on a…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Burp Suite basics for authorized web testing: a careful first week — SiberAI Kaynaklar">
+  <meta property="og:description" content="Burp Suite is a popular intercepting proxy and toolkit for examining HTTP(S) between a browser and a web application. Used with written permission, on a…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Burp Suite basics for authorized web testing: a careful first week — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Burp Suite is a popular intercepting proxy and toolkit for examining HTTP(S) between a browser and a web application. Used with written permission, on a…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Burp Suite basics for authorized web testing: a careful first week",
+      "description": "Burp Suite is a popular intercepting proxy and toolkit for examining HTTP(S) between a browser and a web application. Used with written permission, on a…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/23-burp-suite-authorized.tr.html">Yetkili web testi için Burp Suite temelleri: dikkatli bir ilk hafta</a></p>
+    <h1>Burp Suite basics for authorized web testing: a careful first week</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Burp Suite is a popular intercepting proxy and toolkit for examining HTTP(S) between a browser and a web application. Used with written permission, on a target you are allowed to test, it helps you see what a client actually sends, what the server returns, and whether obvious control gaps appear. Used without permission, it is unauthorized access and traffic interception. This guide stays on the legal side: install in a lab, configure a browser you dedicate to testing, and use a small set of features responsibly. It does not include exploit payloads, scan-everyone recipes, or bypass collections.</p>
+<h2>Permission is the first setting</h2>
+<p>Before you open the tool, have a target and a scope in writing: a lab you built, a staging site your team owns, an official training range, or a programme whose rules you have read. Stay inside that scope. Do not point an intercepting proxy at a bank, a neighbour, or a production site “just to look.” Do not run automated scans against systems that did not agree to them; they can be noisy and, on fragile systems, harmful.</p>
+<p>Use a dedicated browser profile, test accounts, and a machine that does not also hold your personal mail session. Treat captured requests as logs: they may contain tokens and personal data. Write the permission itself on the first line of the lab notebook: who approved, which hosts are in scope, which accounts you will use, and whether any automated scan is allowed. If those four fields are empty, do not open the tool. Add an end time and a deletion date for captures; proxy history is not a casual desktop file.</p>
+<h2>What the tool is actually for</h2>
+<p>At its core, an intercepting proxy sits between your browser and the server so <em>you</em> can see and, when the engagement allows, carefully repeat a request you already made. Typical beginner features, described at a high level:</p>
+<ul>
+<li><strong>Proxy and HTTP history.</strong> A timeline of requests from your test browser. This is how you learn the real shape of a form or an API your own app uses.</li>
+<li><strong>Repeater-style manual replay.</strong> Send a request you already captured, with a small, authorized change, to understand how the server validates input. This is for systems in scope, with test data.</li>
+<li><strong>Scope and target limits.</strong> Tell the tool which hosts are in the engagement so you do not accidentally wander.</li>
+<li><strong>TLS in your lab.</strong> To see HTTPS to <em>your</em> lab server, you will install a <em>local</em> certificate into the test browser, following official documentation. That certificate belongs on the test profile only — never on colleagues’ personal devices, and never as a way to inspect other people’s traffic.</li>
+</ul>
+<p>Scanner and intrusion modules exist in some editions. They are still bound by permission, rate, and scope. A green “go” button is not a legal argument.</p>
+<h2>A first-week lab sequence</h2>
+<ol>
+<li>Install the official Community (or licensed) build from the vendor, on a machine you control. Do not download look-alike installers from random blogs.</li>
+<li>Create a browser profile that uses the proxy only. Confirm, with a site you own, that you can see requests in the history. If something fails, fix the lab; do not “try a public site.”</li>
+<li>Set the scope to that host and turn off interception for everything else, including software updates on the same machine if they started flowing through the proxy.</li>
+<li>Walk a normal user flow on your lab app: sign in with a test account, submit a form, sign out. Read the history. Notice cookies, redirects, and whether TLS is in use.</li>
+<li>With permission, replay a single, already-captured request to confirm a control (for example, that a change is rejected without a session). Do not invent payload lists in this article’s spirit; the secure-coding article already showed the <em>fixes</em> you should expect in the application.</li>
+<li>Write a short note: what you tested, what you expected, what you saw. Save captures in an access-controlled folder with a deletion date.</li>
+</ol>
+<h2>Habits that keep the work professional</h2>
+<table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written scope and test accounts</td>
+<td>The boundary between research and unauthorized access</td>
+</tr>
+<tr>
+<td>Dedicated browser profile and local CA only there</td>
+<td>Your personal sessions do not belong in a test proxy</td>
+</tr>
+<tr>
+<td>History first, automation later</td>
+<td>You should be able to explain every request you generated</td>
+</tr>
+<tr>
+<td>Official documentation for HTTPS setup</td>
+<td>Avoid unofficial “always ignore certificates” advice</td>
+</tr>
+<tr>
+<td>Delete or vault captures</td>
+<td>Tokens live in traces</td>
+</tr>
+</tbody>
+</table>
+<p>When you write the lab note, keep session cookies and customer identifiers out of casual tools. <a href="https://siberai.net/en">SiberAI</a> can help you turn the sequence into a one-page internal guide. The <a href="https://siberai.net/en/security">security notes</a> exist because proxy history leaks, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<p>A professional tester also logs what they chose <em>not</em> to do. If a host outside the scope appeared in the history, write that down, drop it from the tool, and check why the browser reached it (a third-party script on your own lab page is a common reason). That note protects you and it improves the lab. The same honesty applies when a scan would be convenient but the rules or the fragility of the target say no: stop, ask, and record the decision. Convenience is how accidental outages start, and a written “we did not scan” is better than an unexplained traffic spike.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Written permission and a dedicated test profile come before any intercept.</li>
+<li>Use official software, a local lab or in-scope host, and a tightly set scope.</li>
+<li>Learn history and careful manual replay before automation.</li>
+<li>Treat captures as sensitive logs.</li>
+<li>Report what you tested and what the application should fix; do not collect public payload packs as a hobby.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is Burp legal to own?</strong><br/>
+A: The vendor sells and distributes it for security testing. Legality depends on <em>what you point it at</em>. Permission is the difference.</p>
+<p><strong>Q: Community versus professional editions?</strong><br/>
+A: Community is enough to learn the proxy and manual replay. Paid editions add automation and workflow features. None of them grant extra rights over a target.</p>
+<p><strong>Q: Can I use it at work on production?</strong><br/>
+A: Only with the owner’s rules, change control, and usually a staging preference. Production scans without agreement can be treated as an incident.</p>
+<p><strong>Q: Why is the browser complaining about certificates?</strong><br/>
+A: Because you are inserting a test proxy. Follow the official steps for the <em>test</em> profile only. If you cannot, stop; do not disable certificate checks on a browser you also use for banking.</p>
+<p><strong>Q: How does this relate to bug bounty?</strong><br/>
+A: Only if the programme allows proxy-based testing, and only on in-scope hosts. The earlier disclosure article in this series still applies: no third-party data, no noisy scans if they are forbidden.</p>
+<p><strong>Q: What should I practise first?</strong><br/>
+A: Your own lab app’s login and form, viewed in history, with a written note. Then one authorized replay that confirms a control.</p>
+<p><strong>Q: Do I need Burp to be a web defender?</strong><br/>
+A: No. Logs, headers, secure coding and reviews already go a long way. The tool is useful when you have a reason and a scope, not as a personality trait.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html">Previous: Mobile app security testing with OWASP MASVS: a legal, defensive path</a>
+    <a href="/siberai-kaynaklar/guides/24-cybersecurity-certs-career.en.html">Next: Cybersecurity career and certifications in 2026: Security+, CEH, OSCP and eJPT compared</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

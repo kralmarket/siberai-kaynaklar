@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savunmacılar için bulut yanlış yapılandırmaları: S3, IAM ve pratik bir sıkılaştırma döngüsü — SiberAI Kaynaklar</title>
+  <meta name="description" content="Haberlere giren bulut olaylarının çoğu yeni sömürüler değildir. İnternete açık depolama, kalıplarda bırakılmış anahtarlar ve işin gerektirdiğinden çok daha…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Savunmacılar için bulut yanlış yapılandırmaları: S3, IAM ve pratik bir sıkılaştırma döngüsü — SiberAI Kaynaklar">
+  <meta property="og:description" content="Haberlere giren bulut olaylarının çoğu yeni sömürüler değildir. İnternete açık depolama, kalıplarda bırakılmış anahtarlar ve işin gerektirdiğinden çok daha…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Savunmacılar için bulut yanlış yapılandırmaları: S3, IAM ve pratik bir sıkılaştırma döngüsü — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Haberlere giren bulut olaylarının çoğu yeni sömürüler değildir. İnternete açık depolama, kalıplarda bırakılmış anahtarlar ve işin gerektirdiğinden çok daha…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Savunmacılar için bulut yanlış yapılandırmaları: S3, IAM ve pratik bir sıkılaştırma döngüsü",
+      "description": "Haberlere giren bulut olaylarının çoğu yeni sömürüler değildir. İnternete açık depolama, kalıplarda bırakılmış anahtarlar ve işin gerektirdiğinden çok daha…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html">Cloud misconfigurations for defenders: S3, IAM and a practical hardening loop</a></p>
+    <h1>Savunmacılar için bulut yanlış yapılandırmaları: S3, IAM ve pratik bir sıkılaştırma döngüsü</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Haberlere giren bulut olaylarının çoğu yeni sömürüler değildir. İnternete açık depolama, kalıplarda bırakılmış anahtarlar ve işin gerektirdiğinden çok daha fazlasını yapabilen kimliklerdir. Bu rehber, yönetmeye yetkili olduğu bir hesabı işleten veya inceleyen kişiler içindir. Teşhiri nasıl envantere alacağınızı, kimlik ve depolamayı nasıl sıkılaştıracağınızı ve yinelenabilir bir döngüyü nasıl tutacağınızı gösterir. Başkasının bulutuna girme oyunu değildir.</p>
+<p>Yanlış yapılandırmanın sıkıcı görünmesi sizi yanılgıya düşürmesin. Kamuya açık bir yedek kovası, gösterişli bir sıfırıncı gün kadar pahalı olabilir ve çoğu zaman daha uzun süre açık kalır. Bu yüzden döngü, kahramanlık değil, takvimdir: her ay aynı soruları sorun, yanıtları yazın, sapmayı düzeltin.</p>
+<h2>Tekrarlayan başarısızlıklar</h2>
+<p>Bir bulut hesabı, birçok kapısı olan bir binadır. Açık bırakılan kapılar sıkıcı ve pahalıdır:</p>
+<ul>
+<li>Bir nesne deposu (Amazon S3 veya eşdeğeri), özel olması gerekirken internetten listelenebilir veya okunabilir.</li>
+<li>Bir erişim anahtarı bir depoya işlenir, bir kalıba gömülür veya bir kayda yapıştırılır.</li>
+<li>Bir rol veya kullanıcı başka anahtarlar üretebilir, geniş politikalar bağlayabilir veya ulaşmaması gereken hesaplara ulaşabilir (kimlik biçiminde yetki yükseltme ve yatay hareket).</li>
+<li>Günlükleme kapalıdır veya kimse günlükleri okuyamaz; teşhiri bir araştırmacıdan — veya bir müşteriden — öğrenirsiniz.</li>
+</ul>
+<p>“Kova kamuyaydı” bir gizem değil, bir yapılandırma olgusudur. İşiniz, bu olguyu <em>sizin</em> hesaplarınızda, başkası bulmadan, bir takvime göre bulmaktır.</p>
+<h2>Kayıtlarda kullanacağınız tanımlar</h2>
+<ul>
+<li><strong>Kimlik.</strong> API çağırabilen bir kullanıcı, rol, iş yükü kimliği veya servis hesabı. İnsanlar ve makineler sayılır.</li>
+<li><strong>Politika / IAM bildirimi.</strong> Bir kimliğin hangi kaynağa, nereden, ne yapabileceğini söyleyen belge.</li>
+<li><strong>Kamuya açık erişim.</strong> Hesabınızdan bir kimlik bilgisi istemeyen bir depolama veya servis ucu. Kamuya açıklık bazen kasıtlıdır (bir tanıtım sitesi); o zaman <em>bilinçli</em>, günlüklenmiş ve gözden geçirilmiş olmalıdır.</li>
+<li><strong>En az yetki.</strong> Kimlik işi yapabilir ve biraz fazlasını yapamaz. Joker karakterli bir yönetici politikası bunun tersidir.</li>
+<li><strong>Kontrol düzlemi günlüğü.</strong> API çağrılarının kaydı (örneğin CloudTrail tarzı günlükler). Bir politikayı kimin değiştirdiğini böyle kanıtlarsınız.</li>
+</ul>
+<h2>Aylık çalıştırabileceğiniz bir sıkılaştırma döngüsü</h2>
+<h3>1. Söylentiyi değil, hesabı envantere alın</h3>
+<p>Sorumlu olduğunuz hesapları, bölgeleri ve projeleri listeleyin. Belgelediğiniz bir kırılan cam yoluyla girebildiğinizi doğrulayın. Envanterde olmayan bir deneme hesabı incelemede de olmaz.</p>
+<h3>2. Ağa bakan depolamayı bulun</h3>
+<p>Önce satıcının resmi gizlilik ve kamuya açık erişim ayarlarını kullanın: hesap düzeyi engeller, kova düzeyi politikalar ve satıcının belgelediği konsol veya CLI kontrolleri. <em>Sizin</em> hesabınızdaki her kamuya açık veya site olarak açılmış kova için bir sahip ve bir gerekçe yazın. Sahip yoksa kamuya açık erişimi engelleyin ve birine söyleyin. İnternette fark ettiğiniz üçüncü bir kova üzerinde “test” yapmayın.</p>
+<h3>3. Fazla geniş kimlikleri bulun</h3>
+<p>Günlük kullanıcılara ve uygulamaların üstlendiği rollere bağlı yönetici veya joker politikalarına bakın. Uzun ömürlü erişim anahtarları yerine kısa ömürlü rolleri tercih edin. Bir anahtar zorunluysa kimin elinde olduğunu kaydedin, döndürün ve platformun desteklediği koşullarla (kaynak ağ, zaman, zorunlu MFA) kısıtlayın.</p>
+<h3>4. Günlüklemeyi açın ve okuyabildiğinizi kanıtlayın</h3>
+<p>Sahipliğinizdeki her hesapta kontrol düzlemi günlüklerini açın, onları iş yükü hesabından daha zor kurcalanan bir kovaya veya projeye gönderin ve çeyrekte bir basit bir sorgu çalıştırın: IAM’i kim değiştirdi, kim bir nesneyi kamuya açık yaptı. Bu sorgu başarısızsa günlük bir süslemedir.</p>
+<h3>5. Önce korkuluklar, sonra istisnalar</h3>
+<p>Hesap düzeyi kamuya açık erişim engelleri, hizmet kontrol politikaları ve “insanlar için uzun ömürlü anahtar yok” kuralı, kahramanca bir müdahaleden ucuzdur. İstisnaların bir sahibi, bir kaydı ve bir gözden geçirme tarihi olmalıdır. Adsız kalıcı istisnalar, daha iyi markalanmış yanlış yapılandırmalardır.</p>
+<h3>6. Döngüyü kapatın</h3>
+<p>Bir kovayı veya politikayı düzelttiğinizde değişikliği, zamanı ve bir gerilemeyi nasıl fark edeceğinizi yazın. O kontrolü ertesi ayın listesine ekleyin.</p>
+<p>Aylık turu kısa tutun ki gerçekten yapılsın. Kırk sayfalık bir denetim defteri, kimsenin açmadığı bir dosyadır. Bir saatlik, yazılı, tekrarlanan üç soru — ne kamuya açık, kim fazla yetkili, günlük okunuyor mu — çoğu ekip için yeterlidir. Derinlemesine bir politika incelemesini çeyreğe bırakın; kamuya açıklık kontrolünü ertelemeyin. Aynı turda “bu hesabın sahibi kim, fatura kime gidiyor, kırılan cam kullanıcı hâlâ çalışıyor mu?” sorularını da sorun. Sahipsiz bir hesap, bir sonraki kamuya açık kovayı doğurur. Envanteri bir elektronik tabloda tutmak yeterlidir; önemli olan listenin güncel ve birine ait olmasıdır, aracın markası değil.</p>
+<h2>Triyaj için bir karşılaştırma</h2>
+<table>
+<thead>
+<tr>
+<th>Bulgu</th>
+<th>Özel bir iş yükünde tipik ciddiyet</th>
+<th>Hesap size aitse ilk adım</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yedek veya kişisel veri tutan bir kovada kamuya açık okuma</td>
+<td>Gelecek çeyreğin kaydı değil, olay</td>
+<td>Kamuya açık erişimi engelleyin, erişim günlüklerini inceleyin, o nesnelerde duran her şeyi döndürün</td>
+</tr>
+<tr>
+<td>Kasıtlı kamuya açık varlıkta (logolar, belgeler) kamuya açık okuma</td>
+<td>Kontrol edin, sonra belgeleyin</td>
+<td>İçeriğin kamuya açık olmasının istendiğini doğrulayın; ihtiyaç yoksa listelemeyi yine de engelleyin</td>
+</tr>
+<tr>
+<td>Yönetici yetkili ve uzun ömürlü anahtarlı IAM kullanıcısı</td>
+<td>Yüksek</td>
+<td>Rolle değiştirin, anahtarı döndürün, MFA ekleyin, API geçmişini inceleyin</td>
+</tr>
+<tr>
+<td>Üretim hesabında günlükleme kapalı</td>
+<td>Yüksek</td>
+<td>Açın, hedefi koruyun, bir sorguyu deneyin</td>
+</tr>
+<tr>
+<td>Yalnızca kısa ömürlü bir laboratuvarda kullanılan fazla izinli rol</td>
+<td>Hesap yalıtılmışsa orta</td>
+<td>Yine de sıkılaştırın; laboratuvarlar alışkanlıkla üretime dönüşür</td>
+</tr>
+</tbody>
+</table>
+<h2>Sonraki utanç verici kaydı önleyen alışkanlıklar</h2>
+<ul>
+<li>Erişim anahtarlarını kaynak koda, hata durumunda yazdıran CI değişkenlerine veya konteyner kalıplarına koymayın. Platformun örneklem veya iş yükü kimliğini kullanın.</li>
+<li>Faturalama, üretim ve deneme hesaplarını ayırın ki bir oyuncak deney üretim kovasını açamasın.</li>
+<li>Sızmış anahtarlar için <em>size ait</em> Git geçmişini ve kalıp katmanlarını inceleyin; bir tane bulursanız önce döndürün, sonra sürecinize göre geçmişi temizleyin.</li>
+<li>“Demo için geçici kamuya açıklık”ı aynı gün sona eren bir değişiklik kabul edin.</li>
+</ul>
+<p>Bir bulgu hakkında iç not yazarken hesap kimliklerini ve anahtar malzemeyi gelişigüzel sohbetin dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> bir kontrol listesini daha net bir koşum kitabına çevirmenize yardım edebilir; bir anahtar veya müşteri nesne listesi almamalıdır. Hatırlatma <a href="https://siberai.net/tr/security">güvenlik sayfasıdır</a>; yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Kamuya açık depolama ve şişirilmiş kimlikler, zekice sömürülerden daha çok acı verir.</li>
+<li>Envanter, kamuya açık erişim engelleri, en az yetki ve okunabilir günlükler çekirdek döngüdür.</li>
+<li>Her kamuya açık kaynağın ve her istisnanın bir sahibi ve gerekçesi olmalıdır.</li>
+<li>Sızmış anahtarları önce döndürün; hikâyeyi sonra toparlayın.</li>
+<li>Döngüyü, yönetmeye yetkili olduğunuz hesaplarda, bir takvimde çalıştırın.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: “Kamuya açık kova” her zaman bir ihlal midir?</strong><br/>
+C: Hayır. Her zaman bir sahip gerektiren bir olgudur. Nesnelerin kamuya açık olması hiç istenmediyse bunu bir olay kabul edin ve kimlerin okuduğunu inceleyin.</p>
+<p><strong>S: Araştırma için internette açık kova tarayabilir miyim?</strong><br/>
+C: Başkalarının hesaplarına karşı bir hobi olarak hayır. <em>Kendi</em> hesaplarınızı resmi araçlarla envantere alın. Başkasının depolamasına yetkisiz erişim, yine yetkisiz erişimdir.</p>
+<p><strong>S: Yönetilen kimlik ve kısa ömürlü jetonlar yeter mi?</strong><br/>
+C: Sızan durağan anahtarların büyük bir sınıfını kaldırırlar. Yine sıkı politikalara ve günlüklere ihtiyacınız vardır.</p>
+<p><strong>S: Önce IAM’i mi, depolamayı mı düzeltmeliyim?</strong><br/>
+C: Kamuya açık olup olmaması gereken her şeyi, sonra en geniş kimlikleri, günlükleme kapalıysa onu düzeltin. Sıra, süren teşhiri durdurmak içindir.</p>
+<p><strong>S: Bu fikirler yalnızca AWS için mi geçerlidir?</strong><br/>
+C: Hayır. Adlar değişir (blob depolama, IAM, etkinlik günlükleri), döngü değişmez.</p>
+<p><strong>S: Bir politika değişikliğinin işe yaradığını nasıl anlarım?</strong><br/>
+C: Resmi kamuya açık erişim veya politika görünümünü yeniden okuyun ve <em>başarısız olması gereken</em> bir rolden izinli bir deneme yapın. Kontrol etmediğiniz rastgele bir kişisel hesaptan test etmeyin.</p>
+<p><strong>S: Bir satıcı bir kovayı kamuya açık yapmamızı isterse?</strong><br/>
+C: İmzalı bir URL, CloudFront tarzı bir dağıtım veya kapsamı dar bir rolün yetip yetmeyeceğini sorun. Kamuya açıklık kalırsa içeriği, listeleme engelini ve gözden geçirme tarihini belgeleyin.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.tr.html">Önceki: Savunmacılar için yapay zeka ve LLM güvenliği: istem enjeksiyonu, veri sızıntısı ve pratik azaltmalar</a>
+    <a href="/siberai-kaynaklar/guides/15-active-directory-blue-team.tr.html">Sonraki: Mavi ekipler için Active Directory güvenliği temelleri: envanter, sıkılaştırma ve izlenecekler</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

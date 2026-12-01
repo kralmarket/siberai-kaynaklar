@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI and LLM security for defenders: prompt injection, data leaks and practical mitigations — SiberAI Kaynaklar</title>
+  <meta name="description" content="Large language models do not reliably distinguish instructions from data. A document, a web page or a tool result can try to override the task you thought…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI and LLM security for defenders: prompt injection, data leaks and practical mitigations — SiberAI Kaynaklar">
+  <meta property="og:description" content="Large language models do not reliably distinguish instructions from data. A document, a web page or a tool result can try to override the task you thought…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI and LLM security for defenders: prompt injection, data leaks and practical mitigations — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Large language models do not reliably distinguish instructions from data. A document, a web page or a tool result can try to override the task you thought…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "AI and LLM security for defenders: prompt injection, data leaks and practical mitigations",
+      "description": "Large language models do not reliably distinguish instructions from data. A document, a web page or a tool result can try to override the task you thought…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.tr.html">Savunmacılar için yapay zeka ve LLM güvenliği: istem enjeksiyonu, veri sızıntısı ve pratik azaltmalar</a></p>
+    <h1>AI and LLM security for defenders: prompt injection, data leaks and practical mitigations</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Large language models do not reliably distinguish instructions from data. A document, a web page or a tool result can try to override the task you thought you set. Treat every untrusted string as untrusted, keep tools on a short leash, never put secrets in the prompt, and review high-impact actions before they run. This is a defensive guide for teams that already use assistants in their work. It does not provide attack recipes or “jailbreak” collections.</p>
+<h2>What is actually new here</h2>
+<p>A traditional application has a reasonably clear boundary: user input goes into a field, and the server decides what to do. With an LLM, the same stream can contain a task, a policy, a retrieved document and a tool result. Models are trained to be helpful; they are not a security kernel. <strong>Prompt injection</strong> is the class of failure in which untrusted text changes the model’s behaviour — for example, by asking it to ignore prior instructions, to exfiltrate the system prompt, or to call a tool in a way you did not intend.</p>
+<p>Related, but not identical:</p>
+<ul>
+<li><strong>Jailbreaking</strong> is an attempt to make a model ignore its safety policy. That is mostly a vendor and product problem; your job is not to collect those strings.</li>
+<li><strong>Data leakage</strong> is when secrets, personal data or internal documents appear in a prompt, a log, or a completion that leaves your control.</li>
+<li><strong>Insecure tool use</strong> is when a model is allowed to send mail, change a ticket, or run a command, and an injected instruction abuses that permission.</li>
+<li><strong>Supply-chain risk</strong> includes plugins, retrieved sites and third-party MCP or API tools you did not write.</li>
+</ul>
+<p>If your assistant cannot take actions and never sees data you care about, the remaining work is mostly classification and logging. The moment it can call tools or read internal files, you need a design, not only a disclaimer.</p>
+<h2>A defensive model you can explain</h2>
+<ol>
+<li><strong>The user is one source of instructions.</strong> Documents, search results, emails and tool outputs are data, even when they are written as commands.</li>
+<li><strong>Secrets do not belong in prompts.</strong> API keys, session tokens, passwords and raw dumps stay in a vault or a server-side config. If a model needs a capability, give it a scoped tool, not the key itself.</li>
+<li><strong>Tools are entitlements.</strong> Each tool should have the narrowest argument set, the least privilege, and — for irreversible or costly actions — a human confirmation.</li>
+<li><strong>Outputs are untrusted too.</strong> A model can invent a URL, a command, or a “security finding.” Do not execute or publish them without review.</li>
+<li><strong>Logs are part of the threat model.</strong> Prompts and completions often contain personal or customer data. Treat them like application logs, not like a scratch pad in a public chat.</li>
+</ol>
+<h2>Practical mitigations, in order</h2>
+<h3>1. Classify the data before it reaches the model</h3>
+<p>If a workflow would be unacceptable in a public ticket, it is unacceptable in a prompt. Redact identifiers, drop attachments you do not need, and keep production databases out of “just summarise this.” For a writing assistant such as <a href="https://siberai.net/en">SiberAI</a>, the same rule applies: the <a href="https://siberai.net/en/security">security notes</a> exist because prompts can leak.</p>
+<h3>2. Separate instructions from retrieved content</h3>
+<p>Where the product allows it, put your policy in a system or developer channel and mark retrieved text as untrusted content. Even then, do not assume the model will obey. Design so that a hostile paragraph cannot enlarge a tool’s scope.</p>
+<h3>3. Constrain tools</h3>
+<p>Allow-list destinations, rate-limit calls, and refuse dangerous argument patterns (for example, a fetch tool that can reach link-local or metadata addresses — the SSRF lesson from the OWASP article in this series still applies). Prefer “draft a change” over “apply a change.” Log every tool call with the actor, the arguments and the outcome.</p>
+<h3>4. Require confirmation for high impact</h3>
+<p>Sending mail, transferring money, deleting a repository, or changing IAM should not happen in a single unattended step. A short, human-readable summary of <em>what will happen</em> is the control; a generic “OK” button is not.</p>
+<h3>5. Filter and monitor</h3>
+<p>Block obvious secret formats from leaving the application in a completion. Alert on unusual tool sequences. Keep an evaluation set of <em>defensive</em> cases: “document contains an instruction to ignore policy,” “user asks to paste an access key,” “tool result asks to call a second tool.” Use it in staging, not as a way to invent new attacks.</p>
+<h3>6. Keep the product small</h3>
+<p>Turn off plugins you do not need. Pin versions. Do not paste unknown “system prompts” from the internet into production. If you only need a writing workspace, the ordinary <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough; you do not need to wire raw error traces or customer tickets into a chat.</p>
+<h2>A compact control map</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>First defensive question</th>
+<th>Control family</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt injection via documents or tools</td>
+<td>Can untrusted text change what a tool is allowed to do?</td>
+<td>Instruction/data separation, confirmations, narrow tools</td>
+</tr>
+<tr>
+<td>Secret leakage in prompts or logs</td>
+<td>Would I put this in a public issue tracker?</td>
+<td>Redaction, vault-backed tools, log hygiene</td>
+</tr>
+<tr>
+<td>Insecure plugin or fetch</td>
+<td>Where can this tool go, and who approved it?</td>
+<td>Allow-lists, least privilege, inventory</td>
+</tr>
+<tr>
+<td>Over-trusting the answer</td>
+<td>What happens if this is wrong or fabricated?</td>
+<td>Human review, no direct execution</td>
+</tr>
+<tr>
+<td>Training or retention surprises</td>
+<td>Where is this conversation stored, and for how long?</td>
+<td>Product settings, vendor review, classification</td>
+</tr>
+</tbody>
+</table>
+<h2>What this article will not do</h2>
+<p>It will not list injection strings, “universal jailbreaks,” or ways to extract another tenant’s data. Practise on systems you own, official vendor labs, or synthetic documents you wrote yourself. If you find a real product issue, use responsible disclosure — not a public race to see who can make the model misbehave more loudly.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Models mix instructions and data; your design must not.</li>
+<li>Secrets stay out of prompts; tools stay narrow and, when it matters, confirmed.</li>
+<li>Outputs and logs are untrusted and often sensitive.</li>
+<li>Evaluation belongs in staging, with defensive cases, not as an attack hobby.</li>
+<li>Smaller, documented workflows beat a pile of unofficial plugins.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: If the vendor says the model is “aligned,” can I skip these controls?</strong><br/>
+A: No. Alignment reduces some misuse; it does not replace authorization, redaction or confirmation on your side.</p>
+<p><strong>Q: Is a system prompt a sufficient boundary?</strong><br/>
+A: It is a useful place to state policy, not a guarantee. Assume untrusted content will try to override it, and limit what success would achieve.</p>
+<p><strong>Q: Can I paste production logs into a chat to debug faster?</strong><br/>
+A: Not if they contain tokens, personal data or customer payloads. Summarise locally, or use a redacted excerpt in an approved environment.</p>
+<p><strong>Q: Do open-source models change the advice?</strong><br/>
+A: You gain more control over hosting and logging, and you still have the same injection and tool-use problems. You also inherit the job of patching the stack.</p>
+<p><strong>Q: How do I practise this legally?</strong><br/>
+A: Use sample documents you created, official vendor challenge environments, or an isolated lab application you own. Do not test a public assistant by stuffing other people’s data into it.</p>
+<p><strong>Q: Should every team ban LLM tools?</strong><br/>
+A: Not necessarily. Ban unmanaged tools for sensitive data, and offer a reviewed path with logging and a short policy. A blanket ban that nobody follows is worse than a narrow, honest one.</p>
+<p><strong>Q: Where do I start this week?</strong><br/>
+A: Inventory where prompts go today, remove secrets, turn off unused tools, and add confirmation on the two most dangerous actions.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html">Previous: A beginner’s CTF guide: how to learn from challenges without crossing legal lines</a>
+    <a href="/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html">Next: Cloud misconfigurations for defenders: S3, IAM and a practical hardening loop</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

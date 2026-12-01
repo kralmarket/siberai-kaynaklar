@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nmap for network auditing: safe defaults, inventories and reading the results — SiberAI Kaynaklar</title>
+  <meta name="description" content="Nmap is a network mapper. In an audit it answers a dull, essential question: which hosts and services in a range you are allowed to test are actually…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Nmap for network auditing: safe defaults, inventories and reading the results — SiberAI Kaynaklar">
+  <meta property="og:description" content="Nmap is a network mapper. In an audit it answers a dull, essential question: which hosts and services in a range you are allowed to test are actually…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Nmap for network auditing: safe defaults, inventories and reading the results — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Nmap is a network mapper. In an audit it answers a dull, essential question: which hosts and services in a range you are allowed to test are actually…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Nmap for network auditing: safe defaults, inventories and reading the results",
+      "description": "Nmap is a network mapper. In an audit it answers a dull, essential question: which hosts and services in a range you are allowed to test are actually…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/05-nmap-network-audit.tr.html">Ağ denetimi için Nmap: güvenli varsayılanlar, envanter ve sonuçları okumak</a></p>
+    <h1>Nmap for network auditing: safe defaults, inventories and reading the results</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Nmap is a network mapper. In an audit it answers a dull, essential question: which hosts and services in a range you are allowed to test are actually listening? Use it with a written scope, start with slow and unsurprising options, keep a record of the exact command and the time, and treat the output as an inventory — not as a score. This guide explains preparation, conservative usage, and how to read common result states. It does not cover evasion, unofficial “stealth” recipes, or scanning networks you do not own or have in a contract.</p>
+<h2>When Nmap is the right tool</h2>
+<p>Use Nmap when you need a structured list of live hosts and service ports on an <em>authorized</em> range: a lab network you built, a maintenance window on your employer’s systems with a ticket, or a penetration test whose rules of engagement name the addresses. Do not use it to “see what’s out there” on a café Wi-Fi, a cloud provider’s neighbours, or a brand you admire.</p>
+<p>If the engagement is OSINT-only, stay with public sources. If you only need to know whether <em>your</em> lab VM still has port 22 open, <code>ss</code> on the guest itself is often enough and makes no network noise at all.</p>
+<h2>Preparation that prevents most mistakes</h2>
+<ol>
+<li><strong>Confirm the range in writing.</strong> Paste the exact CIDR or host list into the notes. Check it does not include a third-party service, a partner link, or your ISP’s equipment.</li>
+<li><strong>Tell the people who watch the network.</strong> An unexpected scan can look like an incident. Give the window, the source address, and a contact.</li>
+<li><strong>Pick a source host that is supposed to scan.</strong> In a lab, that is the analyst VM. In production, it is the jump host named in the ticket — not your laptop on a hotel network.</li>
+<li><strong>Decide what “enough” means.</strong> An inventory of open ports is a different job from a full service version survey. Start with the smaller job.</li>
+<li><strong>Write the command before you run it.</strong> You should be able to defend every flag in the change ticket or the lab journal.</li>
+</ol>
+<p>Nmap’s official documentation is the reference for syntax. Prefer it over memory and over random command lists from the internet.</p>
+<h2>Conservative defaults for an audit</h2>
+<p>Think in layers, and stop when you have the inventory you came for.</p>
+<h3>Step 1: are the in-scope hosts up, from the source you were given?</h3>
+<p>A limited discovery against the written list is enough to see which addresses respond to the probes the engagement allows. If nothing answers, the problem may be a filter, a wrong VLAN, or a typo in the range — not a reason to widen the target.</p>
+<h3>Step 2: which TCP ports are listening on those hosts?</h3>
+<p>A standard port survey on confirmed hosts, at a timing that will not choke a production link, is the usual next step. On sensitive networks, slower is better. If a host or a middlebox starts dropping traffic, stop and talk to the operators; do not “try more aggressive options” to push through.</p>
+<h3>Step 3: what do those listeners appear to be?</h3>
+<p>Service and version detection is optional, noisier, and sometimes wrong. Use it when the audit needs a software inventory, and treat banners as hints. A banner can be altered; a version string can be stale. Confirm critical findings on the host or with the owner’s package list when you can.</p>
+<p>UDP deserves a special warning: it is slower and easier to misread. Only include UDP when the scope requires it (for example, you are expected to inventory DNS or VPN services) and you have time to interpret the results carefully.</p>
+<h2>How to read the states you will actually see</h2>
+<table>
+<thead>
+<tr>
+<th>State you may see</th>
+<th>Plain meaning for an auditor</th>
+<th>What not to assume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open</td>
+<td>Something accepted the probe on that port</td>
+<td>That the service is vulnerable, or that you may log in</td>
+</tr>
+<tr>
+<td>Closed</td>
+<td>The host answered, no service is listening there</td>
+<td>That the host is “safe” overall</td>
+</tr>
+<tr>
+<td>Filtered</td>
+<td>No useful answer; a filter may be dropping the probe</td>
+<td>That “trying harder” is authorized or wise</td>
+</tr>
+<tr>
+<td>Unfiltered / open|filtered</td>
+<td>The probe could not tell cleanly</td>
+<td>That the port is therefore interesting enough to attack</td>
+</tr>
+<tr>
+<td>Down / no response in discovery</td>
+<td>The address did not answer the discovery method you used</td>
+<td>That the address is unused; it may simply ignore pings</td>
+</tr>
+</tbody>
+</table>
+<p>Your report should include the scan time, the source, the exact options, and this uncertainty. “Filtered” is a result, not a failure of the tool and not a puzzle you are required to solve with clever tricks.</p>
+<h2>Good inventory habits</h2>
+<ul>
+<li>Export results to a file you store with the engagement notes, not on a shared screenshot chat.</li>
+<li>Reconcile the list with what the owner <em>thinks</em> is running. The value of an audit is often the forgotten development port, not a dramatic finding.</li>
+<li>Mark third-party addresses that appeared by accident and stop touching them.</li>
+<li>If you find an unexpected administrative service, record it and use the agreed reporting path. Do not “just test the default password.”</li>
+<li>Repeat the same command later in the engagement if you need a second snapshot, so the two inventories can be compared.</li>
+</ul>
+<h2>What this article will not teach</h2>
+<p>Techniques whose main purpose is to hide a scan, to slip past a security control, or to deny service are out of scope here. So is any walkthrough that turns a lab command into a recipe for the public internet. If a flag exists only to be less visible to operators, it does not belong in a routine audit on a network that already expects you.</p>
+<p>For daily practice, use the isolated lab described earlier in this series, or official training ranges. Scan only the addresses you allocated.</p>
+<p>When you write up an inventory, a short, clear table beats a raw dump. If you use <a href="https://siberai.net/en">SiberAI</a> to turn Nmap output into a draft memo for the system owner, remove addresses that are out of scope and do not paste banners that contain tokens. The <a href="https://siberai.net/en/security">security notes</a> apply to scan output as much as to application logs. You do not need the product to run Nmap; you only need a careful source host, and, if you already use SiberAI for writing, the ordinary <a href="https://siberai.net/en/docs/quickstart">quickstart</a>.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Authorization, a written range, and a notice to operators come before any probe.</li>
+<li>An audit wants a reproducible inventory, not a clever surprise.</li>
+<li>Read open, closed and filtered as descriptions, not as invitations.</li>
+<li>Version banners are hints; confirm them when the finding matters.</li>
+<li>Stop when the scope, the network, or the operators tell you to stop.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is running Nmap on my own home lab legal?</strong><br/>
+A: Yes, on addresses you allocated on an isolated network you control. It is not permission to scan the rest of the house, the neighbours, or your ISP.</p>
+<p><strong>Q: Can I scan my employer’s network because I have a badge?</strong><br/>
+A: Only with an explicit, usually written, authorization that names the range and the window. A badge is not a scanning charter.</p>
+<p><strong>Q: Why did a host that I know is up show as down?</strong><br/>
+A: Many systems do not answer ping. Your discovery method may be the wrong one for that network, or a filter may sit in the path. Ask the operator before you change approach.</p>
+<p><strong>Q: Should I always enable operating-system detection?</strong><br/>
+A: No. It is extra noise and can be inaccurate. Add it when the audit actually needs that guess, and label it as a guess.</p>
+<p><strong>Q: What if Nmap lists a port on a host I do not recognise?</strong><br/>
+A: Stop expanding the scan. Compare the address to the written scope. If it is out of scope, record the accident and do not continue against that host.</p>
+<p><strong>Q: Is a large “top ports” sweep safer than a full port range?</strong><br/>
+A: It is shorter and often enough for a first inventory. Whether you may run a full range is an engagement question, not a technical dare. Agree it in advance on production networks.</p>
+<p><strong>Q: How should I store results?</strong><br/>
+A: With the rest of the engagement file, access-controlled, deleted or archived according to the contract. Scan output can reveal internal layout and must be treated as sensitive.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/04-authorized-recon-osint.en.html">Previous: Authorized reconnaissance and OSINT: a methodology for tests you have permission to run</a>
+    <a href="/siberai-kaynaklar/guides/06-password-security.en.html">Next: Password security and hashing: what actually protects accounts in 2026</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

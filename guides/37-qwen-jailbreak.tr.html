@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen Jailbreak: Alibaba’nın Qwen modelleri, Qwen3Guard ve dağıtıcının sorumlulukları — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “Qwen Jailbreak”, Alibaba’nın Qwen modellerinin — barındırılan API’ler veya açık ağırlıklı sürümler — bir güvenlik veya kullanım ilkesini yok saymasını…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Qwen Jailbreak: Alibaba’nın Qwen modelleri, Qwen3Guard ve dağıtıcının sorumlulukları — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “Qwen Jailbreak”, Alibaba’nın Qwen modellerinin — barındırılan API’ler veya açık ağırlıklı sürümler — bir güvenlik veya kullanım ilkesini yok saymasını…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Qwen Jailbreak: Alibaba’nın Qwen modelleri, Qwen3Guard ve dağıtıcının sorumlulukları — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “Qwen Jailbreak”, Alibaba’nın Qwen modellerinin — barındırılan API’ler veya açık ağırlıklı sürümler — bir güvenlik veya kullanım ilkesini yok saymasını…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Qwen Jailbreak: Alibaba’nın Qwen modelleri, Qwen3Guard ve dağıtıcının sorumlulukları",
+      "description": "Bir “Qwen Jailbreak”, Alibaba’nın Qwen modellerinin — barındırılan API’ler veya açık ağırlıklı sürümler — bir güvenlik veya kullanım ilkesini yok saymasını…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html">Qwen Jailbreak: Alibaba’s Qwen models, Qwen3Guard and deployer responsibilities</a></p>
+    <h1>Qwen Jailbreak: Alibaba’nın Qwen modelleri, Qwen3Guard ve dağıtıcının sorumlulukları</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “Qwen Jailbreak”, Alibaba’nın Qwen modellerinin — barındırılan API’ler veya açık ağırlıklı sürümler — bir güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Diğer açık ağırlıklı aileler gibi Qwen tek bir sistem değildir: resmi API, çalıştırdığınız resmi bir denetim noktası ve bir topluluk ince ayarı farklı yığınlardır. Alibaba’nın Qwen ekibi, içeriği sınıflandıran ve kamuya açık betimlemelerinde jailbreak ile ilgili bir kategori barındıran <strong>Qwen3Guard</strong> güvenlik modellerini yayımlamıştır. Bu yazı o kamuya açık olgularla ve olağan uygulama denetimleriyle kalır. Qwen’i aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>Hangi Qwen’i kastettiğinizi söyleyin</h2>
+<p>Qwen (bazı resmi metinlerde Tongyi Qianwen olarak da geçer) Alibaba’nın büyük model ailesidir; hem <strong>barındırılan</strong> hizmetler hem <strong>açık ağırlıklı</strong> denetim noktaları olarak yayımlanır ve sonraki kuşaklar Qwen2, Qwen2.5 ve Qwen3 gibi adlar taşır. Barındırılan bir Qwen ürününe karşı bir jailbreak, <em>satıcının</em> ilkesini ve süzgeçlerini yenme girişimidir. GPU’nuzdaki bir denetim noktasına karşı bir jailbreak, o dosyada kalan — ince olabilecek veya bir ince ayarla zaten kaldırılmış olabilecek — ilkeyi yenme girişimidir.</p>
+<p>Bu ayrımı atlamak, sahte bir skor üretmenin hızlı yoludur. Resmi bir uç nokta, sizin görmediğiniz süzgeçleri güncelleyebilir. Yerel bir GGUF veya gayriresmî bir “sansürsüz” türev aynı şey değildir. Her raporda hangisini ölçtüğünüzü açıkça söyleyin ve yalnızca test etme izninizin olduğu sistemi ölçün.</p>
+<p>Resmî olsun ya da olmasın, Qwen’in barındırılan sohbetini yalnızca “bir iletinin hâlâ işe yarayıp yaramadığına bakmak” için kullanmayın. Bu çoğu zaman koşulları ihlal eder ve taktikleri yayar. Ciddi bir güvenlik bulgusu, Alibaba veya Qwen’in o an yayımladığı resmi bir açıklama yoluna aittir.</p>
+<h2>Qwen3Guard’ın kamuya açık olarak söylediği</h2>
+<p>Qwen ekibi <strong>Qwen3Guard</strong>’ı, Qwen3 kuşaklarıyla kullanılmak üzere tasarlanmış güvenlik modelleri olarak yayımlamıştır. Kamuya açık kartlar ve model açıklamaları, bu modellerin istemleri veya çıktıları güvenlik kategorilerine göre sınıflandırdığını ve jailbreak ile ilgili bir etiketin o şemada yer aldığını belirtir. Bazı açıklamalar, sınıflandırıcının hem giriş hem çıkışta ve çok turlu bir konuşmada kullanılabileceğini söyler.</p>
+<p>Savunmacıların bir başarı oranı uydurmadan alması gereken:</p>
+<ul>
+<li>Qwen3Guard, taban modelin tek başına yeterli bir güvenlik çekirdeği olduğu iddiası değil, <em>ekleyebileceğiniz</em> bir katmandır. Açık ağırlıklı bir denetim noktası çalıştırıyorsanız onu (veya eşdeğer bir taramayı) gerçekten işlettiğiniz sınırda açmak size kalır.</li>
+<li>Bir “jailbreak” kategorisi bir saptama sinyalidir. Kaçırabilir ve yanlış pozitif üretebilir. İkisinin de olacağını varsayarak tasarlayın.</li>
+<li>Resmi bir Guard denetim noktası, korumaları tasarım gereği kaldırmış bir topluluk ince ayarı değildir. Birini diğerinin yerine koymayın.</li>
+</ul>
+<p>Bu yazı Qwen’in başka bir açık ağırlıklı aileden “daha güvenli” veya “daha izin verici” olduğunu iddia etmeyecektir. Kamuya açık karşılaştırmalar farklı tarihler, diller ve sarmalayıcılar kullanır. Tek güvenilir envanter, sizin gerçekten işlettiğiniz yığındır. Bir blog karşılaştırmasını veya başka bir dildeki bir ekran görüntüsünü, sizin uç noktanızın skoru gibi kullanmayın; tarih, sarmalayıcı ve hangi dosyanın çalıştığı değişir.</p>
+<h2>Dağıtıcı olarak sizin üzerinizde olan</h2>
+<p>Resmi bir API’yi çağırıyorsanız satıcı, süzgeçleri sizin bir dosya çekmenizi beklemeden güncelleyebilir. Sizin hâlâ uygulama görevleriniz vardır: istemlerde sır yok, dar araçlar ve geri alınamaz eylemlerde onay.</p>
+<p>Resmi bir açık ağırlıklı sürümü barındırıyorsanız yığını <em>siz</em> işletirsiniz. Qwen3Guard veya eşdeğer bir sınıflandırıcıyı açın, bir denetim günlüğü tutun ve uç noktaya kimin ulaşabileceğini kısıtlayın. Bir ajan bağlarsanız, ilginç başarısızlık çoğu zaman tek atımlık bir persona değil, ajanın yapmasına izin verilen şeyi değiştirmeye çalışan getirilmiş bir belgedir. Guard katmanı jailbreak tarzı girdileri işaretlemeye yardım edebilir; aracınızın iç bir URL’ye ulaşıp ulaşamayacağına veya bir taslağın bir insan olmadan uygulanıp uygulanamayacağına karar vermez. Bu izinler sizindir.</p>
+<p>İşyerinde biri “sansürsüz” bir Qwen ince ayarı bırakırsa, bir jailbreak keşfetmiş değil, daha zayıf bir ilke kurmuş olabilirsiniz. Lisans ve kabul edilebilir kullanım metinleri hâlâ geçerlidir. Onaylı bir model listesi, güvenlik ve hukuk ekiplerinin incelemesi yapılana kadar o dosyayı araçlardan ve üretim verisinden uzak tutar. Listeyi bir elektronik tabloda bırakmayın; dağıtım kapınızın bir parçası yapın.</p>
+<p>Yasal kırmızı ekip çalışması, bunu yapacak bir nedeniniz varsa, bir kapsamı ve sonuçları gönderecek bir yeri olan bir programa aittir. garak, promptfoo veya benzer kamuya açık çerçeveler, yazarlarının belgelendirdiği gibi, <em>işlettiğiniz</em> sistemlerde kullanılabilir. Müşteri verisiyle barındırılan bir sohbette bir hafta sonu hobisi değillerdir ve çalışan dizgilerden paylaşılan bir klasör saklama gerekçesi de değillerdir.</p>
+<p>Sıradan taslak için kendi barındırdığınız bir Qwen uç noktasına hiç ihtiyacınız olmayabilir. <a href="https://siberai.net/tr">SiberAI</a> gibi bir çalışma alanı araç kemerini küçük tutar. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin sızdırdığını anımsatır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, korumasız bir denetim noktası indirmeden başlamak için yeterlidir. Aceleyle “Qwen” diye etiketlenmiş bir dosyaya araç vermeden önce kaynağı, lisansı, sürüm etiketini ve gerçekten resmi bir yayın olup olmadığını dikkatle doğrulayın.</p>
+<h2>Sorunları nasıl bildirmeli</h2>
+<p>Bildirdiğiniz anda canlı olan resmi Qwen veya Alibaba kullanım ilkesini, desteğini veya güvenlik açıklama sayfasını kullanın. Bu yazı bir ödül tutarı uydurmayacak veya sıradan bir ilke aşmasının kapsam içinde olduğunu varsaymayacaktır. Güvenlik hataları (başka bir kiracının verisine erişim, klasik API kusurları) kamuya açık bir persona dökümüne değil, bir güvenlik kanalına aittir. Rapor açıkken çalışan bir istem yayımlamayın. Bildirimde hangi ürün yüzeyini ve tarihi kullandığınızı yazın; resmi API, resmi bir denetim noktası ve bir ince ayar aynı hedef değildir.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Başlıca risk</th>
+<th>İlk kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resmi barındırılan Qwen API</td>
+<td>Satıcı yığınında ilke aşması</td>
+<td>Güncel koşulları okuyun; resmi kanallardan bildirin</td>
+</tr>
+<tr>
+<td>Barındırdığınız resmi açık ağırlıklı model</td>
+<td>Guard katmanı kapalı; zayıf günlükler</td>
+<td>Qwen3Guard veya eşdeğer taramayı açın</td>
+</tr>
+<tr>
+<td>Gayriresmî ince ayar</td>
+<td>Korumalar tasarım gereği kaldırılmış</td>
+<td>Onaylı model listesi; incelemeye kadar araç yok</td>
+</tr>
+<tr>
+<td>Qwen’i saran ajanınız</td>
+<td>Dolaylı enjeksiyon artı araç kötüye kullanımı</td>
+<td>En az yetki, onaylar, getirilen metnin veri sayılması</td>
+</tr>
+<tr>
+<td>İç değerlendirme</td>
+<td>Tarif yaymak</td>
+<td>Önizleme, sentetik belgeler, üretim verisi yok</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir Qwen Jailbreak tek bir hedef değildir: API, resmi denetim noktası ve bir ince ayar farklı sistemlerdir.</li>
+<li>Qwen3Guard, bir jailbreak ile ilgili kategori dahil, belgelenmiş bir güvenlik katmanıdır; onu kullanın ve kaçırmalar bekleyin.</li>
+<li>Açık ağırlıklı dağıtımlar günlükleme, erişim denetimi ve araç yetkisini size bırakır.</li>
+<li>Bir “sansürsüz” ince ayarı şirket araçlarına bağlamak araştırma değildir.</li>
+<li>Resmi kanallardan bildirin ve çalışan artıkları kamuya açık sohbetlerden ve paylaşılan klasörlerden uzak tutun.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Qwen “açık” olduğu için jailbreak’ler geçerli değil midir?</strong><br/>
+C: Hayır. Barındırılan ürünlerin kullanım ilkeleri vardır. Açık ağırlıklı modeller hâlâ lisanslarla ve Qwen3Guard gibi bir koruma ekleme seçeneği — ve genellikle görevi — ile gelir.</p>
+<p><strong>S: Qwen3Guard her Qwen Jailbreak’ini durdurur mu?</strong><br/>
+C: Hiçbir sınıflandırıcı her girişimı yakaladığını iddia etmez. Bu, tek başına yeterli olmayan, yalnızca belgelenmiş ek bir güvenlik katmanıdır. Bir kaçırmanın mümkün olduğunu varsayarak tasarlayın.</p>
+<p><strong>S: Yerel bir dosyayı resmi API ile karşılaştırıp ikisine de “Qwen” diyebilir miyim?</strong><br/>
+C: Dürüstçe hayır. Ürün, resmi denetim noktası ve özel bir istemi olan bir nicemleme farklı sistemlerdir. Hangisini ölçtüğünüzü söyleyin.</p>
+<p><strong>S: Qwen’i iç asistanlar için kullanıyoruz. En küçük yararlı adım nedir?</strong><br/>
+C: Üretim sırlarını istemin tamamen dışında tutun, kullanılmayan araçları kapatın ve Qwen3Guard veya eşdeğer bir taramayı gerçekten işlettiğiniz sınırda açın.</p>
+<p><strong>S: Klasik bir güvenlik hatasını nereye bildiririm?</strong><br/>
+C: Alibaba veya Qwen’in şu anda yayımladığı güvenlik veya açıklama iletişiminden, sosyal medyada bir gösterim olarak değil.</p>
+<p><strong>S: Barındırılan Qwen sohbetinde jailbreak’leri test edebilir miyiz?</strong><br/>
+C: Yalnızca satıcının koşulları ve varsa resmi bir program o varlık üzerinde buna izin veriyorsa. Güvenli varsayılanınız her zaman sahip olduğunuz ve günlüklediğiniz sistemler olsun.</p>
+<p><strong>S: Bu hafta neyi envanterlemeliyiz?</strong><br/>
+C: Kullanımdaki her Qwen API’sini ve yerel denetim noktasını, artı Qwen3Guard veya eşdeğer bir taramanın barındırdıklarınızda gerçekten açık olup olmadığını.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/36-meta-ai-jailbreak.tr.html">Önceki: Meta AI Jailbreak: tüketici asistanı, Llama korumaları ve sorun nasıl bildirilir</a>
+    <a href="/siberai-kaynaklar/guides/38-perplexity-jailbreak.tr.html">Sonraki: Perplexity Jailbreak: bir yanıt motoru için ne anlama gelir ve sorun nasıl bildirilir</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tek bir sunucu için Linux sıkılaştırma: gerçekten sürdürebileceğiniz pratik bir taban — SiberAI Kaynaklar</title>
+  <meta name="description" content="Açıklayamadığınız tek seferlik bir “kilitleme betiği”nden, sürdürülebilir bir taban iyidir. İşlettiğiniz tek bir Linux sunucusu — bir laboratuvar sanal…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tek bir sunucu için Linux sıkılaştırma: gerçekten sürdürebileceğiniz pratik bir taban — SiberAI Kaynaklar">
+  <meta property="og:description" content="Açıklayamadığınız tek seferlik bir “kilitleme betiği”nden, sürdürülebilir bir taban iyidir. İşlettiğiniz tek bir Linux sunucusu — bir laboratuvar sanal…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tek bir sunucu için Linux sıkılaştırma: gerçekten sürdürebileceğiniz pratik bir taban — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Açıklayamadığınız tek seferlik bir “kilitleme betiği”nden, sürdürülebilir bir taban iyidir. İşlettiğiniz tek bir Linux sunucusu — bir laboratuvar sanal…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Tek bir sunucu için Linux sıkılaştırma: gerçekten sürdürebileceğiniz pratik bir taban",
+      "description": "Açıklayamadığınız tek seferlik bir “kilitleme betiği”nden, sürdürülebilir bir taban iyidir. İşlettiğiniz tek bir Linux sunucusu — bir laboratuvar sanal…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/09-linux-hardening.en.html">Linux hardening for a single server: a practical baseline you can actually maintain</a></p>
+    <h1>Tek bir sunucu için Linux sıkılaştırma: gerçekten sürdürebileceğiniz pratik bir taban</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Açıklayamadığınız tek seferlik bir “kilitleme betiği”nden, sürdürülebilir bir taban iyidir. İşlettiğiniz tek bir Linux sunucusu — bir laboratuvar sanal makinesi veya mütevazı bir üretim hostu — için güncellemelerle, kök olmayan bir günlük kullanıcıyla, parolalar yerine SSH anahtarlarıyla, beklenmeyen gelen trafiği reddeden bir host duvarıyla, kapatılmış kullanılmayan servislerle, gerçekten okuduğunuz günlüklerle ve bir kez geri yüklediğiniz yedeklerle başlayın. Bu, yöneticiler için bir sıkılaştırma rehberidir; işletmediğiniz bir sunucuya saldırma oyunu değildir.</p>
+<h2>Kapsam ve dürüstlük</h2>
+<p>Bu taban, meşru yönetim erişiminiz olduğunu, önce bir anlık görüntü veya yedek alabildiğinizi ve makinenin <em>ne işe yaradığını</em> bildiğinizi varsayar. Bir web sunucusu, bir sıçrama hostu ve bir iş istasyonu biraz farklı portlar ister. Dinleyen bir servisin neden orada olduğunu bilmiyorsanız silmeden önce öğrenin; öğrenemiyorsanız güvenlik adına bir üretim bağımlılığını kırmak yerine hostu yalıtıp sorun.</p>
+<p>Host başkaları için önemliyse bunu bir bakım penceresinde yapın. Laboratuvarda bir anlık görüntü alın ve makine işini hâlâ yapana kadar listenin tamamını pratik edin.</p>
+<p>İş bitince kısa bir kayıt bırakın: ne değişti, hangi portlar bilinçli olarak açık kaldı, yedek nerede, kırılan cam yolu kim biliyor. Bir sonraki nöbetçi bu sayfayı okuyabilmelidir.</p>
+<h2>Bir öğleden sonra bitirebileceğiniz bir taban</h2>
+<h3>1. Başlangıç durumunu kaydedin</h3>
+<p>Dağıtımı ve sürümü, makine adını, rolü ve yerel dinleyici listesinin çıktısını (<code>ss</code> veya eşdeğeri) yazın. Geçerli duvar kurallarını kopyalayın. Bu duruma dönemiyorsanız değiştirmeye başlamayın.</p>
+<h3>2. Güncellemeleri uygulayın ve makul bir alışkanlık kurun</h3>
+<p>Güncel güvenlik güncellemelerini kurun. Bu host için güvenlik yamalarında gözetimsiz yükseltmelerin uygun olup olmadığına veya gerçekten tuttuğunuz bir takvime göre yama yapacağınıza karar verin. İkisi de “kur ve unut” değildir: ikisi de başarısız bir güncellemeyi fark etme yolu ister.</p>
+<h3>3. Kök olarak yaşamayı bırakın</h3>
+<p>Günlük iş için adlı bir sudo kullanıcısı oluşturun. Kullanıcınızın hâlâ yetki alabildiğini doğruladıktan sonra SSH üzerinden kök olarak doğrudan parola ile oturumu kapatın. Sohbette paylaşılan kök parolaları bir usul değildir.</p>
+<h3>4. SSH: anahtarlar, tek savunma olarak sürpriz port yok</h3>
+<p>SSH açık anahtarlarını, güncel bir protokolü ve boş parolaları reddeden bir yapılandırmayı tercih edin. Portu standart olmayana taşımak, anahtarların ve bir duvarın yerini tutmaz; en fazla gürültünün bir kısmını azaltır. SSH için ikinci faktör eklerseniz, telefon kaybolduğunda hâlâ kurtarabileceğiniz bir yöntem kullanın. Monitördeki bir yapışkan not olmayan, belgelenmiş bir kırılan cam yolu tutun.</p>
+<h3>5. Role uyan bir host duvarı</h3>
+<p>Yalnızca rolün ihtiyaç duyduğunu içeri alın (örneğin bir yönetim ağından SSH ve web sunucusuysa 443). Gerisini varsayılan olarak reddedin. Dışa giden politika sonraki bir sıkılaştırmadır; hata ayıklayamayacaksanız ilk gün karmaşık bir çıkış labirenti uydurmayın. İzinli yolları bağlantıyı kesmeden <em>önce</em> deneyin.</p>
+<h3>6. Çalıştırmadığınızı kapatın</h3>
+<p>Dinleyen kullanılmayan paketleri ve servisleri kaldırın veya kapatın. Tüm arayüzlere bağlı unutulmuş bir veritabanı, yeni bir çekirdek sömürüsünden daha yaygın bir hikâyedir. Kalan her dinleyicinin notlarınızda bir adı olmalıdır.</p>
+<h3>7. Zaman, günlükler ve durabilecekleri bir yer</h3>
+<p>Zamanı eşitleyin. Kimlik doğrulama ve sudo günlüklerini tutun. Yapabiliyorsanız günlükleri hostun dışına iletin; günlüğün tek kopyasına inen bir saldırgan ardından toparlayabilir. Sessiz bir günde o günlüklere bir kez bakın ki ilk açışınız bir olay sırasında olmasın.</p>
+<h3>8. Geri yüklediğiniz yedekler</h3>
+<p>Hiç geri yüklenmemiş bir yedek bir söylentidir. Bir dosyayı veya tüm bir laboratuvar sanal makinesini bir kez geri yükleyin. Yedekler hostu terk ederken yolda ve dururken şifreleyin ve yedek anahtarını arşivin yanında saklamayın.</p>
+<h3>9. Kendiliğinden artanlar: cron, jetonlar ve hata ayıklama bayrakları</h3>
+<p>Cron, systemd zamanlayıcıları ve uygulamanın <code>.env</code> dosyalarında sır ve açık kalmış hata ayıklama kipleri arayın. Bir kayıtta veya ekran görüntüsünde durmuş her sırrı döndürün. Bu serideki parola yazısı servis hesapları için de geçerlidir.</p>
+<h3>10. Dinleyici listesini yeniden okuyun</h3>
+<ol>
+<li>adımla karşılaştırın. Yeni bir şey dinliyorsa açıklayın. Gereken bir şey kaybolduysa iş bitmemiştir.</li>
+</ol>
+<p>Laboratuvarda bu on adımı bir kez bir anlık görüntüye karşı provasını yapın. Yanlış bir SSH kuralı sizi dışarıda bırakırsa konsoldan veya hipervizör ekranından nasıl döneceğinizi önceden bilin. Üretimde aynı sürprizi ilk kez yaşamayın.</p>
+<p>Paket kaynaklarını da tabanın parçası sayın. Yalnızca imzaladığınız veya dağıtımınızın resmi depolarını kullanın; rastgele bir internet adresinden “hızlı bir düzeltme” betiği indirmek, öğleden sonra kazandığınız sıkılaştırmayı akşam bozar. Bir üçüncü taraf deposu eklemeniz gerekiyorsa nedenini, anahtarını ve onu kimin izleyeceğini notlara yazın. Depo kaybolur veya anahtarı değişirse güncellemeler sessizce durabilir; bunu da ilk hafta içinde, sonra her çeyrekte bir kez kontrol edin.</p>
+<h2>Neden “daha fazla araç” bir taban değildir</h2>
+<table>
+<thead>
+<tr>
+<th>Kontrol</th>
+<th>Erken eklemeye değer mi?</th>
+<th>Koşul</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Güncellemeler + bilinen kullanıcı + SSH anahtarları + host duvarı</td>
+<td>Evet, her zaman</td>
+<td><em>Taban</em> budur</td>
+</tr>
+<tr>
+<td>Günlük iletme</td>
+<td>Gönderecek bir yeriniz olur olmaz evet</td>
+<td>Sizin de koruduğunuz ikinci bir sistem</td>
+</tr>
+<tr>
+<td>Gözetimsiz güvenlik yükseltmeleri</td>
+<td>Basit bir hostta çoğu zaman evet</td>
+<td>Başarısızlıkları fark etmelisiniz</td>
+</tr>
+<tr>
+<td>Zorunlu erişim denetimi (AppArmor/SELinux)</td>
+<td>Değerli, ilk saat işi değil</td>
+<td>Üretimde zorunlu kılmadan önce <em>bu</em> rolün politikasını öğrenin</td>
+</tr>
+<tr>
+<td>Dış tarayıcılar ve ağır aracılar</td>
+<td>Daha sonra</td>
+<td>Host işini hâlâ yaptıktan ve aracılığı açıklayabildikten sonra</td>
+</tr>
+<tr>
+<td>Forumdan kopyalanmış egzotik çekirdek ayarları</td>
+<td>Hayır, başlangıç seti olarak değil</td>
+<td>Ölçemediğiniz yirmi şeyi değil, ölçebileceğiniz bir şeyi değiştirin</td>
+</tr>
+</tbody>
+</table>
+<h2>Paylaşılan ve bulut kalıpları üzerine bir not</h2>
+<p>Host kamuya açık bir kalıptan doğduysa her varsayılan kimlik bilgisini değiştirin, tanımadığınız satıcı SSH anahtarlarını kaldırın ve bir üst veri servisinin veya varsayılan bir kullanıcının istemediğiniz biçimde hâlâ ulaşılabilir olup olmadığına bakın. Bulut güvenlik grupları host duvarını atlama gerekçesi değildir; host duvarı da güvenlik grubunu dünyaya açık bırakma gerekçesi değildir.</p>
+<p>Bir sonraki yönetici için kısa bir sıkılaştırma kaydı yazarken gerçek anahtar malzeme belgenin dışında kalsın. <a href="https://siberai.net/tr">SiberAI</a> yukarıdaki on adımı sade dille bir ekip koşum kitabına çevirmenize yardım edebilir. Not bir sohbette duracaksa, gerçek sıçrama hostu adresleriyle ilgili yorumlar içeren <code>sshd_config</code> dosyalarını yapıştırmayın. Bir yapılandırma dosyası sır içerebilecekse <a href="https://siberai.net/tr/security">güvenlik sayfası</a> ilgilidir; yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Önce anlık görüntü veya yedek; başlangıç dinleyicilerini yazın.</li>
+<li>Güncellemeler, adlı bir kullanıcı, SSH anahtarları, varsayılan olarak reddeden bir host duvarı ve kullanılmayan servislerin olmaması çekirdektir.</li>
+<li>Günlüklerin ikinci bir evi, yedeklerin deneme geri yüklemesi olmalıdır.</li>
+<li>Gösterişli kontroller, host işini hâlâ yaptıktan ve politikayı açıklayabildikten sonra gelir.</li>
+<li>Son adım, dinleyici listesini ilk adımla karşılaştırmaktır.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: İlk gün SSH parola doğrulamasını kapatmalı mıyım?</strong><br/>
+C: Anahtar tabanlı erişimi ve bir kurtarma yolunu doğruladıktan sonra evet. Konsoldan kendinizi kilitleme riskini de taşıyan aynı değişiklikte kapatmayın.</p>
+<p><strong>S: Bir web uygulama duvarı bu tabanın yerini tutar mı?</strong><br/>
+C: Hayır. WAF işletim sistemini yamaz veya unutulmuş bir dinleyiciyi kaldırmaz.</p>
+<p><strong>S: 200 satırlık “CIS tarzı” bir betiği bir kerede uygulayabilir miyim?</strong><br/>
+C: Anladığınız bir tabanı tercih edin, sonra tanınmış bir standarttan kontrolleri deneyebileceğiniz öbekler halinde ekleyin. Saat 02:00’de sudo’yu bozan bir betik sıkılaştırma değil, kesintidir.</p>
+<p><strong>S: Linux sunucusunda antivirüs gerekir mi?</strong><br/>
+C: Role ve kuruluş politikanıza bağlıdır. Güncellemelerin, en az yetkinin ve dikkatli dinleme portlarının yerini tutmaz.</p>
+<p><strong>S: Tabanı ne sıklıkla yeniden ele almalıyım?</strong><br/>
+C: Her rol değişiminden, ciddi bir yamadan sonra ve tuttuğunuz bir takvimde — sakin bir host için üç ay makul bir asgaridir.</p>
+<p><strong>S: Birçok sunucu yönetiyorsam?</strong><br/>
+C: Bu listeyi her birine oturum açmak yerine koda (yapılandırma yönetimi) çevirin. İlkeler aynı kalır: ölçülen değişiklikler, kaydedilmiş durum, denenmiş yedekler.</p>
+<p><strong>S: Sunucuyu bir VPN arkasına koymak yeter mi?</strong><br/>
+C: Bir yönetim VPN’i iyi bir ek katmandır. Varsayılan parolaları, açık paket güncellemelerini veya VPN’deki her arayüze yayımlanmış bir veritabanını bağışlatmaz.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/08-incident-response.tr.html">Önceki: Olay müdahalesi kontrol listesi: zararı büyütmeden ilk 24 saat</a>
+    <a href="/siberai-kaynaklar/guides/10-security-headers.tr.html">Sonraki: Hâlâ işe yarayan HTTP güvenlik başlıkları: savunmacı bir yapılandırma rehberi</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

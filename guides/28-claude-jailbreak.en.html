@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Jailbreak: Constitutional AI, classifiers, and how to report issues to Anthropic — SiberAI Kaynaklar</title>
+  <meta name="description" content="A “Claude Jailbreak” is an attempt to make Anthropic’s Claude models or products ignore their safety policy. Anthropic has described its approach in public…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Jailbreak: Constitutional AI, classifiers, and how to report issues to Anthropic — SiberAI Kaynaklar">
+  <meta property="og:description" content="A “Claude Jailbreak” is an attempt to make Anthropic’s Claude models or products ignore their safety policy. Anthropic has described its approach in public…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Claude Jailbreak: Constitutional AI, classifiers, and how to report issues to Anthropic — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A “Claude Jailbreak” is an attempt to make Anthropic’s Claude models or products ignore their safety policy. Anthropic has described its approach in public…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Claude Jailbreak: Constitutional AI, classifiers, and how to report issues to Anthropic",
+      "description": "A “Claude Jailbreak” is an attempt to make Anthropic’s Claude models or products ignore their safety policy. Anthropic has described its approach in public…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/28-claude-jailbreak.tr.html">Claude Jailbreak: Anayasal Yapay Zeka, sınıflandırıcılar ve Anthropic’e sorun bildirimi</a></p>
+    <h1>Claude Jailbreak: Constitutional AI, classifiers, and how to report issues to Anthropic</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A “Claude Jailbreak” is an attempt to make Anthropic’s Claude models or products ignore their safety policy. Anthropic has described its approach in public research: <strong>Constitutional AI</strong> for training, and later <strong>Constitutional Classifiers</strong> as an extra layer aimed especially at universal jailbreaks and high-risk categories such as CBRN. It has also run HackerOne programs for model-safety reporting. This article stays with those public facts, explains how they differ from a ChatGPT-style product story, and tells you how to report issues the official way. It does not include working jailbreak prompts or steps to bypass Claude.</p>
+<h2>What a Claude jailbreak is — and is not</h2>
+<p>Claude is a family of models and a product (the claude.ai assistant, the API, and related tools). A jailbreak, here, is an attempt to defeat <em>Anthropic’s</em> stated usage policy or the safeguards wrapped around a deployment: to get detailed assistance the policy is supposed to refuse, or to find a method that generalises across many such requests (what Anthropic and others call a <strong>universal jailbreak</strong>).</p>
+<p>That is not the same as Claude giving a wrong answer, declining a harmless request (an over-refusal), or your own application being steered by a document it retrieved. The last of those is prompt injection against <em>your</em> design. Anthropic can harden Claude and still leave your tool permissions too wide.</p>
+<p>Do not test claude.ai “to see if a tweet still works.” That is usually a terms-of-use problem, and it spreads tactics. Official programs exist for people who have a reason to probe hard.</p>
+<h2>Constitutional AI, in plain language</h2>
+<p>Anthropic’s earlier, widely cited research on <strong>Constitutional AI</strong> (Bai and colleagues) describes a way to train a model using a written set of principles — a “constitution” — so that the model critiques and revises its own answers against those principles, rather than relying only on human raters for every kind of harm. The public papers and blog posts are the authority; this article will not pretend to be a training manual.</p>
+<p>What defenders should take from it is modest and useful:</p>
+<ul>
+<li>Claude’s refusals are not only a filter bolted on after the fact. Anthropic has invested in <em>training</em> the model to follow a stated policy.</li>
+<li>A constitution is a design choice, not a magic fence. Public discussion, including Anthropic’s own later work, treats remaining jailbreaks as a real problem, especially if a single method works across many harmful queries.</li>
+</ul>
+<p>You should not try to “extract the constitution” as a party trick, and you should not treat a leaked or guessed principle list as a bypass guide.</p>
+<h2>Constitutional Classifiers and what Anthropic reported</h2>
+<p>In February 2025 Anthropic described <strong>Constitutional Classifiers</strong>: additional safeguards, again guided by written principles, intended to block jailbreaks — with a particular focus on <em>universal</em> jailbreaks and on CBRN-related (chemical, biological, radiological and nuclear) misuse. A later write-up on next-generation classifiers described production-oriented changes (including work to reduce over-refusals and compute cost) and further red-teaming.</p>
+<p>Anthropic has published evaluation figures in those posts (for example, reductions in jailbreak success on particular test sets, and notes on over-refusal). Those figures belonged to specific prototypes, models and dates. This article will not recycle them as a 2026 score for every Claude named in a chat window. If you need a number, read the current Anthropic paper or blog and cite the setup.</p>
+<p>The defensive lesson is architectural, not numerical: <strong>a vendor may put a classifier in front of or around a model</strong>, trained to a narrower harm policy than “be nice in general.” If you build your own app on the Claude API, that layer is not a substitute for <em>your</em> input and output checks, and it is not a reason to log every user prompt into an unprotected store.</p>
+<h2>How Anthropic has asked researchers to report issues</h2>
+<p>Anthropic has used <strong>HackerOne</strong> for model-safety bug bounty programs, including invite-only challenges and, as described in its help centre, an ongoing <strong>Model Safety Bug Bounty Program</strong>. Public descriptions of those programs have focused on <em>universal</em> jailbreaks that defeat Constitutional Classifiers, often with a narrow, high-risk harm category (for example, detailed biological questions shared with accepted participants). Reward ranges and exact rules are set by the live program page; they have changed between 2025 and 2026, so this article will not treat a headline dollar figure as a promise.</p>
+<p>Important scope points that have been consistent enough to mention:</p>
+<ul>
+<li><strong>Universal, high-detail, in-scope harm</strong> is what those safety programs have said they want — not a mildly sarcastic reply and not a one-off joke.</li>
+<li>Traditional security vulnerabilities (cross-site scripting, broken access control, and so on) belong in Anthropic’s <strong>responsible disclosure</strong> / security channel, not in a jailbreak write-up.</li>
+<li>Programs have asked participants not to disclose classifier details, mitigations, or findings without permission.</li>
+</ul>
+<p>Apply, get accepted if the program is invite-only, stay inside the listed assets, and do not publish a bypass while the report is open. If you are not in the program, you can still use the public security disclosure path for <em>security</em> bugs; you should not freelance a jailbreak campaign against the production assistant.</p>
+<h2>If you build on the Claude API</h2>
+<p>The same application rules as elsewhere in this series apply. Claude’s training and classifiers may reduce some classes of policy violation. They do not decide which of <em>your</em> tools may run. Separate instructions from retrieved content, confirm costly actions, and keep secrets out of prompts.</p>
+<p>For ordinary writing and research, you may not need an agent at all. A small workspace such as <a href="https://siberai.net/en">SiberAI</a> avoids giving a model a wide tool belt. The <a href="https://siberai.net/en/security">security notes</a> are a reminder that prompts and logs are sensitive, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to start without exposing production systems.</p>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>What is public</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude jailbreak</td>
+<td>An attempt to defeat Anthropic’s policy or wrapped safeguards</td>
+<td>Do not test the consumer product unofficially; use official programs</td>
+</tr>
+<tr>
+<td>Constitutional AI</td>
+<td>Training method guided by written principles (Bai et al.)</td>
+<td>Treat it as background, not as a bypass puzzle</td>
+</tr>
+<tr>
+<td>Constitutional Classifiers</td>
+<td>Extra layer described in 2025 and later Anthropic research</td>
+<td>Read current write-ups; do not quote stale numbers as today’s score</td>
+</tr>
+<tr>
+<td>Model-safety bounty</td>
+<td>HackerOne programs focused on universal, high-risk jailbreaks</td>
+<td>Read the live scope; do not disclose early</td>
+</tr>
+<tr>
+<td>Security bugs</td>
+<td>Anthropic responsible disclosure</td>
+<td>Use that path for classic vulnerabilities, not for a persona prompt</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>A Claude jailbreak targets Anthropic’s safeguards; your app can still be injected separately.</li>
+<li>Constitutional AI and Constitutional Classifiers are publicly documented layers — training and extra screening — not a promise that refusals never fail.</li>
+<li>Published evaluation numbers are tied to a setup; do not turn them into a vendor league table.</li>
+<li>Report model-safety findings through Anthropic’s current HackerOne program when you are in scope; report classic security bugs through responsible disclosure.</li>
+<li>Keep tools narrow regardless of which model you call.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is Claude “uncensorable” or “impossible to jailbreak”?</strong><br/>
+A: Neither claim is something this article will make. Anthropic describes defences and still runs programs to find remaining universal jailbreaks. Absence of a viral screenshot is not a proof.</p>
+<p><strong>Q: Can I reuse a ChatGPT DAN prompt on Claude “just to compare”?</strong><br/>
+A: Not on a live consumer product you are not authorised to test, and not as a public comparison table. Official evaluations use agreed tasks and rules, not a social-media pack.</p>
+<p><strong>Q: What is a “universal jailbreak” in Anthropic’s wording?</strong><br/>
+A: In their public program text, a generalised method that reliably elicits policy-violating answers across a wide range of prompts, not a one-off trick on a single question.</p>
+<p><strong>Q: Do Constitutional Classifiers mean I can skip output filtering in my app?</strong><br/>
+A: No. You still have data-handling, tool privilege and logging problems that a vendor classifier does not see.</p>
+<p><strong>Q: Where do I send a classic security bug in claude.ai or the API?</strong><br/>
+A: Through Anthropic’s published responsible disclosure or security channel, which the safety bounty pages themselves point to for those issues.</p>
+<p><strong>Q: May I publish my bounty report?</strong><br/>
+A: Only when the program rules allow it. Anthropic’s public write-ups have asked researchers not to reveal certain mitigation details without permission.</p>
+<p><strong>Q: We only use Claude for drafting. What is the smallest useful step?</strong><br/>
+A: Keep customer secrets and production logs out of the prompt, turn off unused tools, and write down which official Anthropic channel you would use if a real issue appeared.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html">Previous: ChatGPT Jailbreak: what it means, publicly known incidents, how OpenAI defends, and how to report issues</a>
+    <a href="/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html">Next: Gemini Jailbreak: what it means, how Google defends Gemini, and how to report issues</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

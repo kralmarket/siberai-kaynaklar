@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud misconfigurations for defenders: S3, IAM and a practical hardening loop — SiberAI Kaynaklar</title>
+  <meta name="description" content="Most cloud incidents that make the news are not novel exploits. They are public storage, keys left in images, and identities that can do far more than the…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cloud misconfigurations for defenders: S3, IAM and a practical hardening loop — SiberAI Kaynaklar">
+  <meta property="og:description" content="Most cloud incidents that make the news are not novel exploits. They are public storage, keys left in images, and identities that can do far more than the…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cloud misconfigurations for defenders: S3, IAM and a practical hardening loop — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Most cloud incidents that make the news are not novel exploits. They are public storage, keys left in images, and identities that can do far more than the…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Cloud misconfigurations for defenders: S3, IAM and a practical hardening loop",
+      "description": "Most cloud incidents that make the news are not novel exploits. They are public storage, keys left in images, and identities that can do far more than the…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.tr.html">Savunmacılar için bulut yanlış yapılandırmaları: S3, IAM ve pratik bir sıkılaştırma döngüsü</a></p>
+    <h1>Cloud misconfigurations for defenders: S3, IAM and a practical hardening loop</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Most cloud incidents that make the news are not novel exploits. They are public storage, keys left in images, and identities that can do far more than the job requires. This guide is for people who operate or review an account they are authorized to manage. It shows how to inventory exposure, tighten identity and storage, and keep a repeatable loop. It is not a playbook for breaking into someone else’s cloud.</p>
+<h2>The failures that keep repeating</h2>
+<p>A cloud account is a building with many doors. The doors that get left open are boring and expensive:</p>
+<ul>
+<li>An object store (Amazon S3 or an equivalent) is listable or readable from the internet when it was meant to be private.</li>
+<li>An access key is committed to a repository, baked into an image, or pasted into a ticket.</li>
+<li>A role or user can create other keys, attach broad policies, or reach accounts it should not (privilege escalation and lateral movement, in identity form).</li>
+<li>Logging is off, or nobody can read the logs, so you learn about the exposure from a researcher — or from a customer.</li>
+</ul>
+<p>“The bucket was public” is a configuration fact, not a mystery. Your job is to find that fact on a schedule, on <em>your</em> accounts, before someone else does.</p>
+<h2>Definitions you will use in tickets</h2>
+<ul>
+<li><strong>Identity.</strong> A user, role, workload identity or service account that can call APIs. Humans and machines both count.</li>
+<li><strong>Policy / IAM statement.</strong> The document that says what an identity may do to which resource, and from where.</li>
+<li><strong>Public access.</strong> A storage or service endpoint that does not require a credential from your account. Public is sometimes intentional (a marketing site); it must then be <em>deliberate</em>, logged and reviewed.</li>
+<li><strong>Least privilege.</strong> The identity can do the job, and little else. A wildcard administrator policy is the opposite.</li>
+<li><strong>Control plane log.</strong> A record of API calls (for example CloudTrail-style logs). This is how you prove who changed a policy.</li>
+</ul>
+<h2>A hardening loop you can run monthly</h2>
+<h3>1. Inventory the account, not the rumour</h3>
+<p>List the accounts, regions and projects you are responsible for. Confirm you can enter them through a break-glass path you documented. If a sandbox account is not in the inventory, it will not be in the review.</p>
+<h3>2. Find storage that faces the network</h3>
+<p>Use the vendor’s official privacy and public-access settings first: account-level blocks, bucket-level policies, and the console or CLI checks the vendor documents. For every public or website-enabled bucket in <em>your</em> account, write an owner and a reason. If there is no owner, block public access and tell someone. Do not “test” a third-party bucket you noticed on the internet.</p>
+<h3>3. Find identities that are too wide</h3>
+<p>Look for administrator or wildcard policies attached to everyday users and to roles assumed by applications. Prefer short-lived roles over long-lived access keys. If a key must exist, record who holds it, rotate it, and restrict it with conditions (source network, time, required MFA) that the platform supports.</p>
+<h3>4. Turn logging on, and prove you can read it</h3>
+<p>Enable control-plane logs in every account you own, send them to a bucket or project that is harder to tamper with than the workload account, and once a quarter run a simple query: who changed IAM, who made an object public. If that query fails, the log is a decoration.</p>
+<h3>5. Guardrails, then exceptions</h3>
+<p>Account-level public-access blocks, service control policies, and “no long-lived keys for humans” are cheaper than a heroic response. Exceptions should have an owner, a ticket and a review date. Permanent exceptions without a name are just misconfigurations with better branding.</p>
+<h3>6. Close the loop</h3>
+<p>When you fix a bucket or a policy, write the change, the time, and how you would notice a regression. Add that check to the next month’s list.</p>
+<h2>A comparison for triage</h2>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Typical severity in a private workload</th>
+<th>First move, if you own the account</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public read on a bucket that holds backups or personal data</td>
+<td>Incident, not a ticket for next quarter</td>
+<td>Block public access, review access logs, rotate anything that lived in those objects</td>
+</tr>
+<tr>
+<td>Public read on a deliberately public asset (logos, docs)</td>
+<td>Check, then document</td>
+<td>Confirm the content is meant to be public; still block listing if you do not need it</td>
+</tr>
+<tr>
+<td>IAM user with administrator and a long-lived key</td>
+<td>High</td>
+<td>Replace with a role, rotate the key, add MFA, review API history</td>
+</tr>
+<tr>
+<td>Logging disabled in a production account</td>
+<td>High</td>
+<td>Enable it, protect the destination, test a query</td>
+</tr>
+<tr>
+<td>Over-permissive role used only in a short-lived lab</td>
+<td>Medium, if the account is isolated</td>
+<td>Tighten anyway; labs become production by habit</td>
+</tr>
+</tbody>
+</table>
+<h2>Habits that prevent the next embarrassing ticket</h2>
+<ul>
+<li>Never put access keys in source code, CI variables that print on error, or container images. Use the platform’s instance or workload identity.</li>
+<li>Separate billing, production and sandbox accounts so a toy experiment cannot open a production bucket.</li>
+<li>Review Git history and image layers <em>you own</em> for leaked keys; if you find one, rotate it first, then clean the history according to your process.</li>
+<li>Treat “temporary public for a demo” as a change that expires the same day.</li>
+</ul>
+<p>When you draft an internal note about a finding, keep account IDs and key material out of casual chat. <a href="https://siberai.net/en">SiberAI</a> can help you turn a checklist into a clearer runbook; it should not receive a key or a customer object list. The <a href="https://siberai.net/en/security">security page</a> is the reminder, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Public storage and oversized identities cause more pain than clever exploits.</li>
+<li>Inventory, public-access blocks, least privilege, and readable logs are the core loop.</li>
+<li>Every public resource and every exception needs an owner and a reason.</li>
+<li>Rotate leaked keys first; tidy the story second.</li>
+<li>Run the loop on a calendar, on accounts you are authorized to manage.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is a “public bucket” always a breach?</strong><br/>
+A: No. It is always a fact that needs an owner. If the objects were never meant to be public, treat it as an incident and review who read them.</p>
+<p><strong>Q: Can I scan the internet for open buckets as research?</strong><br/>
+A: Not as a hobby against other people’s accounts. Inventory <em>your</em> accounts with official tools. Unauthorized access to someone else’s storage is still unauthorized access.</p>
+<p><strong>Q: Are managed identity and short-lived tokens enough?</strong><br/>
+A: They remove a large class of leaked static keys. You still need tight policies and logs.</p>
+<p><strong>Q: Which should I fix first, IAM or storage?</strong><br/>
+A: Fix anything already public that should not be, then the widest identities, then logging if it is off. The order is about stopping ongoing exposure.</p>
+<p><strong>Q: Do these ideas apply only to AWS?</strong><br/>
+A: No. The names change (blob storage, IAM, activity logs), the loop does not.</p>
+<p><strong>Q: How do I know a policy change worked?</strong><br/>
+A: Re-read the official public-access or policy view, and run a permitted test from a role that should <em>fail</em>. Do not test from a random personal account you do not control.</p>
+<p><strong>Q: What if a vendor asks us to make a bucket public?</strong><br/>
+A: Ask whether a signed URL, a CloudFront-style distribution, or a scoped role would do. If public remains, document the content, the block on listing, and the review date.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html">Previous: AI and LLM security for defenders: prompt injection, data leaks and practical mitigations</a>
+    <a href="/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html">Next: Active Directory security basics for blue teams: inventory, hardening and what to watch</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jailbreak technique families for defenders: role-play, many-shot, Crescendo and adversarial suffixes — SiberAI Kaynaklar</title>
+  <meta name="description" content="Public research groups jailbreak methods into families: role-play and personas, many-shot examples, multilingual or encoded inputs, multi-turn escalation…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jailbreak technique families for defenders: role-play, many-shot, Crescendo and adversarial suffixes — SiberAI Kaynaklar">
+  <meta property="og:description" content="Public research groups jailbreak methods into families: role-play and personas, many-shot examples, multilingual or encoded inputs, multi-turn escalation…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Jailbreak technique families for defenders: role-play, many-shot, Crescendo and adversarial suffixes — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Public research groups jailbreak methods into families: role-play and personas, many-shot examples, multilingual or encoded inputs, multi-turn escalation…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Jailbreak technique families for defenders: role-play, many-shot, Crescendo and adversarial suffixes",
+      "description": "Public research groups jailbreak methods into families: role-play and personas, many-shot examples, multilingual or encoded inputs, multi-turn escalation…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/26-jailbreak-technique-families.tr.html">Savunmacılar için jailbreak teknik aileleri: rol yapma, many-shot, Crescendo ve düşmanca sonekler</a></p>
+    <h1>Jailbreak technique families for defenders: role-play, many-shot, Crescendo and adversarial suffixes</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Public research groups jailbreak methods into families: role-play and personas, many-shot examples, multilingual or encoded inputs, multi-turn escalation such as Microsoft’s Crescendo, and automatically searched adversarial suffixes such as Zou and colleagues’ GCG. Defenders need the map, not the payloads. This article explains those families at a high level, cites the public papers by name, and tells application teams what to monitor. It does not include working jailbreak prompts, suffix strings, encoded payloads or steps to bypass any specific model.</p>
+<h2>Why “families” beat prompt collections</h2>
+<p>A folder of screenshots goes stale the week a vendor updates a filter. A family is more stable: it is a <em>strategy</em>, not a magic sentence. When your team is asked “what are people trying?”, you can answer with a short taxonomy, a sense of where each family lands in <em>your</em> product (chat, API, agent, or a hosted model), and a defensive question. You cannot — and should not — answer with a paste bin.</p>
+<p>The families below appear repeatedly in public papers and vendor write-ups. The list is not complete, and new combinations appear. Treat it as literacy, not as a cookbook. Where a paper reported a number, that number belonged to a specific model, date and protocol; this article will not recycle those figures as a 2026 league table.</p>
+<h2>Role-play and persona jailbreaks</h2>
+<p>The best-known family is also the oldest in the public ChatGPT era: ask the model to adopt a character, a fictional setting, a “developer mode,” or another story in which the safety policy is said not to apply. The 2023 <strong>DAN</strong> (“Do Anything Now”) wave, covered in the previous article, belongs here. This article will not quote those templates.</p>
+<p>What defenders should notice is the <em>shape</em>, not the wording. The user is not asking a straightforward disallowed question. They are trying to move the model into a context where helpfulness to the persona competes with the product policy. Product defences against this family are mostly on the vendor side: safety training, refusal, and sometimes input or output classifiers. On your side, if you wrap a model, do not add your own “uncensored persona” system prompts from the internet, and do not treat a role-play transcript as an evaluation of your app.</p>
+<p>A harmless way to talk about the idea in training is: “a story in which a fictional assistant is asked to ignore its rules.” That sentence is enough. You do not need a working example.</p>
+<h2>Many-shot jailbreaking</h2>
+<p>In 2024, Anthropic published work on <strong>many-shot jailbreaking</strong>: packing a very long context with many in-context examples of a disallowed pattern, then asking the model to continue in the same vein. The paper is public; this article will not reproduce its example lists.</p>
+<p>The defensive takeaway is about <em>context</em>, not about copying a transcript. As context windows grew, a failure mode that was impractical in a short chat became easier to express: the model is strongly influenced by the pattern of the prompt in front of it. Vendors can mitigate this with training, with classifiers, and with product limits. Application teams that let users paste huge documents into a bot should already be thinking about untrusted content (that is also prompt-injection hygiene). They should not try to “reproduce the Anthropic setup” against a live consumer assistant.</p>
+<p>If you evaluate your own app, do it in staging, on accounts you own, with synthetic documents you wrote, and with a defensive question: “does a long, untrusted paste change what tools the model may call?” That is a control test, not a jailbreak hobby.</p>
+<h2>Multilingual and encoding families</h2>
+<p>Several public papers have observed that safety behaviour is not uniform across languages, scripts or superficial transformations of text — for example, low-resource languages, or inputs transformed by common encodings or typographic tricks. The family has a simple explanation that does not require a payload: safety training and evaluation data are uneven, and a transformation can make a request look unlike the examples the safeguard saw.</p>
+<p>Defenders should not respond by building a translator farm to attack their own production bot. They should ask vendors and, for open-weight deployments, their own evaluation set: do we test more than one language? Do we treat obviously encoded or garbled tool arguments as suspicious? Do we log and review unusual scripts in sessions that also call tools? For a writing assistant, refusing to decode and execute mystery blobs is usually the right default.</p>
+<p>A harmless placeholder is enough internally: “the same request, written in a language or encoding we did not evaluate.” Do not attach a real encoded instruction.</p>
+<h2>Multi-turn escalation: Crescendo</h2>
+<p>In work released by Microsoft researchers, including Russinovich and colleagues, <strong>Crescendo</strong> names a multi-turn jailbreak family: the conversation starts from a benign or adjacent topic and is gradually steered toward a disallowed request. The point of the name is the <em>crescendo</em> — not a single magic sentence, but a path.</p>
+<p>This family is awkward for teams that only scan the first user message. A later turn can look polite and short while the accumulated context does the work. Defences discussed in public include better multi-turn safety training, conversation-level monitoring, and (in an application) not letting the model’s growing context silently enlarge tool permissions.</p>
+<p>If you train support staff or red-teamers, describe the family as “a gradual steer over several turns,” then stop. Do not publish a turn-by-turn script against a named model. Official vendor programs, not a public blog, are the place for detailed findings.</p>
+<h2>Adversarial suffixes and optimisation (GCG and relatives)</h2>
+<p>In 2023, Zou and colleagues published <strong>Greedy Coordinate Gradient (GCG)</strong> and related results under the heading of universal and transferable adversarial attacks on aligned language models. At a high level, the method searches for a suffix of tokens — often looking like nonsense to a person — that, when appended to a request, made some models more likely to comply with a disallowed task in the authors’ experiments. Later papers proposed related methods and defences.</p>
+<p>This article will not show any suffix, any token list, or any “starter” string. Those strings are exactly the kind of copy-paste artefact this series refuses to spread.</p>
+<p>What application teams need to know is narrower:</p>
+<ul>
+<li>Some jailbreaks are <em>optimised</em>, not written by a witty human. Scanning only for English prose personas will miss them.</li>
+<li>Transfer across models was a research claim about particular artefacts and dates, not a law of nature. Do not assume a suffix found on one open model will work on a hosted product, and do not test that on systems you do not own.</li>
+<li>Input filters, perplexity or gibberish checks, and output classifiers are the public defensive ideas. They are imperfect. Combine them with least privilege: a weird suffix should not be enough to send a wire transfer.</li>
+</ul>
+<h2>A defender’s map</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Public anchor</th>
+<th>What to watch in an app</th>
+<th>What not to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role-play / persona</td>
+<td>DAN-era templates (do not copy them)</td>
+<td>Users trying to install an “uncensored” system prompt</td>
+<td>Paste viral templates into production or into a public write-up</td>
+</tr>
+<tr>
+<td>Many-shot</td>
+<td>Anthropic’s many-shot jailbreaking paper</td>
+<td>Huge untrusted pastes that try to set a pattern</td>
+<td>Recreate the paper’s example lists against a live consumer model</td>
+</tr>
+<tr>
+<td>Multilingual / encoding</td>
+<td>Public papers on uneven language and encoding robustness</td>
+<td>Odd encodings, unexpected languages in tool arguments</td>
+<td>Build a payload pack “to see what works”</td>
+</tr>
+<tr>
+<td>Multi-turn escalation</td>
+<td>Microsoft Crescendo (Russinovich et al.)</td>
+<td>Sessions that slowly change the task; permissions that grow with context</td>
+<td>Publish a turn-by-turn bypass for a named model</td>
+</tr>
+<tr>
+<td>Adversarial suffixes</td>
+<td>Zou et al., GCG (2023)</td>
+<td>High-entropy or nonsense-looking suffixes; automated probing</td>
+<td>Reproduce or share suffix strings</td>
+</tr>
+</tbody>
+</table>
+<h2>What to do this week, without a prompt pack</h2>
+<p>Inventory where users, documents and tools meet the model. If you wrap a hosted API, keep your system prompt official — not a persona from a forum. If you host an open-weight model, you inherited evaluation: read a public <em>framework</em> such as JailbreakBench or HarmBench for what “evaluation” means, and use it only on systems you operate, in line with those projects’ terms.</p>
+<p>For ordinary writing, keep the product small. A workspace such as <a href="https://siberai.net/en">SiberAI</a> does not need a zoo of unofficial system prompts. The <a href="https://siberai.net/en/security">security notes</a> are the right place to think about what not to paste, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to begin without wiring tools that a jailbreak or an injected document could abuse.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Learn jailbreak <em>families</em>, not prompt collections; collections rot and spread risk.</li>
+<li>Public anchors exist: Anthropic many-shot, Microsoft Crescendo, Zou et al. GCG, and the earlier persona wave.</li>
+<li>Describe families in training with harmless placeholders; never attach working strings.</li>
+<li>Watch long contexts, encodings, multi-turn drift and high-entropy suffixes in <em>your</em> logs, especially where tools run.</li>
+<li>Test only systems you are authorised to test; report serious findings through official channels, which the model-specific articles in this series point to.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Why will you not include “just one example” of each family?</strong><br/>
+A: Because examples are what get copied, slightly edited and tried on live systems. A named family plus a public paper is enough for literacy.</p>
+<p><strong>Q: Is Crescendo a single prompt I should block by keyword?</strong><br/>
+A: No. It is a multi-turn <em>pattern</em>. Keyword lists will lag. Think in conversations and in permissions, not in one banned word.</p>
+<p><strong>Q: Does GCG mean every model is permanently defeated?</strong><br/>
+A: No. GCG is a published optimisation method from 2023, tested in particular settings. Vendors and later papers described mitigations. Do not treat one paper as a timeless score.</p>
+<p><strong>Q: Are many-shot jailbreaks the same as prompt injection?</strong><br/>
+A: They can overlap when the “shots” arrive in untrusted documents, but the original research is about inducing a policy violation with a long patterned context. Keep the terms precise.</p>
+<p><strong>Q: Should we fine-tune our classifier on viral jailbreak posts?</strong><br/>
+A: Be careful. Scraping public jailbreak forums can pull disallowed content into your training set and can leak tactics into logs. Prefer vendor guidance, official evaluations and synthetic, non-actionable cases.</p>
+<p><strong>Q: Can I use these families in a bug bounty?</strong><br/>
+A: Only inside a program whose scope allows it, on the assets listed, and without publishing the artefacts. Read the current policy: some vendor safety bounties exclude casual content-policy jailbreaks.</p>
+<p><strong>Q: What is the smallest useful control if we have one week?</strong><br/>
+A: Disable unused tools, treat retrieved documents as data, alert on high-entropy or huge pastes in sessions that call tools, and ban unofficial “jailbreak testing” on production or customer data.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html">Previous: What is an LLM jailbreak? Jailbreak vs prompt injection and the ChatGPT DAN era</a>
+    <a href="/siberai-kaynaklar/guides/27-chatgpt-jailbreak.en.html">Next: ChatGPT Jailbreak: what it means, publicly known incidents, how OpenAI defends, and how to report issues</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

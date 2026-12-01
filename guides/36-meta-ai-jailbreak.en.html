@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meta AI Jailbreak: the consumer assistant, Llama guards, and how to report issues — SiberAI Kaynaklar</title>
+  <meta name="description" content="A “Meta AI Jailbreak” is an attempt to make Meta’s consumer assistant — in WhatsApp, Instagram, Facebook or the Meta AI app — ignore its safety policy. That…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Meta AI Jailbreak: the consumer assistant, Llama guards, and how to report issues — SiberAI Kaynaklar">
+  <meta property="og:description" content="A “Meta AI Jailbreak” is an attempt to make Meta’s consumer assistant — in WhatsApp, Instagram, Facebook or the Meta AI app — ignore its safety policy. That…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Meta AI Jailbreak: the consumer assistant, Llama guards, and how to report issues — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A “Meta AI Jailbreak” is an attempt to make Meta’s consumer assistant — in WhatsApp, Instagram, Facebook or the Meta AI app — ignore its safety policy. That…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Meta AI Jailbreak: the consumer assistant, Llama guards, and how to report issues",
+      "description": "A “Meta AI Jailbreak” is an attempt to make Meta’s consumer assistant — in WhatsApp, Instagram, Facebook or the Meta AI app — ignore its safety policy. That…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/36-meta-ai-jailbreak.tr.html">Meta AI Jailbreak: tüketici asistanı, Llama korumaları ve sorun nasıl bildirilir</a></p>
+    <h1>Meta AI Jailbreak: the consumer assistant, Llama guards, and how to report issues</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A “Meta AI Jailbreak” is an attempt to make Meta’s consumer assistant — in WhatsApp, Instagram, Facebook or the Meta AI app — ignore its safety policy. That is a different system from an open-weight <strong>Llama</strong> model you host yourself, even though they share a brand family. Meta has published Llama Guard, Prompt Guard and related protections for developers, and has described filtering and teen-safety measures for Meta AI. Public reporting has also scrutinised how consumer chatbots behave around younger users. This article uses those public facts and does not reconstruct incidents. It does not include working jailbreak prompts or steps to bypass Meta AI.</p>
+<h2>Two products, one search query</h2>
+<p>People use “Meta AI Jailbreak” and “Llama Jailbreak” as if they were the same thing. They are not.</p>
+<ul>
+<li><strong>Meta AI</strong> is a hosted assistant inside Meta’s apps and sites. Meta operates the model, the policy, the filters and the terms of use. A jailbreak is an attempt to defeat <em>that</em> stack.</li>
+<li><strong>Llama</strong> is a family of open-weight models and tools that you (or a cloud host) can run. Article 31 in this series covers Llama Guard, Prompt Guard, LlamaFirewall and uncensored fine-tunes. A jailbreak against a Llama checkpoint you operate is mostly <em>your</em> deployment problem.</li>
+</ul>
+<p>A third confusion is <strong>prompt injection</strong> against <em>your</em> application that happens to call a Llama or Meta model. Untrusted documents can try to change <em>your</em> instructions even when Meta tightens Meta AI’s refusals.</p>
+<p>Do not test Meta AI in WhatsApp or Instagram “to see if a trick still works.” That can violate terms of use and, if you involve other people’s chats, their privacy.</p>
+<h2>What Meta has said, publicly, about defence</h2>
+<p>Meta has published, over several years, a responsible-use story that includes:</p>
+<ul>
+<li>Safety training and <strong>prompt and response filtering</strong> for consumer Meta AI surfaces.</li>
+<li>Open-source protection tools for developers, including <strong>Llama Guard</strong> (harm-category classification of prompts and replies) and <strong>Prompt Guard</strong> (detection of prompt-injection and jailbreak-style inputs). Meta has said there is no one-size-fits-all guardrail and that teams should combine tools and adapt them.</li>
+<li>A public <strong>teen AI safety</strong> approach (including an October 2025 write-up) describing age-appropriate protections and parental controls for teens using AI features in Meta’s apps.</li>
+</ul>
+<p>This article will not invent a jailbreak score for Meta AI, and it will not rank it against ChatGPT, Gemini or Grok. Consumer apps change under the same name. Always say which surface and which date.</p>
+<p>Journalists and researchers have also published investigations into how Meta AI and similar bots behave in sensitive contexts, including around children and teens. Those reports are part of the public record. This article will not reconstruct them, quote harmful transcripts, or treat a news anecdote as a scientific measurement. If you are a parent or a school defender, the useful follow-up is official controls, not a prompt pack: age-appropriate settings, supervised accounts, and a clear rule that minors should not be used as a test lab.</p>
+<h2>If you build with Llama or wrap Meta models</h2>
+<p>The application rules in this series still apply. Llama Guard and Prompt Guard can sit on your boundary; they can miss. Keep secrets out of prompts, narrow tools, and confirm irreversible actions. Do not paste unofficial “jailbreak-resistant” system prompts from forums into production.</p>
+<p>If you build an agent, least privilege still beats a longer system prompt: a successful jailbreak or an injected paragraph should not be able to send mail or export a customer list without a human. If you only need drafting, a small workspace such as <a href="https://siberai.net/en">SiberAI</a> avoids giving a model a wide tool belt or a social-app audience. The <a href="https://siberai.net/en/security">security notes</a> cover why prompts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to begin without wiring customer chats into a bot.</p>
+<h2>How to report issues</h2>
+<p>For the consumer Meta AI assistant, use the in-app reporting tools and the official safety or support channels Meta publishes at the time you report. For security vulnerabilities in Meta-owned properties, use Meta’s current bug-bounty or security programme and read today’s scope: many programmes exclude casual content-policy bypasses. For a Llama server you operate, the failure is often in <em>your</em> configuration. Do not “report” a bypass by posting the prompt on a public page.</p>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Who operates safeguards</th>
+<th>First defensive question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta AI in WhatsApp, Instagram or Facebook</td>
+<td>Meta</td>
+<td>Are we unofficially testing a live consumer app? Stop and use official report tools</td>
+</tr>
+<tr>
+<td>Teen using Meta AI</td>
+<td>Meta plus parents or guardians</td>
+<td>Are official age settings and parental controls actually on?</td>
+</tr>
+<tr>
+<td>Official Llama checkpoint you host</td>
+<td>You, using documented guards</td>
+<td>Is Llama Guard or an equivalent screen in the path?</td>
+</tr>
+<tr>
+<td>Unofficial fine-tune</td>
+<td>Often nobody</td>
+<td>Why is this model allowed to talk to users or tools?</td>
+</tr>
+<tr>
+<td>Your agent calling Llama</td>
+<td>You</td>
+<td>Can a fetched document enlarge a tool’s scope?</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>Meta AI (hosted) and Llama (open-weight) are different jailbreak stories; name the surface.</li>
+<li>Meta documents filtering for Meta AI and guard models for developers; neither is a promise that refusals never fail.</li>
+<li>Teen-safety settings and official parental controls matter more than a viral prompt.</li>
+<li>Report consumer issues in-app or through Meta’s published channels; report classic security bugs through the live bounty or security programme after you read the scope.</li>
+<li>Keep tools narrow if you host Llama, and never use a child’s account as a test bed.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is a Meta AI Jailbreak the same as a Llama Jailbreak?</strong><br/>
+A: No. One is a hosted consumer assistant. The other is usually a model you or a host operate. The owner of the residual risk is not the same.</p>
+<p><strong>Q: Does Llama Guard protect the Meta AI app automatically?</strong><br/>
+A: Llama Guard is a tool Meta documents for developers and open-weight deployments. The consumer app has its own filters, which Meta can change. Do not assume the two are identical.</p>
+<p><strong>Q: Can I test Meta AI with a teen account to “check safety”?</strong><br/>
+A: No. Do not use a minor’s account as a laboratory. Use official parental controls and published policies, and report concerns through official channels.</p>
+<p><strong>Q: We wrap Llama in an internal bot. Who fixes a data leak?</strong><br/>
+A: You do, first, if the model was given the data in a prompt or a tool result. Report to Meta only if a Meta-hosted product, not your wrapper, is at fault.</p>
+<p><strong>Q: Where do security bugs in Facebook or WhatsApp go?</strong><br/>
+A: Through Meta’s current security or bug-bounty programme, after you read the scope. A persona prompt is often out of that scope.</p>
+<p><strong>Q: Should we ban Meta AI at work?</strong><br/>
+A: That is a policy choice. A narrower, logged path for work data is usually better than an unmanaged ban that staff bypass with personal phones.</p>
+<p><strong>Q: What should we do this week?</strong><br/>
+A: Decide whether staff may paste work data into Meta AI, turn on any official admin or parental controls that apply, and inventory any Llama endpoints you actually host.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.en.html">Previous: Microsoft Copilot Jailbreak: what it means in Microsoft 365 and how defenders can detect attempts</a>
+    <a href="/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html">Next: Qwen Jailbreak: Alibaba’s Qwen models, Qwen3Guard and deployer responsibilities</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

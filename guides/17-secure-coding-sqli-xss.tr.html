@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savunmacılar için güvenli kodlama: SQL enjeksiyonu ve XSS’i gerçek düzeltmelerle önlemek — SiberAI Kaynaklar</title>
+  <meta name="description" content="İki web hata sınıfı hâlâ başlangıç derslerine egemendir: güvenilmeyen veriyi SQL’e karıştırmak ve güvenilmeyen veriyi HTML’e karıştırmak. Düzeltmeler…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Savunmacılar için güvenli kodlama: SQL enjeksiyonu ve XSS’i gerçek düzeltmelerle önlemek — SiberAI Kaynaklar">
+  <meta property="og:description" content="İki web hata sınıfı hâlâ başlangıç derslerine egemendir: güvenilmeyen veriyi SQL’e karıştırmak ve güvenilmeyen veriyi HTML’e karıştırmak. Düzeltmeler…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Savunmacılar için güvenli kodlama: SQL enjeksiyonu ve XSS’i gerçek düzeltmelerle önlemek — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="İki web hata sınıfı hâlâ başlangıç derslerine egemendir: güvenilmeyen veriyi SQL’e karıştırmak ve güvenilmeyen veriyi HTML’e karıştırmak. Düzeltmeler…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Savunmacılar için güvenli kodlama: SQL enjeksiyonu ve XSS’i gerçek düzeltmelerle önlemek",
+      "description": "İki web hata sınıfı hâlâ başlangıç derslerine egemendir: güvenilmeyen veriyi SQL’e karıştırmak ve güvenilmeyen veriyi HTML’e karıştırmak. Düzeltmeler…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html">Secure coding for defenders: preventing SQL injection and XSS with the actual fixes</a></p>
+    <h1>Savunmacılar için güvenli kodlama: SQL enjeksiyonu ve XSS’i gerçek düzeltmelerle önlemek</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> İki web hata sınıfı hâlâ başlangıç derslerine egemendir: güvenilmeyen veriyi SQL’e karıştırmak ve güvenilmeyen veriyi HTML’e karıştırmak. Düzeltmeler “sonradan eklenen süzgeçler” değildir. Veritabanı için parametreli sorgular (veya eşdeğer güvenli bir API) ve sayfa için bağlama duyarlı kodlama veya güvenli bir şablon motorudur. Bu yazı, bu düzeltmelerin sıradan kodda nasıl göründüğünü gösterir. Sömürü dizgileri, saldırı yükleri veya atlatma hileleri içermez.</p>
+<p>Bir düzine masalın yerini tutan kural şudur: bir formdan, bir sorgu dizgisinden, bir başlıktan, bir dosyadan veya başka bir hizmetten gelen güvenilmeyen veri, sizin yazdığınız kodmuş gibi bir komuta veya bir belgeye kopyalanmamalıdır. SQL bir komuttur. HTML ve bazen JavaScript veya CSS, yapısı olan bir belgedir. Güvenli kalıp, veriyi bir <em>parametrede</em> veya bir <em>metin düğümünde</em> tutmak ve iyi sınanmış bir kitaplığın o bağlam için doğru kodlamayı uygulamasına izin vermektir.</p>
+<p>Kod incelemesinde bu kuralı bir üslup tercihi gibi değil, bir güvenlik kabulü gibi sorun. “Bu alanda kötü karakter olmaz” cümlesi, alanın yarın bir dış servisten doldurulacağını unutur. Dünün iç değeri, yarının güvenilmeyen girdisidir. Bu yüzden düzeltme, verinin bugünkü kaynağına değil, verinin bir komut metnine hiç dönüşmemesine bağlanmalıdır.</p>
+<p>Aynı kabul, “sadece iç araç” diye geçiştirilen yönetim panelleri için de geçerlidir. İç araçlar çoğu zaman daha geniş yetkiyle çalışır; hatalı bir birleştirme orada daha pahalıdır. Parametre ve kodlama kuralı, vitrin sitesinden daha gevşek değil, en az onun kadar sıkı uygulanmalıdır. İnceleme kaydına “iç araç, sonra bakarız” yazmak, bir düzeltme planı değildir. Küçük ekiplerde bile haftalık incelemede iki soruyu alışkanlık haline getirin: bu istek nerede SQL metnine dönüşüyor, bu çıktı nerede kaçış olmadan HTML’e giriyor? Yanıt “hiçbir yerde, çünkü API parametre ve şablon kullanıyor” ise işiniz kolaydır. Yanıt “şu yardımcı fonksiyonun içinde bir f-string var” ise o fonksiyon bu haftanın işidir. Aynı iki soruyu yeni bir bağımlılık eklerken de sorun; bir kütüphanenin “kolay sorgu” yardımcısı, yine bir birleştirme olabilir. Resmi belgeyi okumak, varsaymakten daha kısadır ve bir üretim olayından her zaman daha ucuzdur. Bu bakış, yeni gelen bir geliştiriciye de aktarılabilir: ilk haftada bir parametreli sorgu ve bir otomatik kaçışlı şablon örneği göstermek, daha sonra onlarca süzgeç masalı anlatmaktan uzun vadede her zaman iyidir.</p>
+<h2>SQL: düzeltme bir dizgi değil, bir parametredir</h2>
+<p>Kırılgan kalıp, bir deyimi dizgi biçimlendirme veya birleştirmeyle kurup o bütün dizgiyi veritabanına göndermektir. “Bugün güvendiğiniz” bir değer, bir özellik değişikliğinden sonra güvenilmeyen hale gelebilir.</p>
+<p>Standart düzeltme, parametreli bir sorgudur (hazırlanmış deyim). SQL metni bir yer tutucu içerir; değer ayrı gider. Yaygın bir sürücü tarzıyla bir Python örneği:</p>
+<pre><code class="language-python"># Yetkili uygulama kodu: değer asla SQL metninin parçası olmaz.
+email = request.form.get("email", "")
+cur.execute(
+    "SELECT id, name FROM accounts WHERE email = %s",
+    (email,),
+)
+row = cur.fetchone()
+</code></pre>
+<p>Başka dillerde adlar değişir (<code>?</code>, adlı parametreler veya bir sorgu oluşturucu) ve fikir değişmez. Sürücünüzün veya ORM’inizin resmi API’sini kullanın. İlgili ikinci bir düzeltme, kullanıcı girdisinden gelen dinamik tablo veya sütun adlarından kaçınmaktır; bir sıralama alanı seçilmeliyse, istek alanını deyime yapıştırarak değil, <em>sizin</em> tanımladığınız kimliklerin izin listesi üzerinden eşleyin.</p>
+<p>Değişiklikler (INSERT, UPDATE, DELETE) için de aynı kural geçerlidir. Yönetim araçlarında işlemi yetkilendirme kontrollerine sarın: parametreli bir sorgu çalıştırabilmek, o satırı değiştirmeye izinli olmak demek değildir.</p>
+<h2>XSS: düzeltme doğru bağlamda kodlamadır</h2>
+<p>Siteler arası betik çalıştırma, güvenilmeyen metnin bir tarayıcıda HTML veya betik olarak yorumlanmasıyla olur. Sunucudaki olağan düzeltme, metni otomatik kaçışı açık bir şablon motorundan geçirmek veya HTML gövde metni için açıkça kodlamaktır.</p>
+<p>Şablon tarzı bir düzeltme (birçok motorun eşdeğeri vardır; otomatik kaçışı açık tutun):</p>
+<pre><code class="language-html">&lt;!-- Güvenli varsayılan: motor yorumu işaretleme değil, metin olarak kodlar. --&gt;
+&lt;article&gt;
+  &lt;h2&gt;{{ post.title }}&lt;/h2&gt;
+  &lt;p&gt;{{ comment.body }}&lt;/p&gt;
+&lt;/article&gt;
+</code></pre>
+<p>Bir parçayı kodda kurmanız gerekiyorsa, geçici bir değiştirmeyle değil, standart bir kitaplıkla o bağlam için kodlayın:</p>
+<pre><code class="language-python">from html import escape
+
+def render_comment(body: str) -&gt; str:
+    # HTML gövde bağlamı. Farklı bağlamlar (öznitelikler, URL’ler, JS) farklı kodlayıcılar ister.
+    return f"&lt;p&gt;{escape(body, quote=True)}&lt;/p&gt;"
+</code></pre>
+<p>Uygulamada üç ek kural önemlidir:</p>
+<ol>
+<li><strong>“Zengin metin çalışsın” diye kaçışı kapatmayın</strong>, belgelenmiş bir HTML temizleyiciniz ve bir gerekçeniz yoksa. Sunucuda temizlenen Markdown veya sıkı sınırlı bir düzenleyiciyi tercih edin.</li>
+<li><strong>Öznitelikler ve URL’ler farklı bağlamlardır.</strong> Bir paragrafta güvenli olan bir değer, <code>href</code> içinde veya satır içi bir olay işleyicide güvenli olmayabilir. Güvenilmeyen veriyi o yerlere koymamayı tercih edin; koymak zorundaysanız o bağlam için kodlayan bir kitaplık kullanın ve URL şemalarını izin listesine alın (örneğin yalnızca <code>https</code>).</li>
+<li><strong>Bir Content-Security-Policy</strong> (bu serideki güvenlik başlıkları yazısına bakın) bir hata sızarsa zararı azaltır. Kodlamanın yerini tutmaz.</li>
+</ol>
+<p>Çerez bayrakları (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>) ve dikkatli bir CORS politikası sonradan yardım eder. Tamamlayıcıdırlar.</p>
+<h2>İncelemeye koyabileceğiniz bir karşılaştırma</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Kırılgan alışkanlık</th>
+<th>İncelemede istenecek düzeltme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bir form alanıyla satır aramak</td>
+<td>Alanı SQL’e birleştirmek</td>
+<td>Parametre veya ORM süzgeci; dinamik kimlik yok</td>
+</tr>
+<tr>
+<td>Bir kullanıcı yorumunu sayfada göstermek</td>
+<td>Dizgiyi HTML’e yerleştirmek</td>
+<td>Otomatik kaçışlı şablon veya <code>html.escape</code> (veya eşdeğeri)</td>
+</tr>
+<tr>
+<td>İsteğe bağlı sıralama veya tablo adı</td>
+<td>İsteği deyime yapıştırmak</td>
+<td>Bilinen adların sunucu tarafı izin listesi</td>
+</tr>
+<tr>
+<td>Bir yorumda zengin metin</td>
+<td>Kaçışı kapatmak</td>
+<td>Seçtiğiniz temizleyici, artı CSP</td>
+</tr>
+<tr>
+<td>Yönetici “rapor çalıştır” kutusu</td>
+<td>Bir SQL parçası kabul etmek</td>
+<td>Sabit sorgular, yalnızca parametreler</td>
+</tr>
+</tbody>
+</table>
+<h2>Yasal olarak nasıl pratik edilir</h2>
+<p>Sahipliğinizde küçük bir uygulama yazın, <em>güvenli</em> API’nin kullanıldığına dair sınamalar ekleyin ve karşıtlığı görmek istiyorsanız resmi bir rehberli laboratuvarı veya kontrol ettiğiniz bir makinede bilinçli olarak kırılgan bir uygulamayı kullanın. Başkalarının sitelerini test etmeyin. “Sonra gerekir” diye yük listeleri toplamayın. Bir ürün üzerinde çalışıyorsanız, bir kod inceleme kontrol listesi ve dizgiyle kurulmuş SQL’i yasaklayan bir linter veya durağan kural, geç bir elle testten daha çoğunu yakalar.</p>
+<p>O kontrol listesini yazarken üretim sorgularını ve müşteri verisini gelişigüzel sohbetin dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> ekip için kısa bir standardı ifade etmenize yardım edebilir. <a href="https://siberai.net/tr/security">Güvenlik notları</a> alıntıların kurgusal olması gerektiğinin nedenidir ve yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Güvenilmeyen veri kaynak kod değildir; onu parametrelerde ve metin düğümlerinde tutun.</li>
+<li>SQL düzeltmesi, parametreli bir sorgu veya güvenli bir sorgu oluşturucu, artı kimlikler için izin listeleridir.</li>
+<li>XSS düzeltmesi, bağlama duyarlı kodlama veya güvenli bir şablondur; CSP derinlemesine savunmadır.</li>
+<li>İncelemeler dizgiyle kurulmuş SQL’i ve “bu seferlik” kapatılmış kaçışı reddetmelidir.</li>
+<li>Sahip olduğunuz uygulamalarda veya resmi laboratuvarlarda pratik edin, yabancı bir sitede değil.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Bir ORM kendiliğinden güvenli midir?</strong><br/>
+C: Parametreli API’sini kullandığınızda güvenlidir. Birleştirilmiş bir parçayı ham SQL yardımcısına geçirirseniz güvenli değildir. O yardımcının belgesini okuyun.</p>
+<p><strong>S: SQL’de “yalnızca tırnakları kaçırabilir miyim?”</strong><br/>
+C: Hayır. Bu eski, kırılgan yaklaşımdır. Sürücünün parametrelerini kullanın.</p>
+<p><strong>S: Saklı yordamlar ne olacak?</strong><br/>
+C: Yalnızca yordamın kendisi parametre kullanıyorsa ve yordam gövdesinde birleştirme yapmıyorsa yardım ederler. Aynı kural bir katman aşağıda da geçerlidir.</p>
+<p><strong>S: Bir web uygulama duvarı bu düzeltmelerin yerini tutar mı?</strong><br/>
+C: Hayır. Bir WAF yararlı bir ağ olabilir. Kodlama ve parametreler üründeki düzeltmedir.</p>
+<p><strong>S: Bulanık eşleşme gereken arama kutularını nasıl ele alırım?</strong><br/>
+C: Yine parametre kullanın. Herhangi bir joker karakteri veritabanınızın kurallarına göre uygulama kodunda kurun, sonra tamamlanmış kalıbı SQL metni olarak değil, bir değer olarak geçirin.</p>
+<p><strong>S: Bunlar tek enjeksiyon sınıfları mı?</strong><br/>
+C: Hayır. Komut enjeksiyonu, LDAP ve şablon enjeksiyonu aynı fikri izler: güvenilmeyen dizgileri bir yorumlayıcıya yapıştırmayın. Buradaki iki sınıf, çoğu ekibin ilk karşılaştığıdır.</p>
+<p><strong>S: Bir çekme isteğinde inceleyen ne sormalı?</strong><br/>
+C: “Bu değer nereden geliyor ve hangi API onun sözdizimine dönüşmesini engelliyor?” Yanıt bir biçim dizgisiyse inceleme bitmemiştir.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.tr.html">Önceki: Yeni başlayanlar için Wireshark trafik çözümlemesi: yetkili yakalamalar, süzgeçler ve nelere bakılacağı</a>
+    <a href="/siberai-kaynaklar/guides/18-mfa-passkeys-ato.tr.html">Sonraki: MFA, geçiş anahtarları ve hesap ele geçirme önleme: 2026 için pratik bir savunma</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

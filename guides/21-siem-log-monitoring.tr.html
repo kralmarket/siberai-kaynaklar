@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIEM ve günlük izleme temelleri: ne toplanır, ne sorgulanır ve boğulmamak — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir SIEM (güvenlik bilgisi ve olay yönetimi) sistemi, farklı sistemlerden gelen günlüklerin ve uyarıların saklanabildiği, aranabildiği ve bazen…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SIEM ve günlük izleme temelleri: ne toplanır, ne sorgulanır ve boğulmamak — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir SIEM (güvenlik bilgisi ve olay yönetimi) sistemi, farklı sistemlerden gelen günlüklerin ve uyarıların saklanabildiği, aranabildiği ve bazen…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SIEM ve günlük izleme temelleri: ne toplanır, ne sorgulanır ve boğulmamak — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir SIEM (güvenlik bilgisi ve olay yönetimi) sistemi, farklı sistemlerden gelen günlüklerin ve uyarıların saklanabildiği, aranabildiği ve bazen…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "SIEM ve günlük izleme temelleri: ne toplanır, ne sorgulanır ve boğulmamak",
+      "description": "Bir SIEM (güvenlik bilgisi ve olay yönetimi) sistemi, farklı sistemlerden gelen günlüklerin ve uyarıların saklanabildiği, aranabildiği ve bazen…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html">SIEM and log monitoring basics: what to collect, what to query, and how not to drown</a></p>
+    <h1>SIEM ve günlük izleme temelleri: ne toplanır, ne sorgulanır ve boğulmamak</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir SIEM (güvenlik bilgisi ve olay yönetimi) sistemi, farklı sistemlerden gelen günlüklerin ve uyarıların saklanabildiği, aranabildiği ve bazen ilişkilendirilebildiği bir yerdir. Sihir değildir ve kimse onun yanıtlaması gereken bir soruyu adlandıramıyorsa işe yaramaz. Bu rehber mütevazı bir boru hattını ele alır: hangi günlükler önemlidir, nasıl güvenilir tutulur, bir başlangıç soru kümesi ve kimsenin okumadığı bir uyarı yığınından nasıl kaçınılır. Yalnızca izlemeye yetkili olduğunuz sistemlerde çalışın. Bu, başkalarının ağlarını gizlice izlemenin rehberi değildir.</p>
+<p>Bir ürünle değil, sorularla başlayın. Şu cümleyi bitirdikten sonra bir SIEM satın alın veya kurun: “Çalınmış bir parola, kamuya açık bir kova veya ayrıcalıklı bir grup değişikliğini araştırmamız gerekseydi hangi kayıtlara ihtiyacımız olurdu ve ne kadar eski olabilirlerdi?” Bunu yanıtlayamıyorsanız yeni bir konsol size yalnızca daha pahalı bir şaşkınlık yeri verir.</p>
+<p>Neredeyse her küçük ortamda üç iş görünür:</p>
+<ul>
+<li>Bir olay veya bir denetim sorusundan sonra <strong>ne olduğunu kanıtlamak</strong>.</li>
+<li>Harekete geçecek kadar erken, <strong>küçük bir yüksek değerli değişiklik sınıfını fark etmek</strong> (ayrıcalıklı erişim, kamuya açık teşhir, <em>sizin sistemlerinizde</em> başarısız yönetici oturum açma patlamaları).</li>
+<li>Kayıtları hâlâ okunabilecek kadar uzun ve korunmuş <strong>tutmak</strong>.</li>
+</ul>
+<p>Bir elektronik tablo ve bir satıcının resmi günlük dışa aktarımı ilk SIEM olabilir. Saklaması ve sahibi olmayan ünlü bir platform değildir.</p>
+<p>Ürün seçimi çoğu ekibi gereğinden erken yorar. Önce soruları ve saklama süresini yazın, sonra “bu sorguyu resmi dışa aktarımda çalıştırabiliyor muyuz?” diye sorun. Çalıştırabiliyorsanız ilk çeyrekte pahalı bir platform şart değildir. Çalıştıramıyorsanız sorun konsolun renginde değil, kaynağın kapalı olmasında veya kimsenin bakmamasındadır. Bu ayrımı yazılı tutmak, gereksiz bir satın almayı durdurabilir ve gerçek bir boşluğu da gizlemez. Aynı dürüstlük, yıllık yenilemede de işe yarar: on sorgudan kaçı bu yıl gerçekten kullanıldı?</p>
+<p>Küçük bir ekipte bu soruyu her çeyrekte bir sorun. Kullanılmayan bir kuralı kapatmak, yeni bir kural eklemek kadar bir iyileştirmedir ve konsolu canlı tutar. On kişiye “her uyarıya bakın” demek, kimsenin bakmamasını organize etmektir. Bir sahip, bir takvim, on soru — çoğu zaman yeterli bir başlangıçtır ve bir sonraki adımı da ölçülebilir kılar. Bu ölçüyü yazmazsanız bir yıl sonra yalnızca faturayı hatırlarsınız. Faturayı hatırlamak bir izleme programı değildir. Çeyreğin sonunda on sorgunun hangilerinin çalıştırıldığını, hangilerinin gürültü çıkardığını ve hangilerinin hiç açılmadığını bir tabloya yazın. Bu tablo, bir sonraki satın alma tartışmasında slayt kadar yer tutar ve çok daha dürüsttür; çünkü konsolda gerçekten ne olduğunu gösterir, broşürde ne vaat edildiğini değil. Aynı tabloyu yeni gelen birine de gösterin ki alışkanlık kişiye bağlı kalmasın.</p>
+<h2>İlk olarak ne toplanır</h2>
+<p>Daha az, ama iyi toplayın:</p>
+<ol>
+<li><strong>Kimlik ve erişim.</strong> Oturum açma başarı ve başarısızlığı, MFA kaydı veya kaydın silinmesi, ayrıcalıklı grup veya rol değişiklikleri ve işlettiğiniz bulut veya dizindeki yönetici API çağrıları.</li>
+<li><strong>Kontrol düzlemi ve depolama değişiklikleri.</strong> Kim bir nesneyi kamuya açık yaptı, kim geniş bir politika bağladı, kim günlüklemeyi kapattı. Bu, serinin önceki bulut ve Active Directory yazılarıyla örtüşür.</li>
+<li><strong>Para veya kişisel veri işleyen hizmetler için kritik uygulama ve web sunucusu günlükleri</strong> — bir saklama ve erişim politikasıyla, çünkü bu günlükler çoğu zaman kendileri kişisel veri içerir.</li>
+<li><strong>Zaten elinizde olan uç nokta veya sunucu güvenlik günlükleri</strong> (seçtiğiniz resmi satıcı aracıları), kayıtdışı betiklerden oluşan bir hayvanat bahçesi değil.</li>
+</ol>
+<p>Ağ akış kayıtları sonra gelebilir. Tam paket yakalama günlük bir SIEM’e ait değildir; Wireshark yazısı izlerin neden bir samanlık değil, bir mikroskop olduğunu zaten açıkladı.</p>
+<h2>Boru hattını güvenilir kılın</h2>
+<ul>
+<li>Zaman eşlenmiş olmalıdır (NTP veya platform eşdeğeri). Yanlış saati olan bir günlük kanıt değil, bir tartışmadır.</li>
+<li>Depo, kaynaktan daha zor düzenlenmelidir. Bir etki alanı yöneticisi ikisini de sessizce temizleyebiliyorsa kaydınız yok demektir.</li>
+<li>SIEM’e erişim ayrıcalıklıdır. MFA, kısa bir izleyici listesi ve özellikle kişisel bilgi içeren veriler için kimin neyi sorguladığının bir günlüğü.</li>
+<li>Bir saklama değişikliğinden sonra bir geri yüklemeyi veya yeniden sorguyu sınayın. “90 gün tuttuğumuzu sanıyorduk” acı bir cümledir.</li>
+</ul>
+<h2>Bir imza paketi değil, bir başlangıç soru kümesi</h2>
+<p>Bu ay çalıştırabileceğiniz on sorguyu önce sıradan dille, sonra ürünün dilinde yazın:</p>
+<ul>
+<li>Geçen hafta kim ayrıcalıklı bir gruba katıldı veya bir yönetici rolü aldı?</li>
+<li>Sahipliğinizdeki sistemlerde, seçtiğiniz bir eşiğin üzerinde hangi kimlikler yönetici oturum açmada başarısız oldu?</li>
+<li>Kim bir depolama politikasını kamuya açık yaptı veya bir kamuya açık erişim engelini kapattı?</li>
+<li>Ayrıcalıklı kullanıcılar için hangi MFA kaydı silmeleri veya kurtarma kodu kullanımları oldu?</li>
+<li>Hangi yeni API veya erişim anahtarları oluşturuldu?</li>
+</ul>
+<p>Eşikleri kendi taban çizginizle ayarlayın. Dönem başındaki bir üniversite laboratuvarı, gece üç kişilik bir şirket gibi durmaz. Anlamadığınız kamuya açık bir “tehdit paketi” içe aktarmayın; gürültülü kurallar insanları konsolu yok saymaya alıştırır.</p>
+<h2>İlk adımlar için bir karşılaştırma</h2>
+<table>
+<thead>
+<tr>
+<th>Yaklaşım</th>
+<th>Ne zaman yeter</th>
+<th>Ne zaman başarısız olur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yalnızca yerel günlükler, yedi günlük varsayılan</td>
+<td>Aynı öğleden sonra fark ettiğiniz bir yazım hatası</td>
+<td>Gelecek ay keşfedilen bir olay</td>
+</tr>
+<tr>
+<td>Kontrol ettiğiniz bir kovaya resmi günlük dışa aktarımı</td>
+<td>Yukarıdaki soruları zaten sorgulayabiliyorsunuz</td>
+<td>Bakmakla görevli kimse yok veya kova dünyaya açık</td>
+</tr>
+<tr>
+<td>On yazılı sorusu ve nöbetçi bir sahibi olan bir SIEM</td>
+<td>Çoğu küçük ve orta program</td>
+<td>Kimsenin açıklayamadığı kurallar, günde 4.000 uyarı</td>
+</tr>
+<tr>
+<td>Envantersiz “yapay zeka bize söyler”</td>
+<td>Bir gösteri</td>
+<td>Neyin toplandığını veya kimin gördüğünü söyleyemezsiniz</td>
+</tr>
+</tbody>
+</table>
+<p>Bu on soruyu belgelerken ham günlükleri ve kişisel kimlikleri gelişigüzel sohbetin dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> listeyi kısa bir izleme standardına çevirmenize yardım edebilir. <a href="https://siberai.net/tr/security">Güvenlik notları</a> günlük alıntılarının sızabileceği için vardır ve yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<p>Aynı soruların haftalık on beş dakikalık bir incelemesi, çeyreklik bir panikten iyidir. İncelemeyi kimin yaptığını ve bir maddenin gerçek bir bulgu mu yoksa gürültülü bir kural mı olduğunu yazın. O küçük kayıt, bir SIEM’in dürüst kalmasının ve tam bir değişim yerine bir sonraki artımlı iyileştirmeyi gerekçelendirmenizin yoludur.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Sorular ve saklama, ürün logosundan önce gelir.</li>
+<li>Önce kimlik, kontrol düzlemi ve birkaç kritik uygulama günlüğünü toplayın ve depoyu koruyun.</li>
+<li>Zamanı eşleyin, erişimi kısıtlayın ve geçen ayı hâlâ sorgulayabildiğinizi sınayın.</li>
+<li>Sahibli on sorgu, açıklanmayan bin kuralı yener.</li>
+<li>Yalnızca izlemeye yetkili olduğunuz sistemleri izleyin.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: “Uyumlu” olmak için bir SIEM gerekir mi?</strong><br/>
+C: Bazı standartlar merkezî, korunan günlükler ve bir inceleme alışkanlığı ister. Hepsi belirli bir markayı gerektirmez. Denetçinize hangi kanıtı istediklerini sorun, sonra bunu üretebilecek en küçük sistemi tasarlayın.</p>
+<p><strong>S: Günlükleri ne kadar süre tutmalıyız?</strong><br/>
+C: Olay ve hukuk sorularınız için yeterince uzun, gizlilik politikanızın izin verdiğinden daha uzun değil. Birçok ekip ayrıntılı günlükler için 30–90 gün, daha ince bir denetim izi için daha uzun süreyle başlar. Sayıyı yazın.</p>
+<p><strong>S: Her şeyi gönderip sonra süzebilir miyiz?</strong><br/>
+C: Faturaların ve gizlilik sorunlarının nasıl büyüdüğü budur. Yüksek değerli kaynaklarla başlayın, sonra ekleyin.</p>
+<p><strong>S: Ev laboratuvarları ne olacak?</strong><br/>
+C: Sorguları öğrenmek için yerel bir olay günlüğü ve küçük bir arama aracı yeterlidir. Bir üretim SIEM’ini sahip olmadığınız bir ağa yöneltmeyin ve “pratik olsun diye” başkalarının verisini içe aktarmayın.</p>
+<p><strong>S: Uyarılar ve kayıtlar aynı şey midir?</strong><br/>
+C: Bir uyarı, ancak bir kişi veya iyi sınanmış bir kural onun bir insana değeceğine karar verdiğinde bir kayıt olmalıdır. Aksi halde kuyruk ölür.</p>
+<p><strong>S: Bu, uç nokta tespitinin yerini tutar mı?</strong><br/>
+C: Hayır. Ana makine araçları ve bir SIEM farklı soruları yanıtlar. Bir kişinin hikâyeyi birleştirebilmesi için zaman damgalarını ve kimlik adlarını paylaşmalıdırlar.</p>
+<p><strong>S: Bu ay nereden başlarız?</strong><br/>
+C: Resmi yönetici ve oturum açma günlüklerini açın, onları yalnızca iki kişinin silebileceği bir depoya gönderin ve ayrıcalıklı grup sorgusunu haftada bir çalıştırın.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/20-threat-modeling-stride.tr.html">Önceki: STRIDE ile tehdit modelleme: ekiplerin gerçekten bitirdiği hafif bir yöntem</a>
+    <a href="/siberai-kaynaklar/guides/22-mobile-security-masvs.tr.html">Sonraki: OWASP MASVS ile mobil uygulama güvenliği testi: yasal, savunmacı bir yol</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

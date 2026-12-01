@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yetkili web testi için Burp Suite temelleri: dikkatli bir ilk hafta — SiberAI Kaynaklar</title>
+  <meta name="description" content="Burp Suite, bir tarayıcı ile bir web uygulaması arasındaki HTTP(S)’i incelemek için popüler bir dinleme vekili ve araç setidir. Yazılı izinle, test etmeye…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Yetkili web testi için Burp Suite temelleri: dikkatli bir ilk hafta — SiberAI Kaynaklar">
+  <meta property="og:description" content="Burp Suite, bir tarayıcı ile bir web uygulaması arasındaki HTTP(S)’i incelemek için popüler bir dinleme vekili ve araç setidir. Yazılı izinle, test etmeye…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Yetkili web testi için Burp Suite temelleri: dikkatli bir ilk hafta — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Burp Suite, bir tarayıcı ile bir web uygulaması arasındaki HTTP(S)’i incelemek için popüler bir dinleme vekili ve araç setidir. Yazılı izinle, test etmeye…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Yetkili web testi için Burp Suite temelleri: dikkatli bir ilk hafta",
+      "description": "Burp Suite, bir tarayıcı ile bir web uygulaması arasındaki HTTP(S)’i incelemek için popüler bir dinleme vekili ve araç setidir. Yazılı izinle, test etmeye…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/23-burp-suite-authorized.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html">Burp Suite basics for authorized web testing: a careful first week</a></p>
+    <h1>Yetkili web testi için Burp Suite temelleri: dikkatli bir ilk hafta</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Burp Suite, bir tarayıcı ile bir web uygulaması arasındaki HTTP(S)’i incelemek için popüler bir dinleme vekili ve araç setidir. Yazılı izinle, test etmeye izinli olduğunuz bir hedefte, bir istemcinin gerçekten ne gönderdiğini, sunucunun ne döndürdüğünü ve bariz kontrol boşluklarının görünüp görünmediğini görmenize yardım eder. İzinsiz kullanıldığında yetkisiz erişim ve trafik dinlemesidir. Bu rehber yasal tarafta kalır: bir laboratuvara kurun, teste ayırdığınız bir tarayıcıyı yapılandırın ve küçük bir özellik kümesini sorumlu kullanın. Sömürü yükleri, herkesi tara tarifi veya atlatma koleksiyonları içermez.</p>
+<p>İlk ayar izindir. Aracı açmadan önce yazılı bir hedefiniz ve kapsamınız olsun: kurduğunuz bir laboratuvar, ekibinizin sahip olduğu bir önizleme sitesi, resmi bir eğitim alanı veya kurallarını okuduğunuz bir program. O kapsamın içinde kalın. Bir bankaya, bir komşuya veya bir üretim sitesine “yalnızca bakmak için” dinleme vekili yöneltmeyin. Anlaşmadıkları sistemlere otomatik taramalar çalıştırmayın; gürültülü olabilirler ve kırılgan sistemlerde zararlı olabilirler.</p>
+<p>Ayrılmış bir tarayıcı profili, test hesapları ve kişisel posta oturumunuzu da tutmayan bir makine kullanın. Yakalanan istekleri günlük gibi görün: jeton ve kişisel veri içerebilirler.</p>
+<p>İzin belgesini laboratuvar defterinin ilk satırına yazın: kim izin verdi, hangi konaklar kapsamda, hangi hesaplar kullanılacak, tarama var mı yok mu. Bu dört alan boşsa aracı açmayın. Aynı deftere oturumun bitişini ve yakalamaların silineceği tarihi de ekleyin. Vekil geçmişi, “geçici” diye masaüstünde bırakılan bir dosya olmamalıdır; çünkü çoğu zaman bir oturum çerezi taşır. Bu alışkanlık, aracı ilk kez açan biri için sıkıcı görünebilir; bir olay veya bir şikayet sonrası aynı soruları yanıtlarken sıkıcı olmaktan çıkar. Defteri paylaşılabilir, erişim denetimli bir yerde tutun, kişisel bir sohbet kanalında değil.</p>
+<p>Küçük bir ekipte bu defter, kapsam değişince güncellenen tek bir sayfa olabilir. Yeni bir konak eklenirse tarihi ve onaylayanı yazın; bir konak çıkarsa vekil kapsamından da çıkarın. Araç, kâğıttan daha iyi hatırlamaz. Haftalık kısa bir bakış, yanlışlıkla kapsam dışına düşen bir isteği erken yakalar ve açıklaması zor bir trafik sapmasını önler. Bu bakışı kimin yaptığını da yazın ki alışkanlık kişiye bağlı kalmasın ve izin belgesi ile araç ayarı zamanla ayrılmasın. Ayrıldıklarında kapsam dışına düşen bir istek, haftalık bakışta değil bir şikayette ortaya çıkar ve açıklaması çok daha zordur. Bu yüzden defter ile vekil ayarını aynı gün güncellemek, aracı ilk açmak kadar temel bir adımdır. Yeni bir testçi geldiğinde ona önce defteri, sonra düğmeleri gösterin; sıra bozulursa izin de bozulur. Aynı girişi bir çeyrek sonra yeniden okumak, o sırada neyin kapsamda olduğunu hatırlatır ve sonradan çıkan gereksiz bir kapsam tartışmasını da küçük bir ekip içinde çoğu zaman belirgin biçimde kısaltır.</p>
+<h2>Araç aslında ne işe yarar</h2>
+<p>Özünde bir dinleme vekili, tarayıcınız ile sunucu arasına oturur ki <em>siz</em> ne olduğunu görebilesiniz ve angajman izin verdiğinde, zaten yaptığınız bir isteği dikkatle yineleyebilesiniz. Yüksek düzeyde anlatılan tipik başlangıç özellikleri:</p>
+<ul>
+<li><strong>Vekil ve HTTP geçmişi.</strong> Test tarayıcınızdan gelen isteklerin bir zaman çizelgesi. Kendi uygulamanızın kullandığı bir formun veya API’nin gerçek şeklini böyle öğrenirsiniz.</li>
+<li><strong>Repeater tarzı elle yeniden gönderme.</strong> Zaten yakaladığınız bir isteği, sunucunun girdiyi nasıl doğruladığını anlamak için küçük, yetkili bir değişiklikle gönderin. Bu, kapsam içindeki sistemler ve test verisi içindir.</li>
+<li><strong>Kapsam ve hedef sınırları.</strong> Araca hangi konakların işin içinde olduğunu söyleyin ki yanlışlıkla dolaşmayın.</li>
+<li><strong>Laboratuvarınızda TLS.</strong> <em>Kendi</em> laboratuvar sunucunuza giden HTTPS’i görmek için resmi belgeyi izleyerek test tarayıcısına <em>yerel</em> bir sertifika kurarsınız. O sertifika yalnızca test profiline aittir — meslektaşların kişisel aygıtlarına asla ve başkalarının trafiğini incelemenin bir yolu olarak asla.</li>
+</ul>
+<p>Bazı sürümlerde tarayıcı ve saldırı modülleri vardır. Onlar da izin, hız ve kapsama bağlıdır. Yeşil bir “başlat” düğmesi yasal bir argüman değildir.</p>
+<h2>İlk hafta laboratuvar sırası</h2>
+<ol>
+<li>Kontrol ettiğiniz bir makinede, satıcıdan resmi Community (veya lisanslı) yapıyı kurun. Rastgele bloglardan benzeyen kurulumları indirmeyin.</li>
+<li>Vekili yalnızca kullanan bir tarayıcı profili oluşturun. Sahip olduğunuz bir siteyle, istekleri geçmişte görebildiğinizi doğrulayın. Bir şey başarısız olursa laboratuvarı düzeltin; “kamuya açık bir siteyi denemeyin.”</li>
+<li>Kapsamı o konağa ayarlayın ve aynı makinedeki yazılım güncellemeleri vekilden akmaya başladıysa onlar dahil diğer her şey için dinlemeyi kapatın.</li>
+<li>Laboratuvar uygulamanızda olağan bir kullanıcı akışını yürüyün: bir test hesabıyla oturum açın, bir form gönderin, çıkış yapın. Geçmişi okuyun. Çerezleri, yönlendirmeleri ve TLS’in kullanılıp kullanılmadığını fark edin.</li>
+<li>İzinle, bir kontrolü doğrulamak için (örneğin bir değişikliğin oturum olmadan reddedildiğini) tek, zaten yakalanmış bir isteği yeniden gönderin. Bu yazının ruhunda yük listeleri icat etmeyin; güvenli kodlama yazısı uygulamada beklememiz gereken <em>düzeltmeleri</em> zaten gösterdi.</li>
+<li>Kısa bir not yazın: neyi test ettiniz, ne beklediniz, ne gördünüz. Yakalamaları bir silme tarihiyle, erişim denetimli bir klasörde saklayın.</li>
+</ol>
+<h2>İşi meslekî tutan alışkanlıklar</h2>
+<table>
+<thead>
+<tr>
+<th>Alışkanlık</th>
+<th>Neden önemlidir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yazılı kapsam ve test hesapları</td>
+<td>Araştırma ile yetkisiz erişim arasındaki sınır</td>
+</tr>
+<tr>
+<td>Ayrılmış tarayıcı profili ve yerel CA yalnızca orada</td>
+<td>Kişisel oturumlarınız bir test vekiline ait değildir</td>
+</tr>
+<tr>
+<td>Önce geçmiş, sonra otomasyon</td>
+<td>Ürettiğiniz her isteği açıklayabilmelisiniz</td>
+</tr>
+<tr>
+<td>HTTPS kurulumu için resmi belgeler</td>
+<td>Kayıtdışı “sertifikaları her zaman yok say” öğüdünden kaçının</td>
+</tr>
+<tr>
+<td>Yakalamaları silmek veya kasaya almak</td>
+<td>Jetonlar izlerde yaşar</td>
+</tr>
+</tbody>
+</table>
+<p>Laboratuvar notunu yazarken oturum çerezlerini ve müşteri kimliklerini gelişigüzel araçların dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> sırayı bir sayfalık bir iç rehbere çevirmenize yardım edebilir. <a href="https://siberai.net/tr/security">Güvenlik notları</a> vekil geçmişinin sızabileceği için vardır ve yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<p>Meslekî bir testçi, <em>yapmamayı</em> seçtiği şeyi de günlükler. Kapsam dışındaki bir konak geçmişte görünürse bunu yazın, araçtan çıkarın ve tarayıcının oraya neden ulaştığını denetleyin (kendi laboratuvar sayfanızdaki üçüncü taraf bir betik yaygın bir nedendir). O not sizi korur ve laboratuvarı iyileştirir. Aynı dürüstlük, bir taramanın kullanışlı olacağı ama kuralların veya hedefin kırılganlığının hayır dediği durumda da geçerlidir: durun, sorun ve kararı kaydedin. Kolaylık, kazara kesintilerin nasıl başladığıdır ve yazılı bir “taramadık”, açıklanmayan bir trafik sıçramasından iyidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Yazılı izin ve ayrılmış bir test profili her dinlemeden önce gelir.</li>
+<li>Resmi yazılım, yerel bir laboratuvar veya kapsam içi bir konak ve sıkı ayarlanmış bir kapsam kullanın.</li>
+<li>Otomasyondan önce geçmişi ve dikkatli elle yeniden göndermeyi öğrenin.</li>
+<li>Yakalamaları duyarlı günlükler kabul edin.</li>
+<li>Neyi test ettiğinizi ve uygulamanın neyi düzeltmesi gerektiğini bildirin; kamuya açık yük paketlerini hobi olarak biriktirmeyin.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Burp’a sahip olmak yasal mıdır?</strong><br/>
+C: Satıcı onu güvenlik testi için satar ve dağıtır. Yasallık, <em>nereye yönelttiğinize</em> bağlıdır. Fark izindir.</p>
+<p><strong>S: Community ile profesyonel sürümler?</strong><br/>
+C: Community, vekili ve elle yeniden göndermeyi öğrenmek için yeterlidir. Ücretli sürümler otomasyon ve iş akışı özellikleri ekler. Hiçbiri bir hedef üzerinde ekstra hak vermez.</p>
+<p><strong>S: İşte üretimde kullanabilir miyim?</strong><br/>
+C: Yalnızca sahibinin kuralları, değişiklik denetimi ve genellikle bir önizleme tercihiyle. Anlaşma olmadan üretim taramaları bir olay kabul edilebilir.</p>
+<p><strong>S: Tarayıcı neden sertifikalardan şikayet ediyor?</strong><br/>
+C: Çünkü bir test vekili ekliyorsunuz. Yalnızca <em>test</em> profili için resmi adımları izleyin. Yapamıyorsanız durun; bankacılık için de kullandığınız bir tarayıcıda sertifika denetimlerini kapatmayın.</p>
+<p><strong>S: Bunun hata ödülü ile ilişkisi nedir?</strong><br/>
+C: Yalnızca program vekil tabanlı teste izin veriyorsa ve yalnızca kapsam içi konaklarda. Bu serideki önceki açıklama yazısı hâlâ geçerlidir: üçüncü taraf verisi yok, yasaksa gürültülü tarama yok.</p>
+<p><strong>S: İlk olarak ne pratik etmeliyim?</strong><br/>
+C: Kendi laboratuvar uygulamanızın oturum açması ve formu, geçmişte, yazılı bir notla. Sonra bir kontrolü doğrulayan bir yetkili yeniden gönderme.</p>
+<p><strong>S: Web savunmacısı olmak için Burp gerekir mi?</strong><br/>
+C: Hayır. Günlükler, başlıklar, güvenli kodlama ve incelemeler zaten uzun bir yol gider. Araç, bir nedeniniz ve bir kapsamınız varken işe yarar, bir kişilik özelliği olarak değil.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/22-mobile-security-masvs.tr.html">Önceki: OWASP MASVS ile mobil uygulama güvenliği testi: yasal, savunmacı bir yol</a>
+    <a href="/siberai-kaynaklar/guides/24-cybersecurity-certs-career.tr.html">Sonraki: 2026’da siber güvenlik kariyeri ve sertifikalar: Security+, CEH, OSCP ve eJPT karşılaştırması</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

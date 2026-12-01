@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MFA, geçiş anahtarları ve hesap ele geçirme önleme: 2026 için pratik bir savunma — SiberAI Kaynaklar</title>
+  <meta name="description" content="Yalnızca bir parola, e-posta, yönetici panelleri veya başka hesapları sıfırlayabilen herhangi bir hesap için artık makul bir kontrol değildir. Çok etkenli…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MFA, geçiş anahtarları ve hesap ele geçirme önleme: 2026 için pratik bir savunma — SiberAI Kaynaklar">
+  <meta property="og:description" content="Yalnızca bir parola, e-posta, yönetici panelleri veya başka hesapları sıfırlayabilen herhangi bir hesap için artık makul bir kontrol değildir. Çok etkenli…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MFA, geçiş anahtarları ve hesap ele geçirme önleme: 2026 için pratik bir savunma — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Yalnızca bir parola, e-posta, yönetici panelleri veya başka hesapları sıfırlayabilen herhangi bir hesap için artık makul bir kontrol değildir. Çok etkenli…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "MFA, geçiş anahtarları ve hesap ele geçirme önleme: 2026 için pratik bir savunma",
+      "description": "Yalnızca bir parola, e-posta, yönetici panelleri veya başka hesapları sıfırlayabilen herhangi bir hesap için artık makul bir kontrol değildir. Çok etkenli…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html">MFA, passkeys and account takeover prevention: a practical defence for 2026</a></p>
+    <h1>MFA, geçiş anahtarları ve hesap ele geçirme önleme: 2026 için pratik bir savunma</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Yalnızca bir parola, e-posta, yönetici panelleri veya başka hesapları sıfırlayabilen herhangi bir hesap için artık makul bir kontrol değildir. Çok etkenli kimlik doğrulama (MFA) ve hizmetin sunduğu yerde geçiş anahtarları (passkey), çalınmış bir parolanın değerini düşürür. Bu rehber seçenekleri, gerçekten durdurdukları saldırıları ve işi bozan kurtarma hatalarını açıklar. Savunmacı bir yazıdır. MFA’yı nasıl atlatacağınızı, kodları nasıl dinleyeceğinizi veya başkasının hesabını nasıl ele geçireceğinizi anlatmaz.</p>
+<p>“Parolanın yanında başka bir şey”in amacı şudur: hesap ele geçirme çoğu zaman başka bir siteden sızmış, oltalanmış veya yeniden kullanılmış bir parolayla başlar. MFA ikinci bir sınama ekler — elinizdeki bir aygıt, onayladığınız bir bildirim veya siteye bağlı bir anahtar. Hedef, tek başına bir parola dosyasının yetmemesidir.</p>
+<p>Her ikinci etken eşit değildir ve bu farkı kullanıcıya da dürüstçe anlatmak gerekir. “MFA açtık, bitti” cümlesi, SMS’i tek yol olarak bırakan bir ekibi kurtarmaz. İnsanlara hangi etkenin neye karşı güçlü olduğunu, bir bildirim beklenmedik geldiğinde ne yapacaklarını ve yedek kodların nerede durduğunu aynı kısa standartta söyleyin. Eğitim, ürün ayarından ayrı bir lüks değildir; ayarın insan tarafıdır. Aynı standardı yeni gelen birine ilk haftada gösterin, yoksa herkes kendi yolunu icat eder ve icat edilen yol çoğu zaman en zayıf kurtarma biçimidir. Bu yüzden belgenin kısa, güncel ve bir sahibinin olması, yeni bir araç almaktan daha önce gelir.</p>
+<p>Küçük bir ekipte bile bu belge bir sayfayı geçmek zorunda değildir: hangi hesaplar önce korunur, hangi etken tercih edilir, telefon kaybolunca kim aranır. Bir sayfalık, tarihli, başkasının da uygulayabileceği bir not, kimsenin açmadığı kırk sayfalık bir politikadan daha çok hesap kurtarır ve denetimde “biz MFA kullanıyoruz” cümlesinden daha inandırıcıdır. Yazın, birine sesli okutturun, tarihi not edin ve uygulamada bir değişiklik olduğunda ve yılda en az bir kez bu kısa belgeyi baştan sona yeniden gözden geçirin.</p>
+<h2>Dilimler neden aynı değil</h2>
+<ul>
+<li><strong>Oltalanabilir etkenler.</strong> SMS ile giden veya bir doğrulayıcı uygulamadan yazılan tek kullanımlık kodlar, kişi onları sahte bir siteye yazarsa hâlâ istenebilir. Yalnızca bir paroladan çok daha iyidirler ve tavan değildirler.</li>
+<li><strong>Oltalamaya dirençli etkenler.</strong> Geçiş anahtarları (çoğunlukla FIDO2 / WebAuthn) ve donanım güvenlik anahtarları, oturum açmayı sitenin gerçek kaynağına bağlar. Benzeyen bir sayfa töreni tamamlayamamalıdır. Standart kurumları ve büyük platformlar bu yöne itmektedir.</li>
+<li><strong>Yalnızca bir e-posta bağlantısı olan “MFA”</strong>, postanın güvenliğine bağlıdır. Posta her şeyin kurtarma yoluysa, önce onu koruyun.</li>
+</ul>
+<p>Bu serideki parola özetleme yazısı hâlâ önemlidir: MFA, parolaları kötü saklamanın gerekçesi değildir. İki kontrol üst üste biner.</p>
+<h2>Küçük ekiplerde işe yarayan bir yayına alma sırası</h2>
+<ol>
+<li><strong>Başkalarını sıfırlayabilen hesapları envantere alın.</strong> E-posta, kimlik sağlayıcı, alan kaydı, bulut kökü, parola kasası ve kaynak denetimi sahipleri önce gelir. Bunlar düşerse, bir tanıtım blogundaki MFA sizi kurtarmaz.</li>
+<li><strong>Hizmetin sunduğu en güçlü etkeni</strong>, bu hesaplardan başlayarak açın. Geçiş anahtarını veya bir donanım anahtarını tercih edin. Elinizde yalnızca buysa bir doğrulayıcı uygulaması kullanın. SMS’i yalnızca son çare olarak kullanın ve daha iyi bir seçenek varken ayrıcalıklı bir kullanıcı için tek yol yapmayın.</li>
+<li><strong>Her ayrıcalıklı kişi için birden fazla etken veya aygıt kaydedin.</strong> Gölün dibindeki tek telefon bir kesintidir veya zayıf bir kurtarma yolunu kullanma gerekçesidir.</li>
+<li><strong>Kurtarmayı ihtiyaç duymadan önce tasarlayın.</strong> Kasada duran resmi yedek kodlar veya politikanızın anlattığı mühürlü bir yerdeki ikinci bir anahtar, informal bir “BT’ye postalayın”dan iyidir. Informal kurtarma, MFA “açıkken” ele geçirmenin nasıl bittiğidir.</li>
+<li><strong>Bir kişi ayrıldığında ve bir aygıt kaybolduğunda</strong> artakalan yalnızca parolalı erişimi ve artakalan oturum jetonlarını kapatın. Eski bir oturum geçerli kalır ve kimse onu iptal etmezse MFA yardım etmez.</li>
+<li><strong>Kısa bir kayıp aygıt prosedürü yazın.</strong> Kimin aranacağı, hangi oturumların iptal edileceği, hangi anahtarların çıkarılacağı ve kişinin nasıl geri gireceği. Bir kez pratik edin.</li>
+</ol>
+<h2>Pazarlama sisini olmadan geçiş anahtarları</h2>
+<p>Bir geçiş anahtarı, bir aygıtta veya bir parola yöneticisinde saklanan, tarayıcı veya işletim sistemi üzerinden kullanılan ve bir siteye kapsamlanan bir kimlik bilgisidir. Kullanıcılar çoğu zaman telefonu açmak için zaten kullandıkları biyometriyle onaylar. Bir savunmacı için ilginç özellikler, kaynak bağlama ve kullanıcının sahte bir forma yazacağı paylaşılan bir sırrın olmamasıdır.</p>
+<p>Pratik uyarılar:</p>
+<ul>
+<li>Ortamınızda geçiş anahtarlarının nasıl yedeklendiğini veya eşitlendiğini doğrulayın. Yedekleri yasaklayan ama ikinci bir anahtarı da yasaklayan bir politika insanları dışarı kilitler.</li>
+<li>Yapabiliyorsanız yöneticiler için kırılan cam olarak bir donanım anahtarı tutun.</li>
+<li>“Kayıt tamamlandı” ekran görüntüsü yetiyorsa onaylama veya sıfırlama jetonlarını bir kayda yapıştırmayın.</li>
+</ul>
+<h2>Kurtarma tehdit modelinin parçasıdır</h2>
+<p>İkinci etkeni kıramayan saldırganlar çoğu zaman yardım masasından, yedek koddan veya “telefon numarasını değiştir” formundan dener. Hesap sıfırlayan kişileri iyi tanımlanmış bir kanıt istemeye, zaten kuşku altındaki aynı postayı kullanmayan bant dışı kontrollere ve sıfırlamayı günlüklemeye eğitin. Sıfırlama ve kaydı hız sınırlayın. Ayrıcalıklı kullanıcılar için MFA kaydının silinmesine ve kurtarma kodu kullanımına uyarı verin.</p>
+<h2>Etken seçmek için bir karşılaştırma</h2>
+<table>
+<thead>
+<tr>
+<th>Etken</th>
+<th>Çalınmış bir parolaya karşı tipik güç</th>
+<th>Burada durursanız tipik zayıflık</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMS kodu</td>
+<td>Birçok gündelik sızıntıyı durdurur</td>
+<td>SIM ve oltalama riski; tek ayrıcalıklı etken olarak kaçının</td>
+</tr>
+<tr>
+<td>Doğrulayıcı uygulama (yazılan kodlar)</td>
+<td>SMS’ten iyi; çevrimdışı çalışır</td>
+<td>Kodlar hâlâ sahte bir siteye yazılabilir</td>
+</tr>
+<tr>
+<td>Anlık bildirim</td>
+<td>Kullanışlı</td>
+<td>Yorgunluk: insanlar beklenmeyen bildirimleri onaylar; reddetmeyi öğretin</td>
+</tr>
+<tr>
+<td>Geçiş anahtarı / güvenlik anahtarı</td>
+<td>Güçlü kaynak bağlama</td>
+<td>Kayıt ve kurtarma tasarlanmalıdır, yoksa zayıf bir atlatma uydurursunuz</td>
+</tr>
+</tbody>
+</table>
+<p>Kayıp aygıt prosedürünü yazarken yedek kodları ve kişisel telefon numaralarını gelişigüzel sohbetin dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> bu sırayı bir sayfalık bir standarda çevirmenize yardım edebilir. <a href="https://siberai.net/tr/security">Güvenlik notları</a> sırların istemlerin dışında kalmasının nedenidir ve yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Her şeyi sıfırlayabilen hesapları önce koruyun.</li>
+<li>Yazılan kodlar yerine oltalamaya dirençli etkenleri (geçiş anahtarları, güvenlik anahtarları) tercih edin; yazılan MFA yine de yalnız bir paroladan çok daha iyidir.</li>
+<li>İkinci bir aygıt kaydedin ve kurtarmayı telefon kaybolmadan <em>önce</em> yazın.</li>
+<li>Yardım masası sıfırlamalarını, MFA kaydının silinmesini ve kurtarma kodu kullanımını izleyin.</li>
+<li>Kişiler veya aygıtlar ayrıldığında oturumları iptal edin.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Geçiş anahtarlarımız varsa yarın parolaları bırakabilir miyiz?</strong><br/>
+C: Yalnızca kullandığınız her önemli hizmet o yolla oturum açabiliyorsa ve sınanmış bir kurtarma yolunuz varsa. Birçok kuruluş bir süre ikisini birden yürütecektir. Zayıf bir istisna sürecini zorunlu kılacak biçimde parolaları kapatmayın.</p>
+<p><strong>S: Biyometrik veri siteye gönderilir mi?</strong><br/>
+C: Tipik bir geçiş anahtarı veya platform doğrulayıcısında biyometri, anahtarı aygıtta açar. Site bir parmak izi dosyası değil, imzalı bir bildirim alır. Yine de tam yığınınız için satıcının belgesini izleyin.</p>
+<p><strong>S: Kullanıcılarımız MFA’dan hoşlanmıyor. “Düşük riskli” uygulamalarda atlamalı mıyız?</strong><br/>
+C: Yalnızca o uygulamanın neler yapabildiğini — “postayı sıfırlamak” ve “müşteri verisini dışa aktarmak” dahil — listeledikten sonra atlayın. Ayrıcalıklı bir uygulamada kolaylık, ele geçirmelerin ucuz kalmasının yoludur.</p>
+<p><strong>S: Yedek kodlar bir zayıflık mıdır?</strong><br/>
+C: Planlanmış artakalan bir risktir. Onları yedek anahtarlar gibi görün: sınırlı sayıda, bir kasada, kullanımda uyarı, kullanımdan sonra değiştirme.</p>
+<p><strong>S: MFA tüm oltalamayı durdurur mu?</strong><br/>
+C: Çalınmış bir parolanın değerini düşürür. Oltalamaya dirençli etkenler, benzeyen bir oturum açma sayfasının değerini de düşürür. Kullanıcının başlatmadığı bir bildirimi onaylamasını veya kendi aygıtına kötü amaçlı yazılım kurmasını durdurmaz. Eğitim hâlâ önemlidir.</p>
+<p><strong>S: İstemediğim bir kod bildirimi görünürse ne yapmalıyım?</strong><br/>
+C: Reddedin ve birden çok kez olursa güvenilir bir aygıttan parolayı değiştirin, oturumları inceleyin ve hesabın sahibine söyleyin. “Dursun diye” onaylamayın.</p>
+<p><strong>S: Bu hafta nereden başlamalıyım?</strong><br/>
+C: Postanızda ve bulut kökünüzde bir geçiş anahtarı veya uygulama tabanlı MFA açın, yedek kodları kasaya yazın ve kayıp telefon adımlarını on satırda yazın.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.tr.html">Önceki: Savunmacılar için güvenli kodlama: SQL enjeksiyonu ve XSS’i gerçek düzeltmelerle önlemek</a>
+    <a href="/siberai-kaynaklar/guides/19-ransomware-backups-321.tr.html">Sonraki: Fidye yazılımı hazırlığı ve yedekler: 3-2-1 kuralını ihtiyaç duymadan önce pratik etmek</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

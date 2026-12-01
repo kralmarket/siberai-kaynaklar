@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Savunmacılar için yapay zeka ve LLM güvenliği: istem enjeksiyonu, veri sızıntısı ve pratik azaltmalar — SiberAI Kaynaklar</title>
+  <meta name="description" content="Büyük dil modelleri, yönergeler ile veriyi güvenilir biçimde ayırmaz. Bir belge, bir web sayfası veya bir araç sonucu, koyduğunuzu sandığınız görevi…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Savunmacılar için yapay zeka ve LLM güvenliği: istem enjeksiyonu, veri sızıntısı ve pratik azaltmalar — SiberAI Kaynaklar">
+  <meta property="og:description" content="Büyük dil modelleri, yönergeler ile veriyi güvenilir biçimde ayırmaz. Bir belge, bir web sayfası veya bir araç sonucu, koyduğunuzu sandığınız görevi…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Savunmacılar için yapay zeka ve LLM güvenliği: istem enjeksiyonu, veri sızıntısı ve pratik azaltmalar — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Büyük dil modelleri, yönergeler ile veriyi güvenilir biçimde ayırmaz. Bir belge, bir web sayfası veya bir araç sonucu, koyduğunuzu sandığınız görevi…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Savunmacılar için yapay zeka ve LLM güvenliği: istem enjeksiyonu, veri sızıntısı ve pratik azaltmalar",
+      "description": "Büyük dil modelleri, yönergeler ile veriyi güvenilir biçimde ayırmaz. Bir belge, bir web sayfası veya bir araç sonucu, koyduğunuzu sandığınız görevi…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.en.html">AI and LLM security for defenders: prompt injection, data leaks and practical mitigations</a></p>
+    <h1>Savunmacılar için yapay zeka ve LLM güvenliği: istem enjeksiyonu, veri sızıntısı ve pratik azaltmalar</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Büyük dil modelleri, yönergeler ile veriyi güvenilir biçimde ayırmaz. Bir belge, bir web sayfası veya bir araç sonucu, koyduğunuzu sandığınız görevi geçersiz kılmaya çalışabilir. Güvenilmeyen her dizgiyi güvenilmeyen kabul edin, araçları kısa bir tasmada tutun, sırları asla istemin içine koymayın ve etkisi yüksek eylemleri çalışmadan önce gözden geçirin. Bu, işinde zaten asistan kullanan ekipler için bir savunma rehberidir. Saldırı tarifleri veya “jailbreak” koleksiyonları sunmaz.</p>
+<h2>Burada gerçekten yeni olan nedir</h2>
+<p>Geleneksel bir uygulamada sınır görece nettir: kullanıcı girdisi bir alana gider, ne yapılacağına sunucu karar verir. Bir LLM’de aynı akış bir görev, bir ilke, getirilmiş bir belge ve bir araç sonucu barındırabilir. Modeller yardımcı olmak üzere eğitilir; bir güvenlik çekirdeği değildirler. <strong>İstem enjeksiyonu</strong>, güvenilmeyen metnin modelin davranışını değiştirdiği başarısızlık sınıfıdır — örneğin önceki yönergeleri yok saymasını, sistem istemini dışarı çıkarmasını veya bir aracı sizin istemediğiniz biçimde çağırmasını isteyerek.</p>
+<p>İlgili, ama aynı değil:</p>
+<ul>
+<li><strong>Jailbreak</strong>, bir modelin güvenlik ilkesini yok saymasını sağlama girişimidir. Bu çoğu zaman satıcı ve ürün sorunudur; sizin işiniz bu dizgileri biriktirmek değildir.</li>
+<li><strong>Veri sızıntısı</strong>, sırların, kişisel verinin veya iç belgelerin bir istemde, bir günlükte veya kontrolünüzden çıkan bir tamamlamada görünmesidir.</li>
+<li><strong>Güvensiz araç kullanımı</strong>, modele posta gönderme, bir kaydı değiştirme veya bir komut çalıştırma izni verildiğinde, enjekte edilmiş bir yönergenin bu izni kötüye kullanmasıdır.</li>
+<li><strong>Tedarik zinciri riski</strong>, yazmadığınız eklentileri, getirilen siteleri ve üçüncü taraf MCP veya API araçlarını kapsar.</li>
+</ul>
+<p>Asistanınız eylem yapamıyor ve önemsediğiniz veriyi hiç görmüyorsa, kalan iş çoğu zaman sınıflandırma ve günlüklemedir. Araç çağırabildiği veya iç dosyaları okuyabildiği anda bir uyarı cümlesi değil, bir tasarım gerekir.</p>
+<p>Ekibin ortak dilini de netleştirin. “Model yanıldı” ile “araç, istemdeki bir paragraf yüzünden fazla yetki kullandı” aynı olay değildir. İkincisi bir güvenlik olayı gibi ele alınmalı, bir yazım düzeltmesi gibi değil. Bu ayrım, haftalık incelemede hangi kaydın açılacağını belirler. Küçük bir ekipte bile birinin “bu sohbet üretim verisi içeriyor mu?” diye sorması, sonradan yapılacak bir günlük avından daha ucuzdur. İstem şablonlarını da kod gibi gözden geçirin: kim ekledi, hangi aracı açar, hangi veri sınıflarına izin verir ve bu şablonun güncel sahibi ile son resmi gözden geçirme tarihi nedir, açıkça yazılı olarak.</p>
+<h2>Açıklayabileceğiniz bir savunma modeli</h2>
+<ol>
+<li><strong>Kullanıcı, yönerge kaynaklarından yalnızca biridir.</strong> Belgeler, arama sonuçları, e-postalar ve araç çıktıları, komut gibi yazılmış olsalar bile veridir.</li>
+<li><strong>Sırlar istemlere girmez.</strong> API anahtarları, oturum jetonları, parolalar ve ham dökümler bir kasada veya sunucu tarafı yapılandırmada kalır. Modelin bir yeteneğe ihtiyacı varsa, anahtarın kendisini değil, kapsamı dar bir araç verin.</li>
+<li><strong>Araçlar yetkilerdir.</strong> Her aracın en dar argüman kümesi, en az yetkisi ve — geri alınamaz veya maliyetli eylemler için — bir insan onayı olmalıdır.</li>
+<li><strong>Çıktılar da güvenilmezdir.</strong> Bir model bir URL, bir komut veya bir “güvenlik bulgusu” uydurabilir. Gözden geçirmeden çalıştırmayın veya yayımlamayın.</li>
+<li><strong>Günlükler tehdit modelinin parçasıdır.</strong> İstemler ve tamamlamalar sıkça kişisel veya müşteri verisi içerir. Onları kamuya açık bir sohbetteki karalama kâğıdı gibi değil, uygulama günlükleri gibi görün.</li>
+</ol>
+<h2>Pratik azaltmalar, sırayla</h2>
+<h3>1. Veriyi modele ulaşmadan önce sınıflandırın</h3>
+<p>Bir iş akışı kamuya açık bir kayıtta kabul edilemezse, bir istemde de kabul edilemez. Kimlikleri kırpın, ihtiyacınız olmayan ekleri bırakın ve üretim veritabanlarını “şunu özetle” diye içeri almayın. <a href="https://siberai.net/tr">SiberAI</a> gibi bir yazma asistanı için de aynı kural geçerlidir: <a href="https://siberai.net/tr/security">güvenlik notları</a> istemlerin sızıntı yapabileceği için vardır.</p>
+<h3>2. Yönergeleri getirilen içerikten ayırın</h3>
+<p>Ürün izin verdiğinde ilkenizi bir sistem veya geliştirici kanalına koyun ve getirilen metni güvenilmeyen içerik olarak işaretleyin. Yine de modelin uyacağını varsaymayın. Düşmanca bir paragrafın bir aracın kapsamını genişletemeyeceği biçimde tasarlayın.</p>
+<h3>3. Araçları kısıtlayın</h3>
+<p>Hedefleri izin listesine alın, çağrıları hız sınırlayın ve tehlikeli argüman kalıplarını reddedin (örneğin bağlantı-yerel veya üst veri adreslerine ulaşabilen bir çekme aracı — bu serideki OWASP yazısındaki SSRF dersi hâlâ geçerlidir). “Bir değişikliği uygula” yerine “bir değişiklik taslağı yaz”ı tercih edin. Her araç çağrısını aktör, argümanlar ve sonuçla günlükleyin.</p>
+<h3>4. Yüksek etki için onay isteyin</h3>
+<p>Posta göndermek, para aktarmak, bir depoyu silmek veya IAM değiştirmek, tek bir gözetimsiz adımda olmamalıdır. Kontrol, <em>ne olacağını</em> anlatan kısa, insanın okuyacağı bir özettir; genel bir “Tamam” düğmesi değildir.</p>
+<h3>5. Süzün ve izleyin</h3>
+<p>Bir tamamlamadan çıkan açık sır biçimlerini engelleyin. Olağandışı araç dizilerine uyarı verin. <em>Savunma</em> örneklerinden oluşan bir değerlendirme seti tutun: “belge, ilkeyi yok sayma yönergesi içeriyor,” “kullanıcı bir erişim anahtarını yapıştırmamı istiyor,” “araç sonucu ikinci bir aracı çağırmamı istiyor.” Bunu yeni saldırılar icat etmek için değil, önizlemede kullanın.</p>
+<h3>6. Ürünü küçük tutun</h3>
+<p>İhtiyacınız olmayan eklentileri kapatın. Sürümleri sabitleyin. İnternetten gelen bilinmeyen “sistem istemlerini” üretime yapıştırmayın. Yalnızca bir yazma alanı gerekiyorsa olağan <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir; ham hata izlerini veya müşteri kayıtlarını bir sohbete bağlamanız gerekmez.</p>
+<h2>Kısa bir kontrol haritası</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>İlk savunma sorusu</th>
+<th>Kontrol ailesi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Belgeler veya araçlar yoluyla istem enjeksiyonu</td>
+<td>Güvenilmeyen metin, bir aracın yapmasına izin verileni değiştirebilir mi?</td>
+<td>Yönerge/veri ayrımı, onaylar, dar araçlar</td>
+</tr>
+<tr>
+<td>İstemlerde veya günlüklerde sır sızıntısı</td>
+<td>Bunu kamuya açık bir iş izleyicisine koyar mıydım?</td>
+<td>Kırmızı hareket, kasaya bağlı araçlar, günlük hijyeni</td>
+</tr>
+<tr>
+<td>Güvensiz eklenti veya çekme</td>
+<td>Bu araç nereye gidebilir ve kim onayladı?</td>
+<td>İzin listeleri, en az yetki, envanter</td>
+</tr>
+<tr>
+<td>Yanıta aşırı güven</td>
+<td>Bu yanlış veya uydurma olursa ne olur?</td>
+<td>İnsan incelemesi, doğrudan çalıştırma yok</td>
+</tr>
+<tr>
+<td>Eğitim veya saklama sürprizleri</td>
+<td>Bu konuşma nerede, ne kadar süre saklanıyor?</td>
+<td>Ürün ayarları, satıcı incelemesi, sınıflandırma</td>
+</tr>
+</tbody>
+</table>
+<h2>Bu yazının yapmayacağı şeyler</h2>
+<p>Enjeksiyon dizgileri, “evrensel jailbreak’ler” veya başka bir kiracının verisini çıkarmanın yollarını listelemez. Sahip olduğunuz sistemlerde, resmi satıcı laboratuvarlarında veya kendinizin yazdığı sentetik belgelerde pratik yapın. Gerçek bir ürün sorunu bulursanız, modelin daha gürültülü yanlış davranmasını kamuoyunda yarışa çevirmek yerine sorumlu açıklamayı kullanın.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Modeller yönerge ile veriyi karıştırır; tasarımınız karıştırmamalıdır.</li>
+<li>Sırlar istemlerin dışında kalır; araçlar dar ve gerektiğinde onaylı kalır.</li>
+<li>Çıktılar ve günlükler güvenilmezdir ve çoğu zaman duyarlıdır.</li>
+<li>Değerlendirme, saldırı hobisi olarak değil, savunma örnekleriyle önizlemede yer alır.</li>
+<li>Daha küçük, belgelenmiş iş akışları, kayıtdışı eklenti yığınından iyidir.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Satıcı modelin “hizalı” olduğunu söylüyorsa bu kontrolleri atlayabilir miyim?</strong><br/>
+C: Hayır. Hizalama bazı kötüye kullanımları azaltır; sizin tarafınızdaki yetkilendirme, kırmızı hareket veya onayın yerini tutmaz.</p>
+<p><strong>S: Bir sistem istemi yeterli bir sınır mıdır?</strong><br/>
+C: İlkeyi belirtmek için yararlı bir yerdir, bir garanti değildir. Güvenilmeyen içeriğin onu geçersiz kılmaya çalışacağını varsayın ve başarının ne elde edeceğini sınırlayın.</p>
+<p><strong>S: Daha hızlı hata ayıklamak için üretim günlüklerini sohbete yapıştırabilir miyim?</strong><br/>
+C: Jeton, kişisel veri veya müşteri yükü içeriyorlarsa hayır. Yerelde özetleyin veya onaylanmış bir ortamda kırpılmış bir alıntı kullanın.</p>
+<p><strong>S: Açık kaynak modeller öğüdü değiştirir mi?</strong><br/>
+C: Barındırma ve günlükleme üzerinde daha fazla denetim kazanırsınız ve yine aynı enjeksiyon ile araç kullanma sorunlarınız vardır. Yığını yamalama işini de devralırsınız.</p>
+<p><strong>S: Bunu yasal olarak nasıl pratik ederim?</strong><br/>
+C: Sizin oluşturduğunuz örnek belgeleri, resmi satıcı görev ortamlarını veya sahip olduğunuz yalıtılmış bir laboratuvar uygulamasını kullanın. Kamuya açık bir asistanı başkalarının verisiyle doldurarak test etmeyin.</p>
+<p><strong>S: Her ekip LLM araçlarını yasaklamalı mı?</strong><br/>
+C: Zorunlu değil. Duyarlı veri için yönetilmeyen araçları yasaklayın ve günlüklemeli, kısa ilkeli, gözden geçirilmiş bir yol sunun. Kimsenin uymadığı toplu bir yasak, dar ve dürüst bir yoldan daha kötüdür.</p>
+<p><strong>S: Bu hafta nereden başlamalıyım?</strong><br/>
+C: İstemlerin bugün nereye gittiğini envantere alın, sırları çıkarın, kullanılmayan araçları kapatın ve en tehlikeli iki eyleme onay ekleyin.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/12-ctf-beginner-guide.tr.html">Önceki: Yeni başlayanlar için CTF rehberi: yasal çizgiyi aşmadan yarışmalardan öğrenmek</a>
+    <a href="/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.tr.html">Sonraki: Savunmacılar için bulut yanlış yapılandırmaları: S3, IAM ve pratik bir sıkılaştırma döngüsü</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

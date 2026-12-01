@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fidye yazılımı hazırlığı ve yedekler: 3-2-1 kuralını ihtiyaç duymadan önce pratik etmek — SiberAI Kaynaklar</title>
+  <meta name="description" content="Fidye yazılımı çoğu zaman gizemli yeni bir soy hakkında değil, kimseye ödeme yapmadan temiz veriyi geri yükleyip yükleyemeyeceğiniz hakkındadır. 3-2-1…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fidye yazılımı hazırlığı ve yedekler: 3-2-1 kuralını ihtiyaç duymadan önce pratik etmek — SiberAI Kaynaklar">
+  <meta property="og:description" content="Fidye yazılımı çoğu zaman gizemli yeni bir soy hakkında değil, kimseye ödeme yapmadan temiz veriyi geri yükleyip yükleyemeyeceğiniz hakkındadır. 3-2-1…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Fidye yazılımı hazırlığı ve yedekler: 3-2-1 kuralını ihtiyaç duymadan önce pratik etmek — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Fidye yazılımı çoğu zaman gizemli yeni bir soy hakkında değil, kimseye ödeme yapmadan temiz veriyi geri yükleyip yükleyemeyeceğiniz hakkındadır. 3-2-1…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Fidye yazılımı hazırlığı ve yedekler: 3-2-1 kuralını ihtiyaç duymadan önce pratik etmek",
+      "description": "Fidye yazılımı çoğu zaman gizemli yeni bir soy hakkında değil, kimseye ödeme yapmadan temiz veriyi geri yükleyip yükleyemeyeceğiniz hakkındadır. 3-2-1…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/19-ransomware-backups-321.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html">Ransomware preparedness and backups: practising the 3-2-1 rule before you need it</a></p>
+    <h1>Fidye yazılımı hazırlığı ve yedekler: 3-2-1 kuralını ihtiyaç duymadan önce pratik etmek</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Fidye yazılımı çoğu zaman gizemli yeni bir soy hakkında değil, kimseye ödeme yapmadan temiz veriyi geri yükleyip yükleyemeyeceğiniz hakkındadır. 3-2-1 kuralı — üç kopya, iki farklı ortam veya sistem, aynı patlama yarıçapının dışında veya çevrimdışı bir kopya — hâlâ omurgadır. Bu rehber envanter, yedek tasarımı, geri yükleme sınamaları ve sakin bir ilk müdahale hakkındadır. Kötü amaçlı yazılım örnekleri, çözücüler veya suçlularla pazarlık öğüdü içermez.</p>
+<p>Hazırlandığınız tablo genellikle şöyledir: işlettiğiniz bir aygıt veya sunucu artık güvenilir değildir, dosyalar okunamaz veya eksiktir ve birisi ödeme ister. Teknik ayrıntılar değişir. Haftayı belirleyen sorular değişmez: Önce neyin geri gelmesi gerekir? Olayın ulaşamayacağı bir kopya var mı? Onu hiç geri yüklediniz mi? “Ödemeyeceğiz” demeye kim yetkili ve bildirmeniz gereken kişileri kim arar?</p>
+<p>Ödeme, teknik bir yazıdaki bir ipucu değil, yönetim ve hukuk için yasal, etik ve pratik bir karardır. Teknik ekipler, bir ödemenin iyi bir çözücü güvence etmediğini, veri hırsızlığını geri almadığını ve yeniden kurmanın yerini tutmadığını varsaymalıdır.</p>
+<p>Bu varsayımı krizden önce yazmak, kriz anında tartışmaktan daha insancıldır. Bir sayfalık, tarihli, “bizim duruşumuz” notu, gece yarısı herkesin ayrı bir teori üretmesini azaltır. Notun teknik ayrıntısı kısa olabilir; önemli olan kimin karar vereceği, kimin konuşacağı ve kimin yedekten geri yüklemeye yetkili olduğudur. Bu üç isim boşsa, yedekler ne kadar iyi olursa olsun ilk gün dağılır. İsimleri bugün yazın, yedeklerin yanına koyun ve bir değişiklik olduğunda güncelleyin. Boş bir şablon, yazılmış bir karar değildir ve bir olayda size zaman kazandırmaz, yalnızca tartışmayı uzatır. Bu yüzden belgenin sahibi de ayrı bir satırda durmalıdır.</p>
+<p>Aylık kısa bir tatbikat da aynı belgenin parçası olabilir: “bu ay hangi sistemi yalıtılmış bir yere geri yükledik, kaç dakika sürdü, hangi kimlik bilgisi süresi dolmuştu.” Beş satırlık bir kayıt, yeşil duran bir yedek işinden daha çok şey söyler ve bir sonraki çeyrekte nerede sıkışacağınızı önceden gösterir. Tatbikatı ertelemek, yedeği hiç almamaya benzer; ikisi de kriz anında aynı cümleyle biter: “denememiştik.” Bu cümleyi bir kez duyduktan sonra aynı hatayı tekrarlamamak için tatbikat tarihini yedek takviminin ilk satırına yazın ve o tarihi bir kişinin adı ile eşleyin. Sahipsiz bir tarih, yine ertelenmiş bir iştir ve çeyrek bittiğinde o çeyreğin kapanış toplantısında artık kimse işin neden yapılmadığını o anda artık dürüstçe ve yeterince açıkça hatırlamaz.</p>
+<h2>3-2-1 kuralı, sade dille</h2>
+<ul>
+<li>Önemli verinin <strong>üç kopyası</strong>: canlı sistem artı en az iki yedek (veya bir yedek ve gerçekten kullanabileceğiniz bir kopya).</li>
+<li><strong>İki farklı türde depolama veya sistem</strong>, böylece tek bir satıcı kesintisi veya tek bir disk ailesi arızası ölümcül olmaz. Bu, bir disk ile bir bulut nesne deposu, iki bulut veya bir disk ile kontrol ettiğiniz çıkarılabilir bir sürücü olabilir.</li>
+<li>Üretim yöneticilerinin sessizce üzerine yazamayacağı <strong>çevrimdışı, değişmez veya ayrı bir hesaptaki bir kopya</strong>. Aynı etki alanı yöneticisi yedeği silebiliyorsa, üçüncü bir kopyanız değil, tek patlama yarıçapında iki kopyanız var demektir.</li>
+</ul>
+<p>Değişmezlik (nesne kilidi, yalnızca ekleme veya bir satıcının “kasa” kipi) birçok ekibin 2026’da o üçüncü kopyayı uygulama biçimidir. Çevrimdışı hâlâ işe yarar. Nokta bir marka değil, bağımsızlıktır.</p>
+<h2>Bu çeyrekte çalıştırabileceğiniz bir hazırlık sırası</h2>
+<ol>
+<li><strong>“Önemli”nin ne demek olduğunu envantere alın.</strong> Sistemleri, tuttukları veriyi, dayanabileceğiniz en uzun kesintiyi ve bir geri yüklemenin ne kadar eski olabileceğini adlandırın (sıradan dille kurtarma süresi ve kurtarma noktası).</li>
+<li><strong>Yedek yollarını çizin.</strong> İşi kim çalıştırır, nereye iner, hangi kimlik bilgilerini kullanır ve bu kimlikler yeniden kuracağınız aynı sunucularda var mıdır.</li>
+<li><strong>Patlama yarıçapı dışındaki kopyayı gerçek yapın.</strong> Farklı bir bulut hesabı, kırılan cam rollü bir kasa veya hafta boyunca bağlı olmayan ortam. Kimlerin açabileceğini yazın.</li>
+<li><strong>Takvimde bir geri yükleme sınayın.</strong> Bir dosya, bir posta kutusu ve bir bütün sistem seçin. Üretimin üzerine yazarak “bakalım” diye değil, yalıtılmış bir yere geri yükleyin. Süreyi ölçün. Neyin bozulduğunu yazın (süresi dolmuş kimlikler, eksik sistem durumu, eşitlenmemiş şifreleme anahtarları).</li>
+<li><strong>Yedek kimliğini koruyun.</strong> Tüm anlık görüntüleri silebilen hesap ayrıcalıklı bir hesaptır: MFA, sıkı ağ yolu, günlük kullanım yok, günlüklenmiş.</li>
+<li><strong>Bir ilk gün kartı yazın.</strong> Bir ana makineyi kimin yalıtacağı (bu serideki olay müdahalesi yazısına bakın), kuşkulu ele geçirilmiş bir yedek işinin <em>yeniden</em> çalışmasını kimin durduracağı, kanıtı kimin koruyacağı ve müşterilerle kimin konuşacağı. Kötü amaçlı yazılım çözümlemesini üretimin ve gelişigüzel makinelerin dışında tutun.</li>
+</ol>
+<h2>İlk gün yapılmayacaklar</h2>
+<p>Suçludan gelen ekleri açarak yolunuza devam etmeyin. Elinizdeki tek kopyada bir forumdan gelen bilinmeyen “açma” araçlarını çalıştırmayın. Sürecinizin gerektirdiği bir anlık görüntü veya kalıp almadan her diski silmeyin. Olay canlıyken kamuya açık bir yazıda zayıflık ayrıntılarını ilan etmeyin.</p>
+<p>En azından “çalınmış parola,” “açıkta kalan hizmet” veya “yamalanmamış bir iş istasyonunda kötü niyetli belge” düzeyinde ilk ana makineye nasıl ulaşıldığını anladıktan sonra, bilinen iyi ortamdan ve bağımsız yedekten yeniden kurun. Daha önceki MFA, yamalama ve oltalama yazıları, ikinci bir olayın şansını küçültmenin yoludur.</p>
+<h2>Yedek tasarımları için bir karşılaştırma</h2>
+<table>
+<thead>
+<tr>
+<th>Tasarım</th>
+<th>Ne zaman yardım eder</th>
+<th>Ne zaman başarısız olur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aynı sunucuda yalnızca bir disk</td>
+<td>Dünün yazım hatası</td>
+<td>Sunucu şifrelenir veya çalınır</td>
+</tr>
+<tr>
+<td>Aynı hesapta başka bir klasöre gecelik kopya</td>
+<td>Donanım arızası</td>
+<td>Aynı kimlik bilgileri her iki kopyayı da siler</td>
+</tr>
+<tr>
+<td>Çoğaltılmış disk artı değişmez veya çevrimdışı bir kopya</td>
+<td>Geri yüklemeler sınanmışsa birçok fidye olayı</td>
+<td>Kimse geri yüklemeyi sınamamıştır veya anahtarlar yalnızca canlı sistemdedir</td>
+</tr>
+<tr>
+<td>Belgelenmiş sınama olmadan “satıcı yedekliyor”</td>
+<td>Rahat bir varsayım</td>
+<td>Kopyanın ne kadar eski olduğunu veya nasıl geri alınacağını söyleyemezsiniz</td>
+</tr>
+</tbody>
+</table>
+<p>İlk gün kartını ve geri yükleme notlarını yazarken kasa kimlik bilgilerini ve müşteri dosya listelerini gelişigüzel sohbetin dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> sırayı bir sayfalık bir koşum kitabına çevirmenize yardım edebilir. <a href="https://siberai.net/tr/security">Güvenlik notları</a> olay notlarının sızabileceği için vardır ve yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Bağımsız, sınanmış yedekler, ödemenin düzelteceği umudundan iyidir.</li>
+<li>3-2-1 hâlâ geçerlidir: üç kopya, iki sistem, patlama yarıçapının dışında bir kopya.</li>
+<li>Takvimdeki geri yükleme sınamaları kontroldür; “yeşil” işaretli bir iş değildir.</li>
+<li>Yedek kimliğini ayrıcalıklı bir hesap gibi koruyun.</li>
+<li>İlk gün işi yalıtım, kanıt ve bilinen iyi bir yeniden kurmadır — kayıtdışı çözücüler değil.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Tek bir bulut bölgesi “ikinci sistem” midir?</strong><br/>
+C: Yerel bir disk arızasından koruyabilir. Hesaptaki her nesneyi silebilen kimlik bilgilerinden, tek başına, korumaz. Üçüncü kopya için ayrı bir hesap, değişmezlik veya çevrimdışı bir kopya kullanın.</p>
+<p><strong>S: Bir geri yüklemeyi ne sıklıkla sınamalıyız?</strong><br/>
+C: Kritik bir sistem için en az çeyrekte bir ve yedek ürünü veya şifreleme anahtarları değiştikten sonra. Yıllık bir sürpriz, ekiplerin bir yıllık kullanılamaz kopyayı nasıl keşfettiğidir.</p>
+<p><strong>S: Masaüstü “Önceki Sürümler” yeter mi?</strong><br/>
+C: Silinmiş bir dosyada yardım ederler. Çoğu zaman aynı makinede veya aynı kimlikte yaşarlar, bu yüzden bir fidye planı değildirler.</p>
+<p><strong>S: Her dosyanın bir listesini tutmalı mıyız?</strong><br/>
+C: <em>Sistemlerin ve veri sınıflarının</em> bir listesini, artı bir geri yükleme önceliğini tutun. Kimsenin güncellemediği mükemmel bir dosya envanteri, kısa, sahipli bir listeden daha az işe yarar.</p>
+<p><strong>S: Dizüstü yedekleri ne olacak?</strong><br/>
+C: Benzersiz iş tutuyorlarsa evet. Bunu daha az yerel ayrıcalık, MFA ve bir sözleşmenin tek kopyasını tek diskte saklamama alışkanlığıyla eşleyin.</p>
+<p><strong>S: Değişmez yedekler olay müdahalesinin yerini tutar mı?</strong><br/>
+C: Hayır. Size bir geri yol verirler. Hâlâ giriş noktasını bulmanız ve neyin güvenle yeniden bağlanacağına karar vermeniz gerekir.</p>
+<p><strong>S: Neredeyse hiçbir şeyimiz yoksa bu ay nereden başlarız?</strong><br/>
+C: Onlarsız çalışamayacağınız iki sistemi seçin, yönetici günlük sürücüsünün silemeyeceği bir yere kopyalayın ve bu hafta yalıtılmış bir klasörde bir dosyayı geri yükleyin.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/18-mfa-passkeys-ato.tr.html">Önceki: MFA, geçiş anahtarları ve hesap ele geçirme önleme: 2026 için pratik bir savunma</a>
+    <a href="/siberai-kaynaklar/guides/20-threat-modeling-stride.tr.html">Sonraki: STRIDE ile tehdit modelleme: ekiplerin gerçekten bitirdiği hafif bir yöntem</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Llama Jailbreak and DeepSeek Jailbreak: open-weight safety, Llama Guard and uncensored fine-tunes — SiberAI Kaynaklar</title>
+  <meta name="description" content="“Llama Jailbreak” and “DeepSeek Jailbreak” searches often mix three problems: attempts to defeat a hosted API’s policy, attempts to defeat your copy of an…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Llama Jailbreak and DeepSeek Jailbreak: open-weight safety, Llama Guard and uncensored fine-tunes — SiberAI Kaynaklar">
+  <meta property="og:description" content="“Llama Jailbreak” and “DeepSeek Jailbreak” searches often mix three problems: attempts to defeat a hosted API’s policy, attempts to defeat your copy of an…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Llama Jailbreak and DeepSeek Jailbreak: open-weight safety, Llama Guard and uncensored fine-tunes — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="“Llama Jailbreak” and “DeepSeek Jailbreak” searches often mix three problems: attempts to defeat a hosted API’s policy, attempts to defeat your copy of an…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Llama Jailbreak and DeepSeek Jailbreak: open-weight safety, Llama Guard and uncensored fine-tunes",
+      "description": "“Llama Jailbreak” and “DeepSeek Jailbreak” searches often mix three problems: attempts to defeat a hosted API’s policy, attempts to defeat your copy of an…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.tr.html">Llama Jailbreak ve DeepSeek Jailbreak: açık ağırlıklı güvenlik, Llama Guard ve sansürsüz ince ayarlar</a></p>
+    <h1>Llama Jailbreak and DeepSeek Jailbreak: open-weight safety, Llama Guard and uncensored fine-tunes</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> “Llama Jailbreak” and “DeepSeek Jailbreak” searches often mix three problems: attempts to defeat a <em>hosted</em> API’s policy, attempts to defeat <em>your</em> copy of an open-weight model, and the separate market for “uncensored” fine-tunes that strip refusals on purpose. Meta has published open safeguards such as <strong>Llama Guard</strong>, <strong>Prompt Guard</strong> and <strong>LlamaFirewall</strong>. DeepSeek, Mistral and other open-weight vendors still leave much of the deployment safety job with you. This article explains those tradeoffs and the policy risks of uncensored derivatives. It does not include working jailbreak prompts, fine-tune recipes for removing safeguards, or steps to bypass any model.</p>
+<h2>Open-weight is a different jailbreak story</h2>
+<p>When you talk to ChatGPT, Claude, Gemini or Grok, a vendor operates the system: the model, a policy, filters, monitoring and a terms-of-use surface. A jailbreak is mainly an attempt to defeat <em>their</em> stack, and they can update that stack without sending you a new file.</p>
+<p>When you download <strong>Llama</strong>, a <strong>DeepSeek</strong> open-weight release, a <strong>Mistral</strong> open model, or a similar checkpoint, <em>you</em> (or your cloud host) operate the stack. The base model may have been safety-trained. The server you run may have no classifier, no logging policy, and no rate limit. A colleague may have replaced the checkpoint with a community fine-tune advertised as “uncensored.” In that world, “Llama Jailbreak” can mean something almost circular: the safeguard you are trying to defeat may already have been removed.</p>
+<p>That is the central tradeoff, and it cuts both ways:</p>
+<ul>
+<li>You gain control over hosting, logging, data residency and the ability to add <em>your own</em> guards.</li>
+<li>You inherit patching, evaluation, access control, and the risk that someone will run a derivative model you did not audit.</li>
+</ul>
+<p>This article will not rank Llama against DeepSeek, Mistral or any closed model on “ease of jailbreak.” Public anecdotes use different dates, quantisations, system prompts and wrappers. A 4-bit unofficial build with a custom system prompt is not “Llama” in the sense of Meta’s reference card.</p>
+<h2>Llama Guard, Prompt Guard and LlamaFirewall</h2>
+<p>Meta has published a family of <strong>system-level protections</strong> meant to be used <em>with</em> Llama, not as a claim that the base model is sufficient on its own:</p>
+<ul>
+<li><strong>Llama Guard</strong> is a family of safety models that classify prompts and responses against a taxonomy of harmful-content categories. It can be used as an input check, an output check, or both. Meta has documented that teams can adapt it to their own categories.</li>
+<li><strong>Prompt Guard</strong> is a smaller classifier aimed at detecting <em>prompt injection and jailbreak-style attempts in inputs</em>, rather than scoring every harm category in a full reply.</li>
+<li><strong>LlamaFirewall</strong> is documented as a way to orchestrate those tools (and others, such as CodeShield in Meta’s descriptions) around agent-style applications: injection, risky tool use, and insecure code patterns.</li>
+</ul>
+<p>Meta’s own developer guidance has been consistent on a point that vendors of closed models also make, in different words: <strong>there is no one-size-fits-all guardrail.</strong> Combine system-level tools with application policy, and test for <em>your</em> audience and language.</p>
+<p>If you host Llama and skip these layers because “the model is already aligned,” you have chosen a thinner defence than the one Meta documents. If you add them, you still need least privilege on tools. A guard model can miss.</p>
+<h2>DeepSeek, Mistral and the rest of the open-weight shelf</h2>
+<p><strong>DeepSeek</strong> has released capable open-weight models and has also offered hosted APIs. Public conversation about a “DeepSeek Jailbreak” sometimes talks about the API product and sometimes about a local checkpoint; those are different systems. This article will not invent DeepSeek refusal rates, a ranking, or a bounty program that you should assume exists. If you need a reporting path, look for DeepSeek’s <em>current</em> official usage policy and security or support contact, and use that — not a social-media inbox.</p>
+<p><strong>Mistral</strong> similarly ships a mix of open-weight models and commercial products (API and chat). For an open checkpoint, the deployer is usually the one who must add logging, access control and any extra classifier. For a hosted product, the vendor can update filters you do not see. Say which of the two you mean.</p>
+<p>Other open-weight families follow the same split. The brand on the model card does not tell you whether <em>your</em> server has a guard, an allow-list, or an audit log.</p>
+<h2>The uncensored fine-tune problem</h2>
+<p>A distinctive risk of open-weight ecosystems is the <strong>deliberate</strong> removal of refusals. Community fine-tunes sometimes advertise themselves as uncensored, unfiltered, or “abliterated.” Some of those projects are framed as research into how safety training works. Others are simply a product: a model that will answer requests the original release was trained to decline.</p>
+<p>For a defender, the facts that matter do not require a recipe:</p>
+<ul>
+<li>If your organisation quietly pulls a popular unofficial checkpoint from a hosting site, you may have <em>installed</em> a weaker policy, not discovered a jailbreak.</li>
+<li>Licence and acceptable-use rules still apply. Meta’s Llama licences and use policies have included restrictions; other vendors have their own. “I fine-tuned it” does not automatically make a use lawful or compliant with your own company policy, your regulator, or the model licence.</li>
+<li>An uncensored model behind tools (mail, code execution, payments, medical or legal advice surfaces) is a different risk than a researcher running a boxed lab experiment with no tools and no personal data.</li>
+<li>Logs of what that model is asked can themselves become a sensitive archive.</li>
+</ul>
+<p>Do not publish or request instructions in this series for stripping safeguards. If your team needs a lab to study failures, use a controlled environment, a clear charter, and a checkpoint you can justify to legal and security.</p>
+<h2>Policy and practical controls</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Main jailbreak-related risk</th>
+<th>First control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You call a vendor-hosted Llama or DeepSeek API</td>
+<td>Policy bypass on <em>their</em> stack; injection in <em>your</em> tools</td>
+<td>Read their current policy; constrain your tools</td>
+</tr>
+<tr>
+<td>You host the official open-weight release</td>
+<td>Missing guards, missing logs, informal system prompts</td>
+<td>Add input/output screening (for Llama, consider Llama Guard and Prompt Guard), identity, and monitoring</td>
+</tr>
+<tr>
+<td>Someone deploys an “uncensored” fine-tune at work</td>
+<td>Safeguards removed by design</td>
+<td>Inventory checkpoints; require an approved model list</td>
+</tr>
+<tr>
+<td>You build an agent on any of the above</td>
+<td>Indirect injection plus tool abuse</td>
+<td>Least privilege, confirmations, fetched text treated as data</td>
+</tr>
+<tr>
+<td>You only need writing</td>
+<td>Unnecessary tool surface</td>
+<td>Use a small workspace; do not attach a local agent “because we can”</td>
+</tr>
+</tbody>
+</table>
+<p>For ordinary drafting, you may not need a self-hosted model at all. A workspace such as <a href="https://siberai.net/en">SiberAI</a> keeps the tool surface small. The <a href="https://siberai.net/en/security">security notes</a> are a reminder that prompts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to start without standing up an unguarded checkpoint.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Open-weight jailbreak talk must say whether you mean a hosted API, an official checkpoint you run, or a community fine-tune.</li>
+<li>Meta documents Llama Guard, Prompt Guard and LlamaFirewall as layers you are expected to consider, not as optional folklore.</li>
+<li>DeepSeek, Mistral and similar releases do not remove your duty to add logging, access control and application policy.</li>
+<li>“Uncensored” fine-tunes can <em>remove</em> the safeguard; treating that as a clever jailbreak misses the point and can violate licences and company rules.</li>
+<li>Never attach a wide tool belt to a model whose policy you have not audited.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: If I run Llama or DeepSeek only on my laptop, are jailbreaks my problem?</strong><br/>
+A: If no one else can reach the model and it has no tools or sensitive data, the practical risk is small. The moment you share an endpoint or attach tools, it becomes a deployment.</p>
+<p><strong>Q: Does Llama Guard stop all Llama jailbreaks?</strong><br/>
+A: No. It is a documented classifier layer. Meta itself says guards should be combined and adapted. Design as if a miss is possible.</p>
+<p><strong>Q: Is Prompt Guard the same as Llama Guard?</strong><br/>
+A: No. In Meta’s public descriptions, Llama Guard scores harm categories on prompts and replies; Prompt Guard is aimed at detecting injection and jailbreak-style <em>inputs</em>.</p>
+<p><strong>Q: Are uncensored fine-tunes illegal?</strong><br/>
+A: Not automatically, and this article is not legal advice. They can still breach a model licence, an acceptable-use rule, or your organisation’s policy, and they can be reckless if you expose them to users or tools.</p>
+<p><strong>Q: Can I report a Llama jailbreak to Meta?</strong><br/>
+A: For Meta-hosted products or official programs, use the channel Meta currently publishes. For a server you operate, the bug is often in <em>your</em> deployment. Do not “report” a bypass by posting the prompt in a public model-card comment.</p>
+<p><strong>Q: Does open-weight always mean less safe than a closed model?</strong><br/>
+A: No. You can, in principle, add stronger logging and stricter guards than a consumer chat offers. You can also do nothing. The range is wide; the work is yours.</p>
+<p><strong>Q: What should we do this week?</strong><br/>
+A: Inventory every checkpoint and API in use, flag any unofficial “uncensored” models, and do not let those models call tools until security and legal have agreed a purpose and a guard layout.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/30-grok-jailbreak.en.html">Previous: Grok Jailbreak: what it means, how xAI approaches Grok safety, and how to report issues</a>
+    <a href="/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html">Next: Jailbreak myths vs facts: building a jailbreak-resistant app and legal LLM red teaming</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

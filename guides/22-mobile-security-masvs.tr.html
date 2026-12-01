@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OWASP MASVS ile mobil uygulama güvenliği testi: yasal, savunmacı bir yol — SiberAI Kaynaklar</title>
+  <meta name="description" content="Mobil uygulamalar, tam olarak kontrol etmediğiniz aygıtlarda jetonlar, kişisel veri ve bazen ödeme akışları taşır. OWASP’in Mobil Uygulama Güvenliği…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OWASP MASVS ile mobil uygulama güvenliği testi: yasal, savunmacı bir yol — SiberAI Kaynaklar">
+  <meta property="og:description" content="Mobil uygulamalar, tam olarak kontrol etmediğiniz aygıtlarda jetonlar, kişisel veri ve bazen ödeme akışları taşır. OWASP’in Mobil Uygulama Güvenliği…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OWASP MASVS ile mobil uygulama güvenliği testi: yasal, savunmacı bir yol — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Mobil uygulamalar, tam olarak kontrol etmediğiniz aygıtlarda jetonlar, kişisel veri ve bazen ödeme akışları taşır. OWASP’in Mobil Uygulama Güvenliği…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "OWASP MASVS ile mobil uygulama güvenliği testi: yasal, savunmacı bir yol",
+      "description": "Mobil uygulamalar, tam olarak kontrol etmediğiniz aygıtlarda jetonlar, kişisel veri ve bazen ödeme akışları taşır. OWASP’in Mobil Uygulama Güvenliği…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html">Mobile app security testing with OWASP MASVS: a legal, defensive path</a></p>
+    <h1>OWASP MASVS ile mobil uygulama güvenliği testi: yasal, savunmacı bir yol</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Mobil uygulamalar, tam olarak kontrol etmediğiniz aygıtlarda jetonlar, kişisel veri ve bazen ödeme akışları taşır. OWASP’in Mobil Uygulama Güvenliği Doğrulama Standardı (MASVS), karşısında test edebileceğiniz bir güvenlik gereksinimleri kümesidir; eşlik eden test rehberi (MASTG) bu testlerin yaygın olarak nasıl yapıldığını anlatır. Bu yazı, sahip olduğu, geliştirdiği veya yazılı izinle değerlendirdiği bir uygulamayı test etmeye yetkili kişiler içindir. Bir jailbreak öğreticisi, mağazadan yan yükleme rehberi veya başkalarının trafiğini dinleme tarifı değildir.</p>
+<p>Önce izin ve kapsam gelir. Yalnızca şunları test edin:</p>
+<ul>
+<li>kuruluşunuzun yayımladığı, donatmanıza izinli olduğunuz bir yapıdaki bir uygulama,</li>
+<li>bilinçli olarak eğitsel bir laboratuvar veya resmi bir kurs ortamı,</li>
+<li>veya bir sözleşmenin, hata ödülü politikasının veya yazılı bir işin izin verdiği ve yalnızca o kapsam içindeki bir üçüncü taraf uygulama.</li>
+</ul>
+<p>Mağazadan rastgele bir uygulamayı çekip üzerinde “pratik” yapmayın. Meslektaşlarınızdan, banka uygulamalarını da tutan kişisel telefonlara kayıtdışı yapılar kurmalarını istemeyin. Üretim müşteri verisi değil, test hesaplarıyla, ayrılmış bir test aygıtı veya resmi bir öykünücü kullanın.</p>
+<p>Bir test, sahip olmadığınız bir aygıtta başka bir şirketin korumalarını atlatmayı gerektiriyorsa durun. Bu, bu seride “araştırma” değildir; kapsam dışıdır.</p>
+<p>Kapsamı yazılı tutmak, sonradan “biz yalnızca bakmıştık” demekten daha ucuzdur. Yapı numarası, test hesabı, kullanılan aygıt ve izin belgesinin tarihi aynı notta durmalıdır. Bu dört satır, bir bulguyu yayımlamadan önce size ve hukuka aynı soruyu sorar: buna gerçekten izinli miydik? Yanıt net değilse testi durdurun. Laboratuvar defteri, araç kadar temeldir ve beş dakikadan uzun sürmez; her oturumun başında açın, sonunda kapatın, tarih atın. Aynı deftere “bu oturumda üretim verisi yok” satırını da ekleyin ki yarın kimse kuşku duymasın. Bu alışkanlık, yeni gelen bir testçiye de ilk günde gösterilmelidir.</p>
+<p>Küçük bir ekipte bile bu defter paylaşılan, erişim denetimli bir yerde durabilir. Kişisel bir dizüstünün masaüstünde unutulan ekran görüntüleri, test verisinin en sık sızdığı yerlerden biridir. Oturum bitince görüntüleri silin veya kasaya alın, test hesabını kapatın ve aygıtı envantere geri verin. Bu üç adım, bir MASVS maddesi kadar sıkıcı ve bir o kadar önemlidir; çünkü en temiz test bile dağınık bir laboratuvarda kişisel veriye dönüşebilir. Yazın, uygulayın, ayda bir defteri gözden geçirin.</p>
+<h2>MASVS ne işe yarar</h2>
+<p>MASVS, <em>gereksinimleri</em> (makul ölçüde güvenli bir uygulamanın ne yapması gerektiğini) mimari, depolama, kriptografi, kimlik doğrulama, ağ iletişimi, platform etkileşimi, kod niteliği ve dayanıklılık gibi gruplarda düzenler. Tam numaralandırma ve profiller standart evrildikçe değişir; bir blog yazısını ezberlemek yerine her zaman güncel resmi OWASP sayfalarını okuyun.</p>
+<p>Bir savunmacı veya ürün sahibi için standart işe yarar çünkü “mobil güvenlik”i bir sürüm incelemesine koyabileceğiniz bir kontrol listesine çevirir:</p>
+<ul>
+<li><strong>Aygıttaki veri.</strong> Ne saklanıyor, bir platform API’siyle şifreleniyor mu ve kaldırma işleminden sonra istemediğiniz yerlerde (günlükler, yedekler, önbellekler, ekran görüntüleri) yaşıyor mu?</li>
+<li><strong>Uygulamanın sunucularınızla nasıl konuştuğu.</strong> TLS beklenir; sertifika sabitleme, işletim maliyeti olan bir tasarım seçimidir (süresi dolmuş sabitlemeler kullanıcıları kilitler). Açık metin bir bulgudur.</li>
+<li><strong>Kimlik doğrulama ve oturum işleme.</strong> Jetonlar dünyaya açık depolamada yaşamamalıdır; çıkış yalnızca yerel ekranı değil, sunucu tarafını da geçersiz kılmalıdır; MFA, uygulamanın arkasındaki hesap için hâlâ geçerlidir.</li>
+<li><strong>Platform özellikleri.</strong> Pano, bildirimler, derin bağlantılar, uygulama uzantıları ve yedekler, onları varsayılan olarak özel kabul ederseniz veri sızdırabilir.</li>
+<li><strong>Tedarik zinciri.</strong> Üçüncü taraf SDK’lar beklemediğiniz veriyi gönderebilir. Onları envantere alın.</li>
+</ul>
+<p>Dayanıklılık ve kurcalama karşıtı gereksinimler bazı tehdit modelleri için vardır (örneğin yüksek değerli finansal uygulamalar). Yukarıdaki kontrollerin yerini tutmazlar ve bu yazı onları nasıl bozacağınızı anlatmaz.</p>
+<h2>Yasal bir test ritmi</h2>
+<ol>
+<li><strong>Yapıyı, hesapları ve veriyi anlaşın.</strong> Bir önizleme arka ucunu tercih edin. Uygulama sürümünü kaydedin.</li>
+<li><strong>Profilinize uyan resmi MASVS gereksinimlerini eşleyin</strong> (birçok iş uygulaması için L1 tarzı taban çizgisi artı depolama ve ağ grupları başlangıç noktasıdır — resmi belgedeki güncel adları denetleyin).</li>
+<li><strong>Kontrol ettiğiniz bir aygıtta depolamayı ve günlüklemeyi inceleyin.</strong> Resmi platform araçlarını kullanın (kullanmanıza izinli aygıt dosya görünümleri, resmi hata ayıklama yapıları, satıcı belgeleri). Jetonlara ve kişisel veriye fazla açık yerlerde bakın.</li>
+<li><strong>Angajman ve yapı izin veriyorsa, yalnızca size ait hesaplarla, bir laboratuvarda <em>sizin</em> sunucularınıza giden ağ trafiğini inceleyin.</strong> Bu seride sonraki Burp yazısı yetkili web dinlemesini ele alır; aynı izin kuralı geçerlidir.</li>
+<li><strong>Kimlik doğrulamayı ve oturumu inceleyin.</strong> Çıkış yapın, iptal edin, döndürün. Bir test hesabında çalınmış yerel bir jetonun tasarımdan uzun yaşamadığını doğrulayın. Gerçek müşteri oturumlarıyla deneme yapmayın.</li>
+<li><strong>Bulguları bir kupa ekran görüntüsü olarak değil, bir MASVS başvurusu ve bir düzeltmeyle gereksinim boşlukları olarak yazın.</strong></li>
+</ol>
+<h2>Kısa bir inceleme tablosu</h2>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Sürüm incelemesinde soru</th>
+<th>Tipik kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yerel depolama</td>
+<td>Başka bir uygulama veya bir yedek bu jetonu okuyabilir mi?</td>
+<td>Platform anahtarlığı, asgari depolama, kısa ömürlü jetonlar</td>
+</tr>
+<tr>
+<td>Ağ</td>
+<td>Açık metin mümkün mü ve sertifika denetleniyor mu?</td>
+<td>Yalnızca TLS, güncel kitaplıklar, sabitleme yapıyorsanız bir plan</td>
+</tr>
+<tr>
+<td>Oturum</td>
+<td>Çıkış sunucuya ulaşıyor mu?</td>
+<td>Sunucu tarafı geçersiz kılma, yenileme döndürme</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Ekran görüntüleri, panolar veya derin bağlantılar sızdırıyor mu?</td>
+<td>Maskeleme, bayraklar, izin listeli bağlantılar</td>
+</tr>
+<tr>
+<td>SDK’lar</td>
+<td>API’miz dışında hangi veri uygulamadan çıkıyor?</td>
+<td>Envanter, sözleşmeler, kapatma yolu</td>
+</tr>
+</tbody>
+</table>
+<p>Sürüm notunu yazarken test jetonlarını ve müşteri kimliklerini gelişigüzel sohbetin dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> kontrol listesini daha kısa bir iç standarda çevirmenize yardım edebilir. <a href="https://siberai.net/tr/security">Güvenlik notları</a> laboratuvar çıktısının istemlerin dışında kalmasının nedenidir ve yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<p>Kısa bir mobil güvenlik alışkanlığı yalnızca yayın öncesi bir testte değil, tasarımda da yer almalıdır. Yeni bir SDK veya yeni bir derin bağlantı eklenirse, yapı yayımlanmadan önce aynı depolama ve veri çıkışı sorularını sorun. O on dakikalık durak, bir mağaza incelemesinde veya bir olayda geç bir bulgudan ucuzdur. Yanıtları sürüm etiketinin yanına yazın ki sonraki inceleyen sıfırdan başlamasın ve laboratuvar aygıtı envanterini aynı notun yanında tutun ki test donanımı kişisel bir çantaya kaybolmasın.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Resmi izin, ayrılmış bir aygıt ve test hesapları her araçtan önce gelir.</li>
+<li>MASVS bir gereksinim kümesidir; ezberlenmiş bir numara listesi değil, güncel resmi belgeyi kullanın.</li>
+<li>Depolama, aktarım, oturumlar, platform özellikleri ve SDK’lar olağan taban çizgisidir.</li>
+<li>Boşlukları bir düzeltmeyle, gereksinimlere karşı bildirin.</li>
+<li>Başkalarının uygulamalarını, jailbreak’leri veya kayıtdışı atlatmaları pratik kabul etmeyin.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Kamuya açık mağazadaki bir üretim uygulamasını test edebilir miyim?</strong><br/>
+C: Yalnızca sahibinin politikası veya sözleşmeniz izin veriyorsa ve gerekiyorsa yalnızca test hesaplarıyla. Birçok program başka kullanıcıları etkileyen testleri yasaklar. Kuşkunuz varsa bir önizleme yapısı kullanın.</p>
+<p><strong>S: Köklenmiş veya jailbreak’li bir telefon gerekir mi?</strong><br/>
+C: Özellikle bir hata ayıklama yapınız ve resmi araçlarınız varsa, taban çizgisi incelemesinin büyük bir kısmı için hayır. Haklarınızın olmadığı bir aygıtta başka bir tarafın kontrollerini atlatan yöntemler burada kapsam dışıdır.</p>
+<p><strong>S: MASVS bir sertifika mıdır?</strong><br/>
+C: Karşısında değerlendirme yapabileceğiniz bir standarttır. Bir satıcı bir sertifika programı sunabilir; bu, gereksinimleri okumaktan ve yetkili testler yapmaktan ayrıdır.</p>
+<p><strong>S: Ne sıklıkla yeniden test etmeliyiz?</strong><br/>
+C: Önemli SDK, kimlik doğrulama veya depolama değişikliklerinden sonra ve gerçekten tutabileceğiniz düzenli bir sürüm ritminde. Terk edilmiş bir sürüm üzerine yıllık bir rapor tiyatrodur.</p>
+<p><strong>S: Çapraz platform çerçeveleri ne olacak?</strong><br/>
+C: Gereksinimler yine geçerlidir. Depolama yolları ve günlükleme varsayılanları farklıdır; yayımladığınız her platformda doğrulayın.</p>
+<p><strong>S: API zaten test edildiyse ağ testlerini atlayabilir miyiz?</strong><br/>
+C: API bulgularını yeniden kullanabilirsiniz ama uygulama hâlâ jetonları kötü saklıyor veya belirli bir yapıda açık metne izin veriyor olabilir. İstemciyi de test edin.</p>
+<p><strong>S: Küçük bir ekip bu ay nereden başlamalı?</strong><br/>
+C: Güncel MASVS taban çizgisini okuyun, ayrılmış bir aygıtta bir önizleme yapısı alın ve oturum jetonunun nerede yaşadığını ve çıkışın onu sunucuda geçersiz kılıp kılmadığını denetleyin.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/21-siem-log-monitoring.tr.html">Önceki: SIEM ve günlük izleme temelleri: ne toplanır, ne sorgulanır ve boğulmamak</a>
+    <a href="/siberai-kaynaklar/guides/23-burp-suite-authorized.tr.html">Sonraki: Yetkili web testi için Burp Suite temelleri: dikkatli bir ilk hafta</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

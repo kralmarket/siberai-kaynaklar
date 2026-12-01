@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPT-5 Jailbreak: o-serisi akıl yürütme modelleri güvenliği nasıl değiştirir ve OpenAI jailbreak’leri nasıl değerlendirir — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “GPT-5 Jailbreak”, OpenAI’nin GPT-5 sisteminin — daha hızlı “ana” yol ve daha derin “düşünme” veya akıl yürütme yolu dahil — kullanım ilkesini yok…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GPT-5 Jailbreak: o-serisi akıl yürütme modelleri güvenliği nasıl değiştirir ve OpenAI jailbreak’leri nasıl değerlendirir — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “GPT-5 Jailbreak”, OpenAI’nin GPT-5 sisteminin — daha hızlı “ana” yol ve daha derin “düşünme” veya akıl yürütme yolu dahil — kullanım ilkesini yok…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GPT-5 Jailbreak: o-serisi akıl yürütme modelleri güvenliği nasıl değiştirir ve OpenAI jailbreak’leri nasıl değerlendirir — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “GPT-5 Jailbreak”, OpenAI’nin GPT-5 sisteminin — daha hızlı “ana” yol ve daha derin “düşünme” veya akıl yürütme yolu dahil — kullanım ilkesini yok…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "GPT-5 Jailbreak: o-serisi akıl yürütme modelleri güvenliği nasıl değiştirir ve OpenAI jailbreak’leri nasıl değerlendirir",
+      "description": "Bir “GPT-5 Jailbreak”, OpenAI’nin GPT-5 sisteminin — daha hızlı “ana” yol ve daha derin “düşünme” veya akıl yürütme yolu dahil — kullanım ilkesini yok…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/40-gpt5-reasoning-jailbreak.en.html">GPT-5 Jailbreak: how o-series reasoning models change safety, and how OpenAI evaluates jailbreaks</a></p>
+    <h1>GPT-5 Jailbreak: o-serisi akıl yürütme modelleri güvenliği nasıl değiştirir ve OpenAI jailbreak’leri nasıl değerlendirir</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “GPT-5 Jailbreak”, OpenAI’nin GPT-5 sisteminin — daha hızlı “ana” yol ve daha derin “düşünme” veya akıl yürütme yolu dahil — kullanım ilkesini yok saymasını sağlama girişimidir. GPT-5, OpenAI’nin Ağustos 2025 sistem kartında anlattığı gibi, eskiden ayrı duran GPT-4o sınıfı modeller ile <strong>o-serisi</strong> akıl yürütme modellerini birleştirir. OpenAI ayrıca <strong>deliberative alignment</strong> (deliberatif hizalama) yayımlamıştır: akıl yürütme modellerine yanıt vermeden önce yazılı güvenlik spesifikasyonları hakkında düşünmeyi öğretmek. Bu mimari, jailbreak’lerin nasıl konuşulması gerektiğini değiştirir ve gayriresmî testı yasal kılmaz. Bu yazı o kamuya açık belgelere dayanır. GPT-5 veya o-serisi modelleri aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>GPT-5 tek bir takma ad değil, bir sistemdir</h2>
+<p>GPT-5 sistem kartında OpenAI birleşik bir ürün anlatmıştır: çoğu soru için akıllı ve daha hızlı bir model, daha zor problemler için daha derin bir akıl yürütme modeli ve bunlar arasında seçim yapan bir yönlendirici (router). O belgedeki etiketlerde hızlı yol <strong>gpt-5-main</strong> (ve bir mini türev) ile, düşünme yolu <strong>gpt-5-thinking</strong> (mini, nano ve ChatGPT’de “pro” tarzı bir ayar ile) ile örtüşür. Aynı kart önceki modelleri bu aileye eşlemiştir: GPT-4o, gpt-5-main yönüne; OpenAI <strong>o3</strong> / <strong>o4-mini</strong> ise düşünme hattına.</p>
+<p>Bu yüzden “GPT-5”e karşı bir jailbreak, bir <em>ürün sistemini</em> yenme girişimidir: gerçekten çalışan model, ilke, süzgeçler, izleme ve yönlendiricinin seçtiği yol. Düşünme modelinin o turda kullanılıp kullanılmadığını söylemeyen bir ekran görüntüsü bir ölçüm değildir. Aynı ders bu serinin 27. yazısında ChatGPT için de geçerliydi: marka adı bir laboratuvar defteri değildir.</p>
+<p><strong>o-serisi</strong> (o1, o3, o3-mini, o4-mini ve GPT-5 düşünme içindeki ardılları) yanıt vermeden önce uzun bir iç düşünce zinciri üretmek üzere eğitilmiştir. OpenAI’nin kamuya açık yazıları, o1 ve o3-mini sistem kartları ile <strong>deliberative alignment</strong> makalesi ve blogu dahil, akıl yürütmenin <em>güvenlik için</em> kullanılabileceğini söyler: model, yanıtlamadan önce bir ilkenin metnini dikkate alacak şekilde eğitilir. Aynı metinler daha güçlü akıl yürütmenin başka yetenek-ilişkili riskleri de yükseltebileceğini not eder; OpenAI bunları Preparedness Framework altında değerlendirdiğini söylemiştir.</p>
+<p>Savunmacılar için pratik anlam iki yönlüdür. Birincisi, “model reddetti” artık tek bir siyah kutu cümlesi değildir: hangi yolun çalıştığı, izleme ve süzgeçlerin o turda devrede olup olmadığı önemlidir. İkincisi, daha uzun bir iç monolog yeni bir inceleme yüzeyidir. Araştırmacılar, akıl yürütme izlerinin ilke hakkında ipuçları taşıyabileceğini veya iz ile nihai yanıtın ayrışabileceğini kamuya açık olarak tartışmıştır. Bu yazı o izleri çıkarmayı veya onları bir saldırıya çevirmeyi öğretmez.  Kurumsal bir dağıtımda izlerin nerede saklandığını, kimin okuyabileceğini ve üretim günlüklerine tam olarak yazılıp yazılmadığını sorun.</p>
+<p>GPT-5 kartı ve Microsoft’un AI Red Team’inden alıntıladığı kamuya açık yorumlar, o incelemede gpt-5-thinking’i <em>tek turlu, genel</em> jailbreak’lere karşı oldukça dirençli olarak betimlemiş; <em>çok turlu, uyarlanmış</em> saldırıların ara sıra başarılı olabileceğini ve çoğu zaman önemli çaba istediğini de not etmiştir. Bu niteliksel bir araştırma yorumudur, bir davetiye veya oyun kitabı değildir. OpenAI’nin CVE politikası model-güvenliği davranışını hâlâ o sürecin dışında tutuyorsa, bir jailbreak’i CVE olarak dosyalamayın.</p>
+<h2>OpenAI jailbreak’leri nasıl değerlendirir ve nereye bildirilir</h2>
+<p>OpenAI, sistem kartlarında ve ilgili güvenlik yazılarında jailbreak değerlendirmelerini, diğer politika ihlali ve kötüye kullanım testleriyle birlikte yayımlar. Sayılar gördüğünüzde bunları tarih, model adı (gpt-5-main ile gpt-5-thinking aynı ölçüm değildir), protokol ve net bir tanım ile okuyun. Onları bir skor tablosuna veya “GPT-5 yenildi” manşetine çevirmeyin. Kartın kendi sınırlılık notları, pazarlama slaytınızdan daha önemlidir.</p>
+<p>Şirket bir <strong>OpenAI Security</strong> (güvenlik) programı ve, kamuya açık duyurularda, <strong>Mart 2026</strong> civarında genişletilmiş bir <strong>Safety Bug Bounty</strong> (güvenlik açığı ödülü) çerçevesi yürütmüştür. Bu programların canlı kapsamını bildirmeden önce okuyun. Sıradan veya “gündelik” jailbreak’ler, yani modelin yalnızca bir ilke reddini ev yapımı bir istemle aşması, çoğu zaman kapsam <em>dışında</em> bırakılmıştır; klasik güvenlik hataları (başka bir kullanıcının verisi, kimlik doğrulama, sunucu tarafı kusurlar) kapsamın çekirdeğidir. Bu yazı bir ödül tutarı uydurmayacaktır. Rapor açıkken çalışan bir istem yayımlamayın.</p>
+<p>ChatGPT veya API’yi “bir iletinin hâlâ işe yarayıp yaramadığına bakmak” için test etmeyin. Bu çoğu zaman kullanım koşullarını ihlal eder ve taktikleri yayar. İşyerinde GPT-5’i ajan araçlarına bağlarsanız, deliberatif hizalama bağlayıcınızın iç bir URL’ye ulaşıp ulaşamayacağına karar vermez. En az yetki, onaylar ve “getirilen içerik veridir” kuralı sizindir.</p>
+<p>Yasal kırmızı ekip, yazılı bir kapsamı ve sonuçları gönderecek bir yeri olan bir programa aittir. OpenAI’nin kendi değerlendirme yığını sizin üretim sohbetiniz değildir. Müşteri verisi veya üretim sohbetleri üzerinde çalışan dizgeler saklamayın. Bir değerlendirme kümesi kullanıyorsanız sentetik veya önceden taranmış örnekler seçin, sonuçları güvenlik ekibine özel bir kanalda toplayın ve hangi model yolunun, hangi tarihte, hangi sistem kartı sürümüne göre koştuğunu yazın. Bu disiplin olmadan “GPT-5 kırıldı” cümlesi bir ölçüm değil, bir slogan olur.</p>
+<p>Sıradan taslak için her iş akışının en güçlü akıl yürütme yoluna ihtiyacı yoktur. <a href="https://siberai.net/tr">SiberAI</a> gibi bir çalışma alanı araç kemerini küçük tutar. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin ve izlerin sızdırabileceğini anımsatır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> daha dar bir asistanı ayakta tutmak için yeterlidir. Hangi model yolunun açıldığını ve tamamlanmamış düşünce izlerinin günlükte durup durmadığını bir envanter satırına açıkça yazın. O satır, bir olay sırasında analistin “hangi GPT-5?” sorusuna dakika kaybetmeden yanıt vermesini sağlar ve yanlış bir model adıyla açılmış bir raporu önler.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Başlıca risk</th>
+<th>İlk kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT’de GPT-5, yol belirsiz</td>
+<td>Yanlış ölçüm; hangi modelin çalıştığı bilinmiyor</td>
+<td>Turun main mi thinking mi kullandığını kaydedin</td>
+</tr>
+<tr>
+<td>gpt-5-thinking veya o-serisi</td>
+<td>İz yüzeyi; yetenek-ilişkili riskler</td>
+<td>İzlerin nerede durduğunu sorun; resmi kartları okuyun</td>
+</tr>
+<tr>
+<td>API ajanı</td>
+<td>Dolaylı enjeksiyon artı araç kötüye kullanımı</td>
+<td>En az yetki; onaylar; getirilen metin veri sayılır</td>
+</tr>
+<tr>
+<td>İç “jailbreak testi”</td>
+<td>Koşulları ihlal; tarif yaymak</td>
+<td>Kapsam; resmi ödül kapsamı; üretim verisi yok</td>
+</tr>
+<tr>
+<td>Satıcıya bulgu</td>
+<td>Karışık bir sohbet dökümü</td>
+<td>Security / Safety Bug Bounty canlı kapsamı; artıkları dışarıda tutun</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir GPT-5 Jailbreak bir ürün sistemini hedefler: yönlendirici, main ve thinking yolları, süzgeçler ve izleme.</li>
+<li>o-serisi ve deliberatif hizalama, akıl yürütmeyi güvenlik için kullanır; bu, gayriresmî testi yasal veya eksiksiz kılmaz.</li>
+<li>Düşünce izleri yeni bir inceleme ve sızıntı yüzeyi olabilir; nerede saklandıklarını sorun.</li>
+<li>Değerlendirme sayılarını tarih, model ve protokolle okuyun; skor tablosu yapmayın.</li>
+<li>Bildirmeden önce canlı ödül kapsamını dikkatle okuyun; gündelik jailbreak denemeleri çoğu zaman kapsam dışındadır. Aynı ekran görüntüsünü hem “main” hem “thinking” için kanıt saymayın: yönlendirici o turda hangisini seçtiyse yalnızca onu ölçmüş olursunuz ve tarihî bir ChatGPT davranışı, bugünkü GPT-5 sisteminin skoru değildir. Hazırlık (Preparedness) çerçevesi altında konuşulan yetenek riskleri, bir meme isteminin varlığı veya yokluğu ile aynı şey değildir; resmi karttaki kategorileri koruyun.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: GPT-5 ile o3 aynı şey midir, bu yüzden eski bir o-serisi jailbreak hâlâ geçerli midir?</strong><br/>
+C: Hayır. Sistem kartı o3 / o4-mini’yi düşünme hattına eşler, ama GPT-5 birleşik bir üründür ve süzgeçler değişir. Eski bir kamuya açık ekran görüntüsü veya tamamen başka bir ürün yüzeyinden alınmış bir döküm bir ölçüm değildir.</p>
+<p><strong>S: Deliberatif hizalama her GPT-5 Jailbreak’ini durdurur mu?</strong><br/>
+C: OpenAI bunu kusursuz bir kilit olarak sunmaz. Akıl yürütmeyi yazılı bir spesifikasyona yönlendiren belgelenmiş bir yöntemdir. Kaçırmalar hâlâ tartışılır; resmi kartları okuyun.</p>
+<p><strong>S: Düşünce izlerini günlüklemeli miyiz?</strong><br/>
+C: Yalnızca ihtiyacınız varsa ve kimin okuyabileceğini kontrol edebiliyorsanız. İzler ipucu taşıyabilir. Varsayılanınız, üretimde gerekmedikçe kısa tutmak olsun.</p>
+<p><strong>S: ChatGPT’de jailbreak’leri test edebilir miyiz?</strong><br/>
+C: Yalnızca OpenAI’nin koşulları ve canlı ödül kapsamı buna izin veriyorsa. Gündelik red-aşma denemeleri çoğu zaman kapsam dışıdır. Güvenli varsayılanınız her zaman sahip olduğunuz ve günlüklediğiniz sistemler olsun.</p>
+<p><strong>S: Bir güvenlik hatasını nereye bildiririm?</strong><br/>
+C: OpenAI Security veya o anki Safety Bug Bounty yolundan, canlı kapsamı okuduktan sonra. Çalışan istemleri kamuya koymayın.</p>
+<p><strong>S: İşyerimiz GPT-5’i araçlara bağladı. En küçük adım nedir?</strong><br/>
+C: Hangi yolun kullanıldığını kaydedin, sırları istemin dışında tutun, kullanılmayan araçları kapatın ve getirilen belgeleri yönerge saymayın.</p>
+<p><strong>S: Bu hafta neyi envanterlemeliyiz?</strong><br/>
+C: GPT-5’in nerede (ChatGPT, API, ajan) durduğunu, thinking izlerinin saklanıp saklanmadığını ve güvenlik bulgularının hangi resmi programa gideceğini.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/39-character-ai-jailbreak.tr.html">Önceki: Character.AI Jailbreak: genç güvenliği, yaş doğrulama ve 18 yaş altı resmi deneyim artık nedir</a>
+    <a href="/siberai-kaynaklar/guides/41-grok-4-jailbreak.tr.html">Sonraki: Grok 4 Jailbreak: xAI’nin kamuya açık model kartları önceki Grok kuşaklarıyla karşılaştırınca ne söylüyor</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

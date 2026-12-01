@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MFA, passkeys and account takeover prevention: a practical defence for 2026 — SiberAI Kaynaklar</title>
+  <meta name="description" content="A password alone is no longer a reasonable control for email, admin panels, or any account that can reset other accounts. Multi-factor authentication (MFA)…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MFA, passkeys and account takeover prevention: a practical defence for 2026 — SiberAI Kaynaklar">
+  <meta property="og:description" content="A password alone is no longer a reasonable control for email, admin panels, or any account that can reset other accounts. Multi-factor authentication (MFA)…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MFA, passkeys and account takeover prevention: a practical defence for 2026 — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A password alone is no longer a reasonable control for email, admin panels, or any account that can reset other accounts. Multi-factor authentication (MFA)…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "MFA, passkeys and account takeover prevention: a practical defence for 2026",
+      "description": "A password alone is no longer a reasonable control for email, admin panels, or any account that can reset other accounts. Multi-factor authentication (MFA)…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/18-mfa-passkeys-ato.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/18-mfa-passkeys-ato.tr.html">MFA, geçiş anahtarları ve hesap ele geçirme önleme: 2026 için pratik bir savunma</a></p>
+    <h1>MFA, passkeys and account takeover prevention: a practical defence for 2026</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A password alone is no longer a reasonable control for email, admin panels, or any account that can reset other accounts. Multi-factor authentication (MFA) and, where the service offers them, passkeys reduce the value of a stolen password. This guide explains the options, the attacks they actually stop, and the recovery mistakes that undo the work. It is a defensive article. It does not describe how to bypass MFA, intercept codes, or take over someone else’s account.</p>
+<h2>What “something else besides the password” is for</h2>
+<p>Account takeover often starts with a password that was reused, phished, or leaked from another site. MFA adds a second test — a device you have, a prompt you approve, or a key bound to the site. The aim is that a password file, by itself, should not be enough.</p>
+<p>Not every second factor is equal:</p>
+<ul>
+<li><strong>Phishable factors.</strong> One-time codes sent by SMS or typed from an authenticator app can still be requested by a fake site if the person types them in. They are much better than a password alone, and they are not the ceiling.</li>
+<li><strong>Phishing-resistant factors.</strong> Passkeys (usually FIDO2 / WebAuthn) and hardware security keys bind the login to the real origin of the site. A look-alike page should not be able to complete the ceremony. That is the direction standards bodies and major platforms have been pushing.</li>
+<li><strong>“MFA” that is only an email link</strong> depends on the security of the mailbox. If the mailbox is the recovery path for everything else, protect it first.</li>
+</ul>
+<p>The earlier article in this series on password hashing still matters: MFA is not a reason to store passwords badly. The two controls stack.</p>
+<h2>A rollout order that works for small teams</h2>
+<ol>
+<li><strong>Inventory accounts that can reset others.</strong> Email, identity provider, domain registrar, cloud root, password vault, and source-control owners go first. If those fall, MFA on a marketing blog will not save you.</li>
+<li><strong>Turn on the strongest factor the service offers</strong>, starting with those accounts. Prefer passkeys or a hardware key. Use an authenticator app if that is all you have. Use SMS only as a last resort, and not as the only path for a privileged user if a better option exists.</li>
+<li><strong>Enrol more than one factor or device</strong> for each privileged person. A single phone at the bottom of a lake is an outage, or a reason to use a weak recovery path.</li>
+<li><strong>Design recovery before you need it.</strong> Official backup codes, stored in the vault, or a second key in a sealed place your policy describes, beat an informal “just email IT.” Informal recovery is how takeover finishes after MFA was “on.”</li>
+<li><strong>Disable leftover password-only access</strong> and leftover session tokens when a person leaves, and when a device is lost. MFA does not help if an old session remains valid and nobody revokes it.</li>
+<li><strong>Write a short lost-device procedure.</strong> Who is called, which sessions are revoked, which keys are removed, and how the person gets back in. Practise it once.</li>
+</ol>
+<h2>Passkeys, without the marketing fog</h2>
+<p>A passkey is a credential stored in a device or a password manager, used through the browser or OS, and scoped to a site. Users often approve with the same biometrics they already use to unlock the phone. For a defender, the interesting properties are origin binding and the fact that there is no shared secret for the user to type into a fake form.</p>
+<p>Practical caveats:</p>
+<ul>
+<li>Confirm how passkeys are backed up or synced in your environment. A policy that forbids backups but also forbids a second key will lock people out.</li>
+<li>Keep a hardware key as a break-glass for administrators if you can.</li>
+<li>Do not paste attestation or reset tokens into a ticket if a screenshot of “enrolment completed” would do.</li>
+</ul>
+<h2>Recovery is part of the threat model</h2>
+<p>Attackers who cannot break the second factor often try the help desk, the backup code, or the “change the phone number” form. Train people who reset accounts to require a well-defined proof, to use out-of-band checks that are not the same inbox already in doubt, and to log the reset. Rate-limit reset and enrolment. Alert on MFA unenrolment and on recovery-code use for privileged users.</p>
+<h2>A comparison for choosing a factor</h2>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Typical strength against a stolen password</th>
+<th>Typical weakness if you stop here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMS code</td>
+<td>Stops many casual leaks</td>
+<td>SIM and phishing risk; avoid as the only privileged factor</td>
+</tr>
+<tr>
+<td>Authenticator app (typed codes)</td>
+<td>Better than SMS; works offline</td>
+<td>Codes can still be typed into a fake site</td>
+</tr>
+<tr>
+<td>Push prompt</td>
+<td>Convenient</td>
+<td>Fatigue: people approve unexpected prompts; train them to refuse</td>
+</tr>
+<tr>
+<td>Passkey / security key</td>
+<td>Strong origin binding</td>
+<td>Enrolment and recovery must be designed, or you will invent a weak bypass</td>
+</tr>
+</tbody>
+</table>
+<p>When you draft the lost-device procedure, keep backup codes and personal phone numbers out of casual chat. <a href="https://siberai.net/en">SiberAI</a> can help you turn this order into a one-page standard. The <a href="https://siberai.net/en/security">security notes</a> are why secrets stay out of prompts, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Protect the accounts that can reset everything else first.</li>
+<li>Prefer phishing-resistant factors (passkeys, security keys) over typed codes; typed MFA is still far better than a password alone.</li>
+<li>Enrol a second device and write recovery down <em>before</em> a phone is lost.</li>
+<li>Watch help-desk resets, MFA unenrolment and recovery-code use.</li>
+<li>Revoke sessions when people or devices leave.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: If we have passkeys, can we drop passwords tomorrow?</strong><br/>
+A: Only if every important service you use can sign in that way, and you have a tested recovery path. Many organisations will run both for a while. Do not turn passwords off in a way that forces a weak exception process.</p>
+<p><strong>Q: Is biometric data sent to the website?</strong><br/>
+A: On a typical passkey or platform authenticator, the biometric unlocks the key on the device. The site receives a signed assertion, not a fingerprint file. Still, follow the vendor’s documentation for your exact stack.</p>
+<p><strong>Q: Our users hate MFA. Should we skip it on “low risk” apps?</strong><br/>
+A: Skip it only after you have listed what that app can do — including “reset mail” and “export customer data.” Convenience on a privileged app is how takeovers stay cheap.</p>
+<p><strong>Q: Are backup codes a weakness?</strong><br/>
+A: They are a planned residual risk. Treat them like spare keys: limited number, stored in a vault, alert on use, replace after use.</p>
+<p><strong>Q: Does MFA stop all phishing?</strong><br/>
+A: It reduces the value of a stolen password. Phishing-resistant factors also reduce the value of a look-alike login page. It does not stop a user from approving a prompt they did not start, or from installing malware on their own device. Training still matters.</p>
+<p><strong>Q: What should I do if a code prompt appears I did not request?</strong><br/>
+A: Deny it, and if it happens more than once, change the password from a trusted device, review sessions, and tell whoever owns the account. Do not approve “to make it stop.”</p>
+<p><strong>Q: Where do I start this week?</strong><br/>
+A: Turn on a passkey or app-based MFA on your mailbox and your cloud root, print backup codes into the vault, and write the lost-phone steps in ten lines.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.en.html">Previous: Secure coding for defenders: preventing SQL injection and XSS with the actual fixes</a>
+    <a href="/siberai-kaynaklar/guides/19-ransomware-backups-321.en.html">Next: Ransomware preparedness and backups: practising the 3-2-1 rule before you need it</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile app security testing with OWASP MASVS: a legal, defensive path — SiberAI Kaynaklar</title>
+  <meta name="description" content="Mobile applications carry tokens, personal data and sometimes payment flows on devices you do not fully control. OWASP’s Mobile Application Security…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mobile app security testing with OWASP MASVS: a legal, defensive path — SiberAI Kaynaklar">
+  <meta property="og:description" content="Mobile applications carry tokens, personal data and sometimes payment flows on devices you do not fully control. OWASP’s Mobile Application Security…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mobile app security testing with OWASP MASVS: a legal, defensive path — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Mobile applications carry tokens, personal data and sometimes payment flows on devices you do not fully control. OWASP’s Mobile Application Security…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Mobile app security testing with OWASP MASVS: a legal, defensive path",
+      "description": "Mobile applications carry tokens, personal data and sometimes payment flows on devices you do not fully control. OWASP’s Mobile Application Security…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/22-mobile-security-masvs.tr.html">OWASP MASVS ile mobil uygulama güvenliği testi: yasal, savunmacı bir yol</a></p>
+    <h1>Mobile app security testing with OWASP MASVS: a legal, defensive path</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Mobile applications carry tokens, personal data and sometimes payment flows on devices you do not fully control. OWASP’s Mobile Application Security Verification Standard (MASVS) is a set of security requirements you can test against; the companion testing guide (MASTG) describes how those tests are commonly done. This article is for people who are authorized to test an app they own, build, or have written permission to assess. It is not a jailbreak tutorial, a store-sideloading guide, or a how-to for intercepting other people’s traffic.</p>
+<h2>Permission and scope come first</h2>
+<p>Test only:</p>
+<ul>
+<li>an application your organisation ships, in a build you are allowed to instrument,</li>
+<li>a deliberately educational lab or official course environment,</li>
+<li>or a third-party app when a contract, bug-bounty policy, or written engagement says you may, and only within that scope.</li>
+</ul>
+<p>Do not pull a random app from a store and “practise” on it. Do not ask colleagues to install unofficial builds on personal phones that also hold their bank apps. Use a dedicated test device or an official emulator, with test accounts, not production customer data.</p>
+<p>If a test would require bypassing another company’s protections on a device you do not own, stop. That is not “research” in this series; it is out of scope.</p>
+<h2>What MASVS is for</h2>
+<p>MASVS organises <em>requirements</em> (what a reasonably secure app should do) into groups such as architecture, storage, cryptography, authentication, network communication, platform interaction, code quality, and resilience. The exact numbering and profiles change as the standard evolves; always read the current official OWASP pages rather than memorising a blog post.</p>
+<p>For a defender or a product owner, the standard is useful because it turns “mobile security” into a checklist you can put in a release review:</p>
+<ul>
+<li><strong>Data on the device.</strong> What is stored, is it encrypted with a platform API, and does it survive uninstallation in places you did not intend (logs, backups, caches, screenshots)?</li>
+<li><strong>How the app talks to your servers.</strong> TLS is expected; certificate pinning is a design choice with an operational cost (expired pins lock users out). Cleartext is a finding.</li>
+<li><strong>Authentication and session handling.</strong> Tokens should not live in world-readable storage; logout should invalidate the server side, not only the local screen; MFA still applies to the account behind the app.</li>
+<li><strong>Platform features.</strong> Clipboard, notifications, deep links, app extensions and backups can leak data if you treat them as private by default.</li>
+<li><strong>Supply chain.</strong> Third-party SDKs can send data you did not expect. Inventory them.</li>
+</ul>
+<p>Resilience and anti-tamper requirements exist for some threat models (high-value financial apps, for example). They are not a substitute for the controls above, and this article will not describe how to defeat them.</p>
+<h2>A lawful test rhythm</h2>
+<ol>
+<li><strong>Agree the build, the accounts and the data.</strong> Prefer a staging backend. Record the app version.</li>
+<li><strong>Map the official MASVS requirements</strong> that apply to your profile (for many business apps, the L1-style baseline plus the storage and network groups are the place to start — check the current names in the official document).</li>
+<li><strong>Review storage and logging on a device you control.</strong> Use official platform tools (device file views you are allowed to use, official debug builds, vendor documentation). Look for tokens and personal data in places that are too open.</li>
+<li><strong>Review network traffic to <em>your</em> servers</strong> in a lab, with a proxy only if the engagement and the build allow it, and only for accounts you own. The Burp article next in this series covers authorized web interception; the same permission rule applies.</li>
+<li><strong>Review authentication and session.</strong> Log out, revoke, rotate. Confirm a stolen local token, in a test account, does not live longer than the design intended. Do not experiment with real customer sessions.</li>
+<li><strong>Write findings as requirements gaps</strong>, with a MASVS reference and a fix, not as a trophy screenshot.</li>
+</ol>
+<h2>A compact review table</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Question in a release review</th>
+<th>Typical control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local storage</td>
+<td>Could another app or a backup read this token?</td>
+<td>Platform keystore or keychain, minimal storage, short-lived tokens</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Is cleartext possible, and is the certificate checked?</td>
+<td>TLS only, up-to-date libraries, a pinning plan if you pin</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>Does logout reach the server?</td>
+<td>Server-side invalidation, refresh rotation</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Do screenshots, clipboards or deep links leak?</td>
+<td>Masking, flags, allow-listed links</td>
+</tr>
+<tr>
+<td>SDKs</td>
+<td>What data leaves the app besides our API?</td>
+<td>Inventory, contracts, a disable path</td>
+</tr>
+</tbody>
+</table>
+<p>When you write the release note, keep test tokens and customer identifiers out of casual chat. <a href="https://siberai.net/en">SiberAI</a> can help you turn the checklist into a shorter internal standard. The <a href="https://siberai.net/en/security">security notes</a> are why lab output stays out of prompts, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<p>A short mobile security habit also belongs in design, not only in a pre-release test. If a new SDK or a new deep link is added, ask the same storage and data-leaving questions before the build ships. That ten-minute pause is cheaper than a late finding in a store review or in an incident. Write the answers next to the version tag so the next reviewer does not start from zero, and keep the lab device inventory next to the same note so test hardware does not wander into a personal bag.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Official permission, a dedicated device, and test accounts come before any tooling.</li>
+<li>MASVS is a requirement set; use the current official document, not a memorised number list.</li>
+<li>Storage, transport, sessions, platform features and SDKs are the usual baseline.</li>
+<li>Report gaps against requirements, with a fix.</li>
+<li>Do not treat other people’s apps, jailbreaks, or unofficial bypasses as practice.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Can I test on a production app in the public store?</strong><br/>
+A: Only if the owner’s policy or your contract says you may, and only with test accounts if that is required. Many programmes forbid tests that affect other users. When in doubt, use a staging build.</p>
+<p><strong>Q: Do I need a rooted or jailbroken phone?</strong><br/>
+A: Not for a large part of a baseline review, especially if you have a debug build and official tooling. Methods that bypass another party’s controls on a device you do not have rights over are out of scope here.</p>
+<p><strong>Q: Is MASVS a certification?</strong><br/>
+A: It is a standard you can assess against. A vendor may offer a certification programme; that is separate from reading the requirements and doing authorised tests.</p>
+<p><strong>Q: How often should we re-test?</strong><br/>
+A: After significant SDK, authentication or storage changes, and on a regular release cadence you can actually keep. A yearly report on an abandoned version is theatre.</p>
+<p><strong>Q: What about cross-platform frameworks?</strong><br/>
+A: The requirements still apply. Storage paths and logging defaults differ; verify them on each platform you ship.</p>
+<p><strong>Q: Can we skip network tests if the API is already tested?</strong><br/>
+A: You can reuse API findings, but the app may still store tokens badly or allow cleartext on a specific build. Test the client too.</p>
+<p><strong>Q: Where should a small team start this month?</strong><br/>
+A: Read the current MASVS baseline, take a staging build on a dedicated device, and check where the session token lives and whether logout invalidates it on the server.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html">Previous: SIEM and log monitoring basics: what to collect, what to query, and how not to drown</a>
+    <a href="/siberai-kaynaklar/guides/23-burp-suite-authorized.en.html">Next: Burp Suite basics for authorized web testing: a careful first week</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

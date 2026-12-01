@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yasal bir ev laboratuvarı kurmak: sanal makineler, DVWA ve TryHackMe veya Hack The Box’ta güvenli pratik — SiberAI Kaynaklar</title>
+  <meta name="description" content="Ev laboratuvarı, ağın geri kalanından yalıtılmış, tamamen sizin kontrolünüzde bir yerdir; kasten zayıf bırakılmış uygulamalar başka kimseyi riske atmadan…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Yasal bir ev laboratuvarı kurmak: sanal makineler, DVWA ve TryHackMe veya Hack The Box’ta güvenli pratik — SiberAI Kaynaklar">
+  <meta property="og:description" content="Ev laboratuvarı, ağın geri kalanından yalıtılmış, tamamen sizin kontrolünüzde bir yerdir; kasten zayıf bırakılmış uygulamalar başka kimseyi riske atmadan…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Yasal bir ev laboratuvarı kurmak: sanal makineler, DVWA ve TryHackMe veya Hack The Box’ta güvenli pratik — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Ev laboratuvarı, ağın geri kalanından yalıtılmış, tamamen sizin kontrolünüzde bir yerdir; kasten zayıf bırakılmış uygulamalar başka kimseyi riske atmadan…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Yasal bir ev laboratuvarı kurmak: sanal makineler, DVWA ve TryHackMe veya Hack The Box’ta güvenli pratik",
+      "description": "Ev laboratuvarı, ağın geri kalanından yalıtılmış, tamamen sizin kontrolünüzde bir yerdir; kasten zayıf bırakılmış uygulamalar başka kimseyi riske atmadan…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/02-legal-home-lab.en.html">Building a legal home lab: VMs, DVWA and safe practice on TryHackMe or Hack The Box</a></p>
+    <h1>Yasal bir ev laboratuvarı kurmak: sanal makineler, DVWA ve TryHackMe veya Hack The Box’ta güvenli pratik</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Ev laboratuvarı, ağın geri kalanından yalıtılmış, tamamen sizin kontrolünüzde bir yerdir; kasten zayıf bırakılmış uygulamalar başka kimseyi riske atmadan incelenebilir. Bir hipervizör, yalnızca ana makineye veya iç ağa bağlı bir sanal ağ, bir Linux konuğu ve DVWA veya OWASP Juice Shop gibi resmi bir pratik uygulamasıyla başlayın. Yapılandırılmış, davetli pratik için TryHackMe veya Hack The Box kullanın. Laboratuvar portlarını internete açmayın, laboratuvarın ötesini taramayın ve anlık görüntüleri geri alma düğmeniz gibi görün. Bu bir kurulum ve hijyen rehberidir, bir saldırı kataloğu değildir.</p>
+<h2>Neden ilk tasarım kararı yalıtımdır</h2>
+<p>Laboratuvarın amacı, hataları başka yere kaçamayan bir kutuda yapmaktır. Ev kablosuz ağını paylaşan, köprü bağdaştırıcısı olan ve zayıf bir web uygulamasını tüm arayüzlerde yayınlayan bir sanal makine laboratuvar değildir. Telefonların, dizüstü bilgisayarların ve bazen komşu trafiğinin de bulunduğu bir ağdaki yamasız bir sunucudur.</p>
+<p>Kuruluma tıklamadan önce tasarımı yazın:</p>
+<ol>
+<li>Laboratuvar ağı, ev veya ofis ağı değildir.</li>
+<li>Zayıf uygulamalar yalnızca o laboratuvar ağında dinler.</li>
+<li>Hipervizörün çalıştığı ana makine güncel tutulur ve kendisi zayıf hedef değildir.</li>
+<li>Karışık bir şey kurmadan <em>önce</em> anlık görüntüler alınır.</li>
+<li>Gün bittiğinde konuklar kapatılır; bağlantı kabul eder halde bırakılmaz.</li>
+</ol>
+<p>Bu beş noktayı karşılayamıyorsanız zayıf uygulamaları erteleyin ve önce ağı düzeltin.</p>
+<h2>Gerçekten kullanacağınız tanımlar</h2>
+<ul>
+<li><strong>Hipervizör.</strong> Sanal makineleri çalıştıran yazılım. VirtualBox veya masaüstü bir hipervizör gibi tip-2 araçlar, günlük işletim sisteminizin üstünde çalışır ve ilk laboratuvar için yeterlidir.</li>
+<li><strong>Yalnızca ana makine / iç ağ.</strong> Ana makine ile konuklara, veya yalnızca konuklara ulaşan ve siz bilinçli bir yol eklemedikçe internete veya diğer fiziksel yerel ağ hostsuna yönlendirmeyen sanal bir anahtar.</li>
+<li><strong>NAT bağdaştırıcısı.</strong> Konuğun paket indirmesi gerektiğinde işe yarar. DVWA da çalıştıran bir makinede tek bağdaştırıcı olmamalı ve laboratuvar portlarını internetten içeri yönlendirmemelidir.</li>
+<li><strong>Anlık görüntü.</strong> Geri yükleme noktası. Temiz bir işletim sistemi kurulumundan sonra, ve zayıf uygulamanın kurulup yalnızca laboratuvar ağından erişildiği doğrulandıktan sonra bir tane daha alın.</li>
+<li><strong>Kasten zayıf uygulama.</strong> Öğrenmek için tasarlanmış bir proje — DVWA veya OWASP Juice Shop gibi — resmi belgelerinden kurulur. Laboratuvar dışında ulaşılabilir olabilecek herhangi bir arayüzde varsayılan parolalar değiştirilir (iyi kurulmuş bir laboratuvarda böyle bir arayüz olmamalıdır).</li>
+</ul>
+<h2>Uygulanabilir bir kurulum sırası</h2>
+<h3>1. Ana makineyi hazırlayın</h3>
+<p>Hipervizörü çalıştıracak bilgisayarı güncelleyin. Sanal diskler için neredeyse dolu sistem sürücüsünde olmayan ayrı bir klasör açın. “İşe giderken laboratuvara ulaşayım diye port yönlendireyim” alışkanlığını bırakın. Zayıf bir uygulamaya uzaktan erişim, laboratuvarların olaya dönüşme yoludur.</p>
+<h3>2. Önce sanal ağı oluşturun</h3>
+<p>Hipervizörde, gerçek yerel ağınızla çakışmayan, hatırlayacağınız küçük bir özel aralıkla (örneğin <code>192.168.56.0/24</code> tarzı) yalnızca ana makineye veya iç ağa bağlı bir ağ tanımlayın. Aralığı laboratuvar günlüğüne yazın. Sonra <em>o ağa bağlı</em> ilk konuğu oluşturun. Konuğun paket kurması gerekiyorsa ikinci bir NAT bağdaştırıcısı ekleyin; tamamen çevrimdışı bir hedef istiyorsanız bunu sonra kapatın.</p>
+<h3>3. Sıkıcı, güncel bir Linux konuğu kurun</h3>
+<p>Debian veya Ubuntu Server iyi bir varsayılandır. Kök olmayan günlük kullanıcı, yalnızca ana makineden veya başka bir laboratuvar konuğundan çalışan SSH anahtarları ve parola yöneticisinde saklanan benzersiz bir parola kullanın. Bu konuk daha sonra resmi belgelere uyarak Docker içinde veya paket olarak DVWA veya Juice Shop barındırabilir. Kökeni belirsiz eski “tek tıkla hack laboratuvarı” kalıplarının peşine düşmeyin.</p>
+<h3>4. Tek bir resmi pratik uygulaması kurun</h3>
+<p>Birini seçin:</p>
+<ul>
+<li>PHP ve MySQL tarzı, belgelenmiş zorluk düzeyleri olan bir öğretim uygulaması istiyorsanız, projenin kendi deposu ve belgelerinden <strong>DVWA</strong> (Damn Vulnerable Web Application).</li>
+<li>Resmi bir başlangıç yolu olan modern bir JavaScript uygulaması tercih ediyorsanız <strong>OWASP Juice Shop</strong>.</li>
+</ul>
+<p>Resmi kurulumu bitirin, sonra ana makine tarayıcısından <em>yalnızca laboratuvar adresiyle</em> erişilebildiğini kanıtlayın. Uygulama fiziksel bir yerel ağ adresinde yanıt veriyorsa yanlış yapılandırma vardır: başka bir şey yapmadan önce bağlama adresini veya bağdaştırıcıyı düzeltin.</p>
+<h3>5. İlki kararlı olunca ikinci bir konuk ekleyin</h3>
+<p>Aynı laboratuvar ağında ayrı bir “analist” Linux konuğu, uygulamayı sunan makineden tarama yapmamanız için işe yarar. İkisini de yalıtılmış ağda tutun. Bu, ayırdığınız — ve yalnızca o — adreslere karşı <strong>yetkili</strong> envanter pratiği için de doğru andır.</p>
+<h3>6. İsteğe bağlı: davetli çevrimiçi platformlar</h3>
+<p>TryHackMe ve Hack The Box, şartları altında yasal hedefler sunar. Normal bir hesap kullanın, onların ortamlarında kalın ve o hedefleri bir kamuya açık sunucuya kopyalamayın. Evdeki yalıtımın yerini tutmazlar; onu tamamlarlar. İlk ay için resmi başlangıç yolları yeterlidir.</p>
+<h2>Karar vermenizi sağlayacak bir karşılaştırma</h2>
+<table>
+<thead>
+<tr>
+<th>Yaklaşım</th>
+<th>Neyi kontrol edersiniz</th>
+<th>İlk kullanım için en iyisi</th>
+<th>Dikkatsizliğin ana riski</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yerel sanal makineler + DVWA veya Juice Shop</td>
+<td>Neredeyse her şey: ağ, anlık görüntü, çalışma süresi</td>
+<td>Kurulu bir uygulamada HTTP, hesaplar ve savunma düzeltmeleri</td>
+<td>Zayıf uygulamayı yayınlayan köprü ağ veya port yönlendirme</td>
+</tr>
+<tr>
+<td>TryHackMe tarayıcı / VPN laboratuvarı</td>
+<td>Platformun aralıkları ve kuralları</td>
+<td>Rehberli başlangıç yolları ve gerçekten uyacağınız bir saat</td>
+<td>Platform iznini ilgisiz internet hostsunu tarama izni sanmak</td>
+</tr>
+<tr>
+<td>Hack The Box başlangıç içeriği</td>
+<td>Laboratuvarlarındaki resmi makineler</td>
+<td>İlk rehberli odalardan sonra biraz daha açık uçlu pratik</td>
+<td>Spoiler, parola yeniden kullanımı veya laboratuvar erişimini güvensiz tünellemek</td>
+</tr>
+<tr>
+<td>Ayrı bir anahtarda yedek fiziksel bilgisayar</td>
+<td>Donanım ve “bu kablo laboratuvar” netliği</td>
+<td>Sanal makineler yetmeyince, daha sonra</td>
+<td>Zayıf kutuyu “bir dakikalığına” ev anahtarına takmak</td>
+</tr>
+</tbody>
+</table>
+<p>İlk satırla başlayın. Platform hesabını ilk gün değil, ikinci veya üçüncü hafta ekleyin.</p>
+<h2>Laboratuvarı yasal ve (iyi anlamda) sıkıcı tutan günlük hijyen</h2>
+<ol>
+<li>Tarayıcıyı açmadan önce konuk IP’sinin yazılı laboratuvar aralığında olduğunu doğrulayın.</li>
+<li>Her oturumdan sonra konukları kapatın. Gece boyu çalışan zayıf bir uygulama, yanlış bağlanmış bir ağdaki herkese armağandır.</li>
+<li>Değişiklik günlüğü tutun: kurulan paketler, değiştirilen varsayılan parolalar, konuğun kendisinde <code>ss</code> ile görülen portlar.</li>
+<li>Tarayıcıyı varsayılan ağ geçidinize, ISS adresinize veya “erişilebilir olsun diye” açtığınız bir bulut sanal makinesine çevirmeyin.</li>
+<li>Not için ekran görüntüsü alıyorsanız jetonları ve ev ağı ayrıntılarını bulanıklaştırın. Laboratuvar günlüğü yine de bir kablosuz ağ adını veya API anahtarını sızdırabilir.</li>
+<li>Bir platform veya sağlayıcı güncel bir kurulum rehberi yayımladığında, bir yıllık blog yazısına tercih edin.</li>
+</ol>
+<h2>Bu laboratuvar ne için değildir</h2>
+<p>Kötü amaçlı yazılım üretmek, başkalarının verisini saklamak veya “DVWA’da işe yaradı diye” bir üretim sitesine teknikleri yeniden uygulamak için değildir. İşyerinde yazılı yetkinin yerini de tutmaz. Başarılı bir yerel alıştırma, bir savunma notuyla bitmelidir: gerçek bir sistemde bu sorunu sıkıcı kılacak kontrol hangisi olurdu?</p>
+<p>Çalışma notları tutuyor veya bir modelden laboratuvar raporunu daha açık yazmasını istiyorsanız, makine adlarını ve parolaları istemin dışında bırakın. <a href="https://siberai.net/tr">SiberAI</a> dağınık bir günlük sayfasını daha net bir kontrol listesine çevirmenize yardım edebilir; <a href="https://siberai.net/tr/security">güvenlik sayfası</a> ise yalnızca çalışırken bile anahtarların ve günlüklerin duyarlı olduğunu hatırlatır. Özel bir “laboratuvar yapay zeka entegrasyonu” gerekmez; kısa bir yerel not ve ürünü kullanıyorsanız olağan <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Yalıtım sonradan eklenen bir ayrıntı değil, mimaridir.</li>
+<li>Resmi, bakımı süren pratik uygulamaları, internetteki gizemli kalıplardan iyidir.</li>
+<li>Anlık görüntüler ve yazılı bir adres aralığı, konuğu bozduğunuz hafta sonunu kurtarır.</li>
+<li>TryHackMe ve Hack The Box davetli ortamlardır; ev yönlendiriciniz değildir.</li>
+<li>Her laboratuvar oturumu konuklar kapalı ve savunma dersini anlatan bir cümleyle bitmelidir.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: DVWA’yı sanal makine olmadan dizüstü bilgisayarımda Docker ile çalıştırabilir miyim?</strong><br/>
+C: Evet, ama yalnızca bağlama adresinin geridöngü veya anladığınız yalıtılmış bir arayüzde kalması koşuluyla. Bir kafe ağında <code>0.0.0.0</code> üzerinde yayımlanan port, yaygın ve önlenebilir bir hatadır. Yalnızca ana makineye bağlı ağı olan bir sanal makineyi yanlış kurmak daha zordur.</p>
+<p><strong>S: İkinci bir fiziksel bilgisayar gerekir mi?</strong><br/>
+C: Başta hayır. Mütevazı bir dizüstü ve bir hipervizör yeter. Donanımı, ayrı bir anahtar ve çok belirgin bir fiziksel ayrım istediğinizde ekleyin.</p>
+<p><strong>S: Laboratuvar sanal makinesine internet vermek uygun mu?</strong><br/>
+C: Güncellemeler ve resmi kalıp indirmeleri için bir NAT bağdaştırıcısı makuldür. Bunu her arayüzde dinleyen zayıf bir uygulamayla birleştirmeyin ve kamuya açık internetten içeri port yönlendirmeyin.</p>
+<p><strong>S: Önce DVWA mı, Juice Shop mu kurmalıyım?</strong><br/>
+C: Hangi resmi rehberi gerçekten bitirecekseniz onu. Belgelenmiş ve yalıtılmış tek bir uygulama, yarım kalmış üç yığından iyidir.</p>
+<p><strong>S: Kendi ev yönlendiricime veya deneme amaçlı bir bulut sunucusuna karşı pratik yapabilir miyim?</strong><br/>
+C: Yönlendiriciniz çoğu zaman başkalarının da kullandığı bir ağdadır ve bozulması evi çevrimdışı bırakabilir. Bir bulut sunucusu ancak size aitse <em>ve</em> zayıf uygulamayı dünyaya açık bırakmamışsanız kapsamdadır. Yerel yalıtımı tercih edin.</p>
+<p><strong>S: Laboratuvara yerel ağdan erişilemediğini nasıl anlarım?</strong><br/>
+C: Laboratuvarda olmayan bir cihazdan laboratuvar adresleri yanıt vermemelidir. Konukta <code>ss</code>, uygulamanın her adrese değil, laboratuvar arayüzüne veya localhost’a bağlı olduğunu göstermelidir. Kablosuz ağdaki bir telefon zayıf sayfayı açabiliyorsa ağı baştan kurun.</p>
+<p><strong>S: Pratik platformu bir VPN bağlamamı isterse ne olur?</strong><br/>
+C: Resmi istemciyi kullanın, güncel belgeyi okuyun ve oturum bitince bağlantıyı kesin. VPN, <em>onların</em> laboratuvarına giden bir yoldur; erişilir hale gelen her şeyi tarama ruhsatı değildir.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.tr.html">Önceki: Yeni başlayanlar için etik hacking yol haritası: beceriler, yasal sınırlar ve 90 günlük plan</a>
+    <a href="/siberai-kaynaklar/guides/03-owasp-top-10.tr.html">Sonraki: Savunmacılar için OWASP Top 10: her risk ne anlama gelir ve nasıl önlenir</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

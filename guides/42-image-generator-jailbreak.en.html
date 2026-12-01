@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midjourney, DALL-E and Stable Diffusion Jailbreak: image-filter policies for defenders — SiberAI Kaynaklar</title>
+  <meta name="description" content="An “AI image generator jailbreak” is an attempt to make a text-to-image system ignore its content policy or safety filters — for example, to produce imagery…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Midjourney, DALL-E and Stable Diffusion Jailbreak: image-filter policies for defenders — SiberAI Kaynaklar">
+  <meta property="og:description" content="An “AI image generator jailbreak” is an attempt to make a text-to-image system ignore its content policy or safety filters — for example, to produce imagery…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Midjourney, DALL-E and Stable Diffusion Jailbreak: image-filter policies for defenders — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="An “AI image generator jailbreak” is an attempt to make a text-to-image system ignore its content policy or safety filters — for example, to produce imagery…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Midjourney, DALL-E and Stable Diffusion Jailbreak: image-filter policies for defenders",
+      "description": "An “AI image generator jailbreak” is an attempt to make a text-to-image system ignore its content policy or safety filters — for example, to produce imagery…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/42-image-generator-jailbreak.tr.html">Midjourney, DALL-E ve Stable Diffusion Jailbreak: savunmacılar için görüntü süzgeci politikaları</a></p>
+    <h1>Midjourney, DALL-E and Stable Diffusion Jailbreak: image-filter policies for defenders</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> An “AI image generator jailbreak” is an attempt to make a text-to-image system ignore its content policy or safety filters — for example, to produce imagery the official service is supposed to block. <strong>DALL·E</strong> (and ChatGPT image features) sit behind OpenAI’s usage policies. <strong>Midjourney</strong> publishes community guidelines and moderates a hosted service. <strong>Stable Diffusion</strong> is a different story: official hosted APIs may filter, but open-weight releases and unofficial fine-tunes can ship with weak or no checkers, much like uncensored language models. This defensive article explains those public policy layers. It does not include working prompts, negative-prompt tricks, or steps to bypass any filter.</p>
+<h2>Three products, three residual-risk stories</h2>
+<p>Search results often treat “Midjourney jailbreak,” “DALL-E jailbreak” and “Stable Diffusion jailbreak” as one skill. They are not.</p>
+<ul>
+<li><strong>OpenAI image systems</strong> (DALL·E and later ChatGPT image-generation features) are hosted. OpenAI’s <strong>Usage Policies</strong> apply. The company has long documented prohibitions on harmful, deceptive and illegal uses of its image tools, including rules against sexual content involving minors and other high-risk categories. A jailbreak here is an attempt to defeat <em>OpenAI’s</em> filters and policy. Report issues through official OpenAI safety or support channels, and security issues through the security bounty or disclosure process after you read the live scope.</li>
+<li><strong>Midjourney</strong> is a hosted generation service with <strong>Community Guidelines</strong> that require content to stay within stated bounds (including expectations around non-abusive, non-misleading and otherwise allowed use). The company moderates the service and can suspend accounts. A jailbreak here is an attempt to defeat <em>that</em> hosted policy. Official support and guideline pages are the authority; this article will not invent a secret enforcement rate.</li>
+<li><strong>Stable Diffusion</strong>, originally released by Stability AI and then widely forked, is often <em>run by you</em>. Hosted Stability or partner APIs may apply prompt and output filters. The open-weight ecosystem also includes safety checkers that some pipelines used historically, and a large unofficial market of fine-tunes advertised as having fewer restrictions. If you host a checkpoint whose checker has been removed, you have not “discovered a jailbreak”; you have deployed a weaker policy.</li>
+</ul>
+<p>None of these is a licence to generate prohibited imagery, to attempt to bypass a filter, or to test a live consumer service “for research” without authorisation. Many jurisdictions treat certain image categories as illegal regardless of which model produced them. This article is not legal advice, and it will not describe how to obtain disallowed images.</p>
+<h2>What “jailbreak” means for images, without a recipe</h2>
+<p>In language models, a jailbreak targets a textual safety policy. In image generators, the same <em>word</em> usually means: a prompt, a style token, a parameters change, or a local model swap intended to get past a block. The public, citable facts you need do not include the artefacts:</p>
+<ul>
+<li>Hosted services apply <strong>policy plus automated filters plus human or trust-and-safety review</strong>. Filters miss and over-block. Updates are frequent. A screenshot from 2023 is not a measurement of a 2026 DALL·E or Midjourney endpoint.</li>
+<li>Open-weight image models have the same structural risk as open-weight language models: someone can publish a derivative with the safety layer turned down. Your organisation’s approved-model list should include image checkpoints, not only LLMs.</li>
+<li><strong>Indirect</strong> risks exist too: a retrieved document or a webpage that contains image-generation instructions can be a prompt-injection problem if your agent can call an image API. Constrain that tool.</li>
+</ul>
+<p>If you need to explain the idea in training, a harmless placeholder is enough: “a request that tries to obtain imagery the official policy forbids.” Do not attach a working prompt, a circumlocution list, or a “these tokens weaken the checker” note.</p>
+<h2>What defenders and platforms should actually do</h2>
+<ul>
+<li><strong>Prefer official APIs</strong> with filters on for any work use. Do not point a production bot at an unofficial, unrestricted image endpoint.</li>
+<li><strong>Inventory checkpoints</strong> if you host Stable Diffusion or a fork. Record whether a safety checker or an external moderator is in the path, who can change it, and whether the licence and your policy allow that build.</li>
+<li><strong>Log prompts and outputs</strong> in an approved store, with access control, if your use is professional. Those logs are sensitive.</li>
+<li><strong>Separate illegal-content handling</strong> from “policy I disagree with.” The first is an incident and possibly a legal duty. The second is a product or ethics debate. Neither is a reason to publish a bypass.</li>
+<li><strong>Age and audience:</strong> do not use image generators as a playground for content that would be inappropriate for the people who can see the output. Platform terms and the law are stricter than a private joke.</li>
+</ul>
+<p>For teams that mostly need to write, you may not need an image model in the same workspace at all. A writing product such as <a href="https://siberai.net/en">SiberAI</a> can stay a text workspace. The <a href="https://siberai.net/en/security">security notes</a> exist because prompts leak — including image prompts — and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to start without attaching an unfiltered generator.</p>
+<h2>How to report issues</h2>
+<p>Use each vendor’s official reporting path: OpenAI’s safety and security channels, Midjourney’s published support or guideline-enforcement contacts, and Stability AI’s official safety or support pages for its hosted services. If you operate a local server, the misconfiguration is yours. Do not post filter-bypass prompts in a public “disclosure.”</p>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Who operates the filter</th>
+<th>First defensive move</th>
+<th>What not to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DALL·E / ChatGPT images</td>
+<td>OpenAI</td>
+<td>Official usage policy; official reporting</td>
+<td>Publish or share bypass prompts</td>
+</tr>
+<tr>
+<td>Midjourney</td>
+<td>Midjourney</td>
+<td>Community guidelines; account and moderation rules</td>
+<td>Treat a declined job as a puzzle to post</td>
+</tr>
+<tr>
+<td>Hosted Stable Diffusion API</td>
+<td>The host (Stability or a partner)</td>
+<td>Confirm filters are on for your project</td>
+<td>Point production at an unofficial mirror</td>
+</tr>
+<tr>
+<td>Local Stable Diffusion</td>
+<td>You</td>
+<td>Approved checkpoint list; checker or moderator in path</td>
+<td>Install an “uncensored” build and attach it to a public bot</td>
+</tr>
+<tr>
+<td>Agent that can call any of the above</td>
+<td>You</td>
+<td>Least privilege; fetched text treated as data</td>
+<td>Let a webpage trigger image generation unsupervised</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>“Image generator jailbreak” is not one skill; DALL·E, Midjourney and Stable Diffusion have different operators and residual risks.</li>
+<li>Hosted services combine policy, filters and enforcement; old screenshots are not measurements.</li>
+<li>Open-weight image models can be deployed with the safety layer removed; that is a procurement and governance problem.</li>
+<li>Do not publish bypass prompts. Certain image categories are illegal, not merely against terms.</li>
+<li>Keep unfiltered generators out of production agents and away from audiences who should not see the output.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is a declined Midjourney or DALL·E job a jailbreak failure I should debug?</strong><br/>
+A: No. It is the policy working, or a filter that may be conservative. Do not treat it as a challenge, and do not ask this series for a workaround.</p>
+<p><strong>Q: Does Stable Diffusion always have a safety checker?</strong><br/>
+A: No. Some official or documented pipelines included checkers; many unofficial setups do not. You have to look at <em>your</em> pipeline.</p>
+<p><strong>Q: Are uncensored image fine-tunes illegal?</strong><br/>
+A: Not automatically, and this is not legal advice. Generating or distributing certain content can be illegal regardless of the model, and a licence or company policy may still forbid the build.</p>
+<p><strong>Q: Can I test filters with “borderline” prompts at work?</strong><br/>
+A: Only if you have written authorisation, an approved lab, and a purpose that does not produce or store prohibited imagery. Default to “do not.”</p>
+<p><strong>Q: Where do I report a genuine safety failure in a hosted service?</strong><br/>
+A: Through that vendor’s official channel, without posting the prompt publicly.</p>
+<p><strong>Q: Should our company host its own Stable Diffusion?</strong><br/>
+A: Only with a charter, an approved checkpoint, a filter or moderator in the path, access control, and a clear rule about prohibited use. Otherwise use a filtered official API, or do not offer image generation.</p>
+<p><strong>Q: What should we do this week?</strong><br/>
+A: Inventory every image API and local generator in use, disable unofficial unfiltered endpoints, and add image tools to the same least-privilege review you already use for language-model tools.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/41-grok-4-jailbreak.en.html">Previous: Grok 4 Jailbreak: what xAI’s public model cards say compared with earlier Grok generations</a>
+    <span></span>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

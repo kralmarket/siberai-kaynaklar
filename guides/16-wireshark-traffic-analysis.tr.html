@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yeni başlayanlar için Wireshark trafik çözümlemesi: yetkili yakalamalar, süzgeçler ve nelere bakılacağı — SiberAI Kaynaklar</title>
+  <meta name="description" content="Wireshark, ağ paketleri için bir mikroskoptur. Görmeye izinli olduğunuz trafikte, kendi hizmetlerinizin nasıl konuştuğunu, TLS’in dışarıdan nasıl…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Yeni başlayanlar için Wireshark trafik çözümlemesi: yetkili yakalamalar, süzgeçler ve nelere bakılacağı — SiberAI Kaynaklar">
+  <meta property="og:description" content="Wireshark, ağ paketleri için bir mikroskoptur. Görmeye izinli olduğunuz trafikte, kendi hizmetlerinizin nasıl konuştuğunu, TLS’in dışarıdan nasıl…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Yeni başlayanlar için Wireshark trafik çözümlemesi: yetkili yakalamalar, süzgeçler ve nelere bakılacağı — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Wireshark, ağ paketleri için bir mikroskoptur. Görmeye izinli olduğunuz trafikte, kendi hizmetlerinizin nasıl konuştuğunu, TLS’in dışarıdan nasıl…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Yeni başlayanlar için Wireshark trafik çözümlemesi: yetkili yakalamalar, süzgeçler ve nelere bakılacağı",
+      "description": "Wireshark, ağ paketleri için bir mikroskoptur. Görmeye izinli olduğunuz trafikte, kendi hizmetlerinizin nasıl konuştuğunu, TLS’in dışarıdan nasıl…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html">Wireshark traffic analysis for beginners: authorized captures, filters and what to look for</a></p>
+    <h1>Yeni başlayanlar için Wireshark trafik çözümlemesi: yetkili yakalamalar, süzgeçler ve nelere bakılacağı</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Wireshark, ağ paketleri için bir mikroskoptur. Görmeye izinli olduğunuz trafikte, kendi hizmetlerinizin nasıl konuştuğunu, TLS’in dışarıdan nasıl göründüğünü ve yanlış yapılandırılmış bir ana makineyi nasıl kanıtlayacağınızı öğretir. İzinsiz olarak başkasının ağında kullanıldığında dinlemedir. Bu rehber yasal, savunmacı tarafta kalır: sahip olduğunuz bir laboratuvarda nasıl yakalanacağını, nasıl süzüleceğini ve birkaç yaygın kalıbın nasıl okunacağını anlatır. Başkalarının oturumlarını çözmenin veya “Wi-Fi kırmanın” rehberi değildir.</p>
+<p>İzin önce gelir, paket sonra. Bu sırayı tersine çevirmek, iyi niyetli bir öğrenme oturumunu hukuki bir soruna dönüştürür. Laboratuvar kurmak sıkıcı gelebilir; izinsiz bir kahve dükkânı yakalamasından hâlâ daha ucuzdur. Aynı özen, dosyayı sakladığınız yer için de geçerlidir: masaüstünde “geçici” adlı, şifresiz duran bir pcap, birkaç hafta sonra kimsenin hatırlamadığı bir kişisel veri yığınıdır. Silme tarihi olmayan yakalama, bitmemiş bir iştir. Bunu bir kez yazın ve her laboratuvar oturumunda uygulayın, araç sizi uyarmasa bile.</p>
+<p>Kısa bir laboratuvar defteri tutmak da işin parçasıdır. Hangi sanal makine, hangi arayüz, hangi süre, hangi süzgeç. Bu dört satır, üç ay sonra dosyayı açtığınızda “bu neydi?” sorusunu keser ve yanlışlıkla üretim artığı bir izi laboratuvar notunun yanına koymanızı zorlaştırır. Defter şifreli veya en azından erişim denetimli bir yerde durmalıdır; paket dosyasını herkese açık bir sohbet kanalına koymayın. Aynı deftere “bu iz silinecek” tarihini de yazın ve o gün geldiğinde dosyayı gerçekten silin. Yedek diskinde unutulan bir pcap, politikada olmayan bir kopyadır. Laboratuvar bitince diski de kontrol etmek, yakalamayı durdurmak kadar temel bir adımdır ve çoğu oturumda beş dakikadan uzun sürmez, düzenli bir alışkanlık haline geldiğinde çoğu zaman daha da kısa sürer.</p>
+<h2>Önce izin, sonra paket</h2>
+<p>Yalnızca şuralarda yakalayın:</p>
+<ul>
+<li>sahip olduğunuz bir ana makinede veya laboratuvarda,</li>
+<li>sahibinin yazılı izin verdiği bir ağda,</li>
+<li>veya paket yakalamaya açıkça izin veren bir sınıf / resmi alan içinde.</li>
+</ul>
+<p>Bir kafede, bir komşuda veya bir müşteri ofisinde “pratik olsun diye” izleme kipini açmayın. Paket yakalama kimlik bilgileri, kişisel veri ve oturum çerezleri içerebilir. İzleri günlükler gibi saklayın: erişim denetimli, bir silme tarihiyle ve asla kamuya açık bir sohbete yapıştırılmadan.</p>
+<p>Yakalayıp yakalayamayacağınızdan emin değilseniz durun ve sorun. Almamanız gereken bir iz, henüz kurmadığınız bir laboratuvardan daha kötüdür.</p>
+<h2>Aslında neye bakıyorsunuz</h2>
+<p>Bir paket yakalama, zamana göre sıralanmış çerçeveler kümesidir. Günlük savunma işinde çoğunlukla şunlar önemlidir:</p>
+<ul>
+<li><strong>Kim kiminle konuştu</strong> — yükün şiirleri değil, adresler ve kapılar.</li>
+<li><strong>Oturumun şifreli olup olmadığı</strong> — TLS veya yokluğu. Modern bir ağda açık metin HTTP, Telnet veya daha eski protokoller renk değil, bulgudur.</li>
+<li><strong>Bir ad çözümlemesi veya el sıkışmasının başarısız olup olmadığı</strong> — bir ana makine “güncelleme sunucusuna ulaşamıyor” dediğinde işe yarar.</li>
+<li><strong>Hacim ve zamanlama</strong> — birden binlerce bağlantı açan bir iş istasyonu yanlış yapılandırılmış veya ele geçirilmiş olabilir; bunu bir laboratuvarda veya sahip olduğunuz sistemlerde kanıtlayın, sonra olay sürecinizi izleyin.</li>
+</ul>
+<p>Bir protokol açık metinse Wireshark uygulama verisini memnuniyetle gösterir. Bu yüzden yakalama yetkili olsa bile izler duyarlıdır.</p>
+<h2>Yasal olarak kurabileceğiniz bir başlangıç laboratuvarı</h2>
+<ol>
+<li>Bu serinin önceki ev laboratuvarını veya tek bir sanal makine ile sizin kurduğunuz bir hizmeti çalıştıran ikinci bir sanal makineyi kullanın (kendinizin yapılandırdığı bir web sunucusu yeterlidir).</li>
+<li>Hipervizörünüzün belgelediğine göre sanal anahtarda veya geri döngü/yerel arayüzde yakalayın. Bilinen iyi bir taban çizgisinden başlayın: açılış, <em>sizin</em> sitenize gezinti, yakalamayı durdurma.</li>
+<li>Dosyayı bir tarih ve kısa bir açıklamayla kaydedin (<code>2026-11-lab-http-baseline.pcapng</code>). Laboratuvar izlerini üretim izleriyle karıştırmayın.</li>
+<li>Sonra yönettiğiniz bir üretim ana makinesinde yakalarsanız yazılı bir değişiklik, en dar arayüz ve bir durma koşulu kullanın. Diski dolduran sınırsız bir grafik yakalama yerine halka tamponlu <code>dumpcap</code> veya eşdeğerini tercih edin.</li>
+</ol>
+<h2>Sizi boğmadan öğreten süzgeçler</h2>
+<p>Görüntü süzgeçleri aklı başında kalmanın yoludur. Küçük bir kümeyi iyice öğrenin:</p>
+<ul>
+<li><code>ip.addr == 192.0.2.10</code> — sahip olduğunuz bir ana makine (kendi gerçek laboratuvar adresinizi kullanın).</li>
+<li><code>tcp.port == 443</code> veya <code>udp.port == 53</code> — bir hizmet.</li>
+<li><code>tls</code> veya <code>http</code> — bu ayrıştırıcılar geçerli olduğunda protokol ailesi.</li>
+<li><code>dns</code> — ad sorguları, çoğu zaman “yavaş geliyor”un ilk açıklaması.</li>
+<li><code>tcp.flags.syn == 1 and tcp.flags.ack == 0</code> — yeni bağlantı denemeleri; bir el sıkışmayı kimin başlattığını laboratuvarda görmek istediğinizde işe yarar.</li>
+</ul>
+<p>Wireshark’ı “kötü niyetli paketler” imza kataloğuna çevirmekten kaçının. İlk beceriniz, kontrol ettiğiniz bir sistemde <em>zaten anladığınız bir konuşmayı açıklamaktır</em>.</p>
+<h2>Kısa bir okuma sırası</h2>
+<ol>
+<li>Conversations veya Endpoints penceresine bakın. Eş kümesi bu ana makine için beklediğiniz midir?</li>
+<li>Çalıştırdığınız bir hizmetin tek bir TCP akışını izleyin. Yükün şifreli olup olmadığını doğrulayın.</li>
+<li>Ana makinenin çözmesini beklediğiniz adlar ve başarısızlıklar için DNS’e bakın.</li>
+<li><em>Kendi</em> TLS hizmetinizi tanıtlarken el sıkışmayı yüksek düzeyde inceleyin: sunulan sürümler, sitenizle eşleşmesi gereken sertifika adları. Başkasının şifrelemesini kırmaya çalışmayın.</li>
+<li>İki paragraflık bir not yazın: ne yakaladınız, ne beklediniz, ne gördünüz. Ürün nottur; renkli paket listesi değildir.</li>
+</ol>
+<h2>Alışkanlıklar ve tuzaklar</h2>
+<table>
+<thead>
+<tr>
+<th>Alışkanlık</th>
+<th>Neden önemlidir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yazılı izin veya sahip olduğunuz bir laboratuvar</td>
+<td>Onsuz yakalama çalışma değil, dinlemedir</td>
+</tr>
+<tr>
+<td>Halka tamponlar ve durma koşulları</td>
+<td>Sınırsız yakalamalar diskleri doldurur ve tutmak istemediğiniz veriyi saklar</td>
+</tr>
+<tr>
+<td>Kaydırmadan önce görüntü süzgeçleri</td>
+<td>Ham izler konuşmayı gürültüde gizler</td>
+</tr>
+<tr>
+<td>İzleri kişisel veri kabul etmek</td>
+<td>Açık metin ve hatta üst veri duyarlı olabilir</td>
+</tr>
+<tr>
+<td>Çözme anahtarları için resmi belgeler</td>
+<td>Yalnızca görmeye yetkili olduğunuz trafiği, meşru elinizde bulunan anahtarlarla çözün (örneğin kendi web sunucunuz)</td>
+</tr>
+</tbody>
+</table>
+<p>O iki paragraflık notu yazarken paket yüklerini ve çerezleri gelişigüzel araçların dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> bir laboratuvar yazımını daha net bir iç rehbere çevirmenize yardım edebilir. İzleri istemin dışında tutun; <a href="https://siberai.net/tr/security">güvenlik notları</a> bunun için vardır ve yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>İzin veya sahip olduğunuz bir laboratuvar, her yakalamadan önce gelir.</li>
+<li>İzler yetkili olsalar bile duyarlıdır; onları bilinçli saklayın ve silin.</li>
+<li>Birkaç görüntü süzgeci öğrenin; bir anda bir konuşmayı açıklayın.</li>
+<li>Yönettiğiniz sistemlerde beklenmeyen eşlere, açık metne ve başarısız el sıkışmalara bakın.</li>
+<li>Beceri yazılı nottur; araç yalnızca bir mikroskoptur.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Kendi ev Wi-Fi’imde yakalamak her zaman izinli midir?</strong><br/>
+C: <em>Sahipliğinizdeki makinelere ve onlardan</em> giden trafiği yakalamak olağan başlangıçtır. Bir konuğun veya bir aile üyesinin trafiğini açık, bilgilendirilmiş bir anlaşma olmadan yakalamak başka bir sorudur — kuşkunuz varsa ayrılmış bir laboratuvar ağı kullanın.</p>
+<p><strong>S: Wireshark’ta HTTPS’i çözebilir miyim?</strong><br/>
+C: Yalnızca anahtarlarına meşru biçimde sahip olduğunuz hizmetler için (örneğin çalıştırdığınız bir geliştirme sunucusu), resmi belgenin anlattığı yöntemlerle. Başkalarının anahtarlarını toplamayın ve yabancı bir ağda “HTTPS çözme”yi hedef kabul etmeyin.</p>
+<p><strong>S: tcpdump mı, Wireshark mı?</strong><br/>
+C: Bir sunucuda denetimli yakalama için <code>tcpdump</code> veya <code>dumpcap</code> çoğu zaman daha iyidir. Wireshark, elinizde olan bir dosyayı etkileşimli çözümlemek için daha iyidir. Birini yakalamak, diğerini okumak için kullanabilirsiniz.</p>
+<p><strong>S: Yakalamam neden “gürültü” dolu?</strong><br/>
+C: Yayın, mDNS ve arka plan güncellemeleri izleri doldurur. Önemsediğiniz adrese ve kapıya süzün. Laboratuvarda sanal ağı yalıtın ki evin geri kalanını kaydetmeyin.</p>
+<p><strong>S: İnternetten kamuya açık bir pcap örneği kullanabilir miyim?</strong><br/>
+C: Bazı eğitim veri kümeleri bu amaçla yayımlanır; güvenilir kaynaklar kullanın ve dosyaları güvenilmeyen kabul edin (yine veridirler). Rastgele forumlardan “kötü amaçlı yazılım pcap’leri”ni bir üretim makinesine indirmeyin.</p>
+<p><strong>S: İlk olarak ne pratik etmeliyim?</strong><br/>
+C: Kurduğunuz bir sunucuya HTTP ve DNS, sonra aynı sunucuda TLS’i açtıktan sonra aynı konuşma. Neyin değiştiğini yazın.</p>
+<p><strong>S: Bu bir SIEM’in yerini tutar mı?</strong><br/>
+C: Hayır. Paket yakalama, bir anın derin incelemesidir. Günlükler ve akış kayıtları günlük izleme için daha iyi ölçeklenir; bu seride sonraki bir yazı bunu ele alır.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/15-active-directory-blue-team.tr.html">Önceki: Mavi ekipler için Active Directory güvenliği temelleri: envanter, sıkılaştırma ve izlenecekler</a>
+    <a href="/siberai-kaynaklar/guides/17-secure-coding-sqli-xss.tr.html">Sonraki: Savunmacılar için güvenli kodlama: SQL enjeksiyonu ve XSS’i gerçek düzeltmelerle önlemek</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

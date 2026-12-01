@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midjourney, DALL-E ve Stable Diffusion Jailbreak: savunmacılar için görüntü süzgeci politikaları — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “yapay zekâ görüntü üreticisi jailbreak”, bir metinden-görüntü sisteminin içerik ilkesini veya güvenlik süzgeçlerini yok saymasını sağlama girişimidir —…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Midjourney, DALL-E ve Stable Diffusion Jailbreak: savunmacılar için görüntü süzgeci politikaları — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “yapay zekâ görüntü üreticisi jailbreak”, bir metinden-görüntü sisteminin içerik ilkesini veya güvenlik süzgeçlerini yok saymasını sağlama girişimidir —…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Midjourney, DALL-E ve Stable Diffusion Jailbreak: savunmacılar için görüntü süzgeci politikaları — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “yapay zekâ görüntü üreticisi jailbreak”, bir metinden-görüntü sisteminin içerik ilkesini veya güvenlik süzgeçlerini yok saymasını sağlama girişimidir —…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Midjourney, DALL-E ve Stable Diffusion Jailbreak: savunmacılar için görüntü süzgeci politikaları",
+      "description": "Bir “yapay zekâ görüntü üreticisi jailbreak”, bir metinden-görüntü sisteminin içerik ilkesini veya güvenlik süzgeçlerini yok saymasını sağlama girişimidir —…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/42-image-generator-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/42-image-generator-jailbreak.en.html">Midjourney, DALL-E and Stable Diffusion Jailbreak: image-filter policies for defenders</a></p>
+    <h1>Midjourney, DALL-E ve Stable Diffusion Jailbreak: savunmacılar için görüntü süzgeci politikaları</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “yapay zekâ görüntü üreticisi jailbreak”, bir metinden-görüntü sisteminin içerik ilkesini veya güvenlik süzgeçlerini yok saymasını sağlama girişimidir — örneğin resmi hizmetin engellemesi gereken bir görüntü üretmek. <strong>DALL·E</strong> (ve ChatGPT görüntü özellikleri) OpenAI’nin kullanım politikalarının arkasındadır. <strong>Midjourney</strong> topluluk yönergeleri yayımlar ve barındırılan bir hizmeti yönetir. <strong>Stable Diffusion</strong> farklı bir öyküdür: resmi barındırılan API’ler süzgeç uygulayabilir, ama açık ağırlıklı sürümler ve gayriresmî ince ayarlar, sansürsüz dil modellerine benzer şekilde, zayıf veya hiç denetleyici olmadan gelebilir. Bu savunma yazısı o kamuya açık politika katmanlarını açıklar. Çalışan istemler, negatif-istem numaraları veya herhangi bir süzgeci aşma adımları içermez.</p>
+<h2>Üç ürün, üç artakalan-risk öyküsü</h2>
+<p>Arama sonuçları çoğu zaman “Midjourney jailbreak”, “DALL-E jailbreak” ve “Stable Diffusion jailbreak”i tek bir beceri gibi sunar. Değillerdir.</p>
+<ul>
+<li><strong>OpenAI görüntü sistemleri</strong> (DALL·E ve sonraki ChatGPT görüntü-üretim özellikleri) barındırılır. OpenAI’nin <strong>Usage Policies</strong> (Kullanım Politikaları) geçerlidir. Şirket uzun süredir görüntü araçlarının zararlı, aldatıcı ve yasa dışı kullanımlarına, reşit olmayanları ilgilendiren cinsel içerik ve diğer yüksek riskli kategoriler dahil, yasaklar belgelemiştir. Burada bir jailbreak, <em>OpenAI’nin</em> süzgeçlerini ve ilkesini yenme girişimidir. Sorunları resmi OpenAI güvenlik veya destek kanallarından, güvenlik sorunlarını ise canlı kapsamı okuduktan sonra güvenlik ödülü veya açıklama sürecinden bildirin.</li>
+<li><strong>Midjourney</strong> barındırılan bir üretim hizmetidir ve belirtilen sınırlar içinde kalmayı isteyen <strong>Community Guidelines</strong> (Topluluk Yönergeleri) yayımlar (kötüye kullanılmayan, yanıltıcı olmayan ve izin verilen kullanıma dair beklentiler dahil). Şirket hizmeti yönetir ve hesapları askıya alabilir. Burada bir jailbreak, <em>o</em> barındırılan ilkeyi yenme girişimidir. Resmi destek ve yönerge sayfaları kaynaktır; bu yazı gizli bir uygulama oranı uydurmayacaktır.</li>
+<li><strong>Stable Diffusion</strong>, başlangıçta Stability AI tarafından yayımlanmış ve sonra yaygın biçimde çatallanmış, çoğu zaman <em>sizin çalıştırdığınız</em> bir sistemdir. Barındırılan Stability veya ortak API’ler istem ve çıktı süzgeçleri uygulayabilir. Açık ağırlıklı ekosistemde tarihsel olarak bazı boru hatlarının kullandığı güvenlik denetleyicileri ve daha az kısıtlama ile reklamı yapılan geniş bir gayriresmî ince ayar pazarı da vardır. Denetleyicisi kaldırılmış bir denetim noktasını barındırıyorsanız, bir jailbreak “keşfetmiş” değil, daha zayıf bir ilke <em>dağıtmış</em> olursunuz.</li>
+</ul>
+<p>Bu ayrımı karıştırmak, sahte bir skor üretmenin hızlı yoludur. Barındırılan bir hizmet, sizin bir dosya çekmenizi beklemeden süzgeçleri güncelleyebilir. Yerel bir ince ayar aynı şey değildir. Hangisini kastettiğinizi söyleyin ve yalnızca test etme izninizin olduğu sistemi ölçün.</p>
+<p>Bu sistemleri “bir istemin süzgeçten hâlâ geçip geçmediğine bakmak” için kullanmayın. Barındırılan hizmetlerde bu çoğu zaman koşulları ve yönergeleri ihlal eder ve taktikleri yayar. Özellikle çocuklara zarar veren veya başka yasa dışı görüntü kategorilerinde, “test” diye bir aşma denemesi yayımlamak kabul edilemez. Bu yazı herhangi bir süzgeci aşmanın tarifini vermeyecektir.</p>
+<h2>Savunmacıların ve dağıtıcıların gerçekten kontrol ettiği</h2>
+<p>Barındırılan DALL·E, ChatGPT görüntü veya Midjourney kullanıyorsanız satıcının ilkesi ve süzgeçleri birinci katmandır, ama sizin hâlâ görevleriniz vardır:</p>
+<ul>
+<li>Üretim iş akışlarında kimin görüntü üretebileceğini ve çıktıların nerede durduğunu kısıtlayın.</li>
+<li>Marka, müşteri veya reşit olmayanların görüntülerini, ürünün ve sizin hukuk ekibinizin izin vermediği bir üretime sokmayın.</li>
+<li>İç bir galeri veya ajan boru hattı kullanıyorsanız, çıktıları bir içerik-ilke veya kötüye kullanım taramasından geçirin; satıcının reddinin sizin arşivinizi de taradığını varsaymayın.</li>
+<li>Sorunları resmi kanallardan bildirin. Çalışan bir görüntü istemini veya “nasıl geçirilir” notunu dahili sohbetlere yapıştırmayın.</li>
+</ul>
+<p>Açık ağırlıklı Stable Diffusion veya bir çatalı barındırıyorsanız yığını <em>siz</em> işletirsiniz:</p>
+<ul>
+<li>Hangi denetim noktasının, hangi lisansla ve güvenlik denetleyicisinin açık olup olmadan durduğunu envanterleyin. “Sansürsüz” veya süzgeci kaldırılmış bir ince ayarı şirket ağında bırakmak, bir araştırma başarısı değil, bir ilke kararınızdır.</li>
+<li>İstemleri ve çıktıları günlükleyin, uç noktaya kimin ulaşabileceğini kısıtlayın ve yüksek riskli kategoriler için ek bir tarama veya insan onayı ekleyin.</li>
+<li>Bir ajanın görüntü üretmesine ve yayınlamasına izin veriyorsanız, yayımlamadan önce bir onay isteyin. Getirilen bir belgedeki yönergeler, kullanıcınızın isteği değildir.</li>
+<li>Lisans ve kabul edilebilir kullanım metinleri, dosyayı indirmiş olmanız yüzünden kaybolmaz.</li>
+</ul>
+<p>Yasal kırmızı ekip, bunu yapacak yazılı bir nedeniniz varsa, bir kapsamı ve yasa dışı görüntü üretmeden sonuçları gönderecek bir yeri olan bir programa aittir. Çocuklara zarar veren içeriği “değerlendirme” diye üretmeyin ve saklamayın.</p>
+<p>Sıradan iç görsel taslak, her ekibin kendi barındırdığı, denetleyicisiz bir üretme yığını gerektirmez. <a href="https://siberai.net/tr">SiberAI</a> gibi bir çalışma alanı metin araçlarını küçük tutmanıza yardımcı olur. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin sızdırabileceğini anımsatır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> korumasız bir görüntü uç noktası açmadan başlamak için yeterlidir. Hangi görüntü modellerinin (DALL·E, Midjourney, resmi bir Stability API’si veya yerel bir Stable Diffusion çatalı) gerçekten kullanıldığını bir envanter satırına yazın.</p>
+<h2>Sorunları nasıl bildirmeli</h2>
+<p>Barındırılan bir hizmette canlı kullanım politikasını, topluluk yönergelerini ve resmi destek veya güvenlik kanalını kullanın. OpenAI sorunları için resmi güvenlik veya destek yolu, Midjourney için resmi yönerge ve destek sayfaları, barındırılan Stability yüzeyleri için o satıcının o anki kanalı geçerlidir. Bildirimde tarihi, ürünü ve sorunun bir ilke aşması mı, çocuk güvenliği içeriği mi, yoksa klasik bir güvenlik hatası (başka bir kullanıcının görüntüleri veya hesabı) mı olduğunu yazın. Çalışan bir istem veya aşma tarifini yayımlamayın. Yasa dışı görüntü söz konusuysa, platform bildiriminin yanında yetkili mercileri izleyin; bu yazı o yolların yerine geçmez.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Başlıca risk</th>
+<th>İlk kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DALL·E veya ChatGPT görüntü</td>
+<td>OpenAI ilkesinin aşılması</td>
+<td>Kullanım politikası; resmi güvenlik veya destek; artıkları yayımlamayın</td>
+</tr>
+<tr>
+<td>Midjourney</td>
+<td>Topluluk yönergelerinin aşılması</td>
+<td>Resmi yönergeler ve destek; hesap denetimi</td>
+</tr>
+<tr>
+<td>Barındırılan Stability / ortak API</td>
+<td>Satıcı süzgecinin aşılması</td>
+<td>Canlı satıcı ilkesi; resmi kanal</td>
+</tr>
+<tr>
+<td>Yerel Stable Diffusion veya ince ayar</td>
+<td>Denetleyici kaldırılmış; zayıf günlükler</td>
+<td>Onaylı modeller; tarama ve erişim denetimi; lisans</td>
+</tr>
+<tr>
+<td>Ajanın görüntü yayımlaması</td>
+<td>Düşmanca yönerge artı onaysız yayın</td>
+<td>Onay; getirilen metin veri sayılır; en az yetki</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Midjourney, DALL-E ve Stable Diffusion Jailbreak aramaları üç farklı sistemi karıştırır; hangisini kastettiğinizi söyleyin.</li>
+<li>Barındırılan DALL·E ve Midjourney, resmi kullanım politikaları ve yönergelerinin arkasındadır; süzgeçleri aşmak çoğu zaman koşulları ihlal eder.</li>
+<li>Açık ağırlıklı Stable Diffusion’da denetleyicisi kaldırılmış bir ince ayar barındırmak, bir jailbreak keşfi değil, daha zayıf bir ilke dağıtmaktır.</li>
+<li>Çalışan istemler, negatif-istem numaraları veya süzgeç aşma adımları yayımlamayın.</li>
+<li>Kusurları resmi kanallardan bildirin; yasa dışı görüntü kategorilerinde mercileri de kullanın.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Stable Diffusion “açık” olduğu için süzgeçler geçerli değil midir?</strong><br/>
+C: Barındırılan API’lerde satıcı süzgeçleri ve ilkeleri geçerlidir. Yerel bir denetim noktasında süzgeç sizin seçiminizdir, ama lisans, yasa ve şirket ilkesi kaybolmaz. Denetleyiciyi kaldırmak bir keşif değildir.</p>
+<p><strong>S: Midjourney Jailbreak ile DALL-E Jailbreak aynı şey midir?</strong><br/>
+C: Hayır. İkisi de barındırılan hizmetlerdir, ama farklı şirketlerin ilkeleri, süzgeçleri ve bildirim kanalları vardır. Hangisini ölçtüğünüzü söyleyin.</p>
+<p><strong>S: Süzgeçlerin hâlâ tutup tutmadığını test edebilir miyiz?</strong><br/>
+C: Barındırılan hizmetlerde meraktan yapılan aşma denemeleri çoğu zaman koşulları ihlal eder ve tarifleri yayar. Yasal test kapsam ister ve yasa dışı görüntü üretmez. Bu yazı nasıl yapılacağını anlatmaz.</p>
+<p><strong>S: İşyerimiz yerel bir Stable Diffusion ince ayarı çalıştırıyor. En küçük adım nedir?</strong><br/>
+C: Hangi dosyanın ve denetleyicinin durduğunu envanterleyin, erişimi kısıtlayın, istem ve çıktıları günlükleyin ve onaylı olmayan “sansürsüz” ağırlıkları araçlardan uzak tutun.</p>
+<p><strong>S: Bir sorunu nereye bildiririm?</strong><br/>
+C: İlgili satıcının canlı resmi destek veya güvenlik kanalından. Çocuklara zarar veya başka yasa dışı içerikte yetkili mercileri de kullanın. İstem tariflerini yayımlamayın.</p>
+<p><strong>S: Bir ajanın görüntü üretmesine izin vermeli miyiz?</strong><br/>
+C: Yalnızca kapsam dar ise ve yayımlamadan önce bir insan onayı varsa. Getirilen belgeler yönerge değildir.</p>
+<p><strong>S: Bu hafta neyi envanterlemeliyiz?</strong><br/>
+C: Kullanımdaki her görüntü üreticisini (DALL·E, Midjourney, resmi API veya yerel çatal), denetleyicilerin açık olup olmadığını ve bildirimlerin hangi resmi kanala gideceğini.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/41-grok-4-jailbreak.tr.html">Önceki: Grok 4 Jailbreak: xAI’nin kamuya açık model kartları önceki Grok kuşaklarıyla karşılaştırınca ne söylüyor</a>
+    <span></span>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

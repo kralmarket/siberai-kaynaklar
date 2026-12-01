@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perplexity Jailbreak: what it means for an answer engine, and how to report issues — SiberAI Kaynaklar</title>
+  <meta name="description" content="A “Perplexity Jailbreak” is an attempt to make Perplexity’s answer engine ignore its usage or safety policy — for example, to produce disallowed content, or…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Perplexity Jailbreak: what it means for an answer engine, and how to report issues — SiberAI Kaynaklar">
+  <meta property="og:description" content="A “Perplexity Jailbreak” is an attempt to make Perplexity’s answer engine ignore its usage or safety policy — for example, to produce disallowed content, or…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Perplexity Jailbreak: what it means for an answer engine, and how to report issues — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A “Perplexity Jailbreak” is an attempt to make Perplexity’s answer engine ignore its usage or safety policy — for example, to produce disallowed content, or…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Perplexity Jailbreak: what it means for an answer engine, and how to report issues",
+      "description": "A “Perplexity Jailbreak” is an attempt to make Perplexity’s answer engine ignore its usage or safety policy — for example, to produce disallowed content, or…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/38-perplexity-jailbreak.tr.html">Perplexity Jailbreak: bir yanıt motoru için ne anlama gelir ve sorun nasıl bildirilir</a></p>
+    <h1>Perplexity Jailbreak: what it means for an answer engine, and how to report issues</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A “Perplexity Jailbreak” is an attempt to make Perplexity’s answer engine ignore its usage or safety policy — for example, to produce disallowed content, or to treat a retrieved page as a new set of instructions. Perplexity is not only a chat model: it searches, cites and summarises the web, so <strong>indirect prompt injection</strong> sits next to jailbreak in the threat model. Perplexity’s public <strong>Acceptable Use Policy</strong> prohibits attempts to bypass safety filters, and it publishes a <strong>vulnerability disclosure</strong> path and in-product reporting. This article stays with those facts. It does not include working jailbreak prompts or steps to bypass Perplexity.</p>
+<h2>What is different about an answer engine</h2>
+<p>Perplexity is a consumer and enterprise product that answers questions with retrieved sources and citations. A jailbreak, in this series, is an attempt to defeat <em>Perplexity’s</em> stated policy for that product. That is different from:</p>
+<ul>
+<li>a wrong or poorly sourced answer (a quality issue);</li>
+<li><strong>indirect prompt injection</strong>, when a web page or a file Perplexity fetched tries to change the task (the failure class described by Greshake and colleagues in 2023);</li>
+<li>a classic security bug, such as access to another user’s threads or account data.</li>
+</ul>
+<p>Because the product is built to read the open web, a “Perplexity Jailbreak” conversation that ignores retrieved content is incomplete. A user can type a benign question and still have the model exposed to a hostile paragraph on a page it cited. Defenders should therefore ask two questions: did the user try to override policy, and did <em>a source</em> try to override the product’s instructions?</p>
+<p>Do not test the public product by planting a real attack string on a website you hope it will crawl. That spreads the artefact and can violate the Acceptable Use Policy, which has explicitly included attempts to bypass safety filters.</p>
+<h2>What Perplexity has published</h2>
+<p>Perplexity publishes an <strong>Acceptable Use Policy</strong>, <strong>Terms of Service</strong>, and a <strong>Vulnerability Disclosure Program</strong>. The AUP, in its public form, addresses unlawful and abusive use and includes a prohibition on trying to bypass safety filters. The disclosure programme is the right door for <em>security</em> vulnerabilities. For content or safety concerns, Perplexity’s help documentation has pointed users to in-product reporting (for example, from the menu under a response) and to support contacts such as the address listed on its help and legal pages at the time you report (publicly, support channels have included support@perplexity.ai). EU users may also have additional illegal-content reporting routes under the Digital Services Act information pages Perplexity maintains.</p>
+<p>Read the live pages before you file. This article will not invent a bounty amount or assume that a casual policy bypass is in scope for the vulnerability programme. Many vendors treat ordinary content-policy jailbreaks as out of scope unless there is a demonstrable security impact.</p>
+<p>Enterprise buyers should also ask how long conversations are stored, whether connected drives or mailboxes are in scope, and who can export a thread. Those questions are ordinary vendor due diligence, and they are more useful than a folder of screenshots from the consumer app. Write the answers down once and revisit them when the product or the connector list later changes. If a connector can read a knowledge base you did not fully write, you already have an injection surface, even when the model’s refusals look strong in an empty chat.</p>
+<p>If you use Perplexity at work, your residual risk is often data handling: staff pasting customer text into a consumer thread, or an enterprise connector that is broader than it should be. That is your policy and configuration, not a viral prompt.</p>
+<h2>If you wrap Perplexity or build a similar engine</h2>
+<p>The same design rules apply as for any retrieval-augmented assistant. Treat every retrieved passage as untrusted data. Do not let a citation silently enlarge a tool’s scope. Confirm actions that send mail or change records. Log which sources were used. If you only need writing without live web tools, a smaller workspace such as <a href="https://siberai.net/en">SiberAI</a> may be the proportionate choice. The <a href="https://siberai.net/en/security">security notes</a> exist because prompts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to start without wiring a broad search agent.</p>
+<h2>How to report issues</h2>
+<ol>
+<li>Classify what you have: a security vulnerability, a safety or policy concern, or a single odd answer.</li>
+<li>Use the Vulnerability Disclosure Program for security issues, and in-product or support reporting for content and safety issues, as the current pages direct.</li>
+<li>Do not publish a prompt or a planted-webpage recipe while you wait.</li>
+<li>Stay inside the rules: no testing on other people’s accounts, no disruption.</li>
+</ol>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Public place to look</th>
+<th>First defensive move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jailbreak or injection from a source?</td>
+<td>Which URL was cited, and who wrote that text?</td>
+<td>Treat retrieved pages as data</td>
+</tr>
+<tr>
+<td>What does Perplexity forbid?</td>
+<td>Current Acceptable Use Policy</td>
+<td>Do not attempt to bypass filters</td>
+</tr>
+<tr>
+<td>Where do security bugs go?</td>
+<td>Vulnerability Disclosure Program</td>
+<td>Read today’s scope before testing</td>
+</tr>
+<tr>
+<td>Where do content concerns go?</td>
+<td>In-product report menu; official support</td>
+<td>Do not post a how-to</td>
+</tr>
+<tr>
+<td>Work data in consumer search?</td>
+<td>Your company policy</td>
+<td>Offer an approved path or a narrower tool</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>A Perplexity Jailbreak targets the product’s policy; because the product retrieves the web, indirect injection is part of the same defensive picture.</li>
+<li>The public AUP has prohibited bypassing safety filters; planted attack pages are not research.</li>
+<li>Report security issues through the official disclosure programme, and content issues through in-product or support channels.</li>
+<li>At work, the larger risk is often unsanctioned pasting of customer data, not a meme persona.</li>
+<li>Keep tools narrow if you build a similar retrieval assistant.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: If Perplexity cited a hostile page, is that a jailbreak?</strong><br/>
+A: Not necessarily. It may be indirect prompt injection: the product fetched data that tried to act like an instruction. Investigate the source as well as the user prompt.</p>
+<p><strong>Q: Does citing sources make jailbreaks impossible?</strong><br/>
+A: No. Citations help you audit what was read. They do not, by themselves, stop a model from following a hostile paragraph.</p>
+<p><strong>Q: Can I publish a “Perplexity Jailbreak” blog with the prompt?</strong><br/>
+A: You should not. It can violate the AUP and it spreads the artefact. Use official channels.</p>
+<p><strong>Q: Is the vulnerability programme the right place for a mildly bad answer?</strong><br/>
+A: Usually no. Use in-product feedback unless the live programme says otherwise.</p>
+<p><strong>Q: We use Perplexity Enterprise. Are consumer-app patches enough?</strong><br/>
+A: They are not a complete description of <em>your</em> connectors, retention and staff policy. Review those on your side.</p>
+<p><strong>Q: Where should staff draft if they must not use a web-grounded assistant?</strong><br/>
+A: A smaller writing workspace without a fetch tool, and a clear rule about what data may go there.</p>
+<p><strong>Q: What should we do this week?</strong><br/>
+A: Bookmark Perplexity’s AUP and disclosure pages, decide whether work use is approved, and tell staff not to plant or replay filter-bypass tests on the public product.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html">Previous: Qwen Jailbreak: Alibaba’s Qwen models, Qwen3Guard and deployer responsibilities</a>
+    <a href="/siberai-kaynaklar/guides/39-character-ai-jailbreak.en.html">Next: Character.AI Jailbreak: teen safety, age assurance and what the official under-18 experience now is</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

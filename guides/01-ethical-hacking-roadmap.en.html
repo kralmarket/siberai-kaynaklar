@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethical hacking roadmap for beginners: skills, legal boundaries and a 90-day plan — SiberAI Kaynaklar</title>
+  <meta name="description" content="Ethical hacking is authorized security testing. You start by learning how networks, operating systems and web applications actually work, then you practice…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ethical hacking roadmap for beginners: skills, legal boundaries and a 90-day plan — SiberAI Kaynaklar">
+  <meta property="og:description" content="Ethical hacking is authorized security testing. You start by learning how networks, operating systems and web applications actually work, then you practice…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ethical hacking roadmap for beginners: skills, legal boundaries and a 90-day plan — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Ethical hacking is authorized security testing. You start by learning how networks, operating systems and web applications actually work, then you practice…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Ethical hacking roadmap for beginners: skills, legal boundaries and a 90-day plan",
+      "description": "Ethical hacking is authorized security testing. You start by learning how networks, operating systems and web applications actually work, then you practice…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.tr.html">Yeni başlayanlar için etik hacking yol haritası: beceriler, yasal sınırlar ve 90 günlük plan</a></p>
+    <h1>Ethical hacking roadmap for beginners: skills, legal boundaries and a 90-day plan</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Ethical hacking is authorized security testing. You start by learning how networks, operating systems and web applications actually work, then you practice only on systems you own or have written permission to test. A focused 90-day plan — Linux, networking, HTTP, a legal home lab, and structured practice on platforms such as TryHackMe — beats collecting random “exploit” videos. This guide is for defenders, students and junior analysts. It does not teach anyone to break into systems they do not control.</p>
+<h2>What “ethical hacking” actually means</h2>
+<p>The phrase gets used loosely, so define it before you spend a year on the wrong habit.</p>
+<ul>
+<li><strong>Ethical hacking / authorized testing</strong> is a security assessment performed with the explicit permission of the asset owner, inside an agreed scope, and with a plan for how findings will be reported.</li>
+<li><strong>Penetration testing</strong> is a time-boxed professional engagement. The tester receives a written rules-of-engagement document: in-scope networks and applications, forbidden techniques, contacts, and a window of time.</li>
+<li><strong>Red teaming</strong> is a broader exercise that may include people and processes, still under contract and constraints.</li>
+<li><strong>Bug bounty</strong> is testing only the assets a program has published as in scope, following that program’s rules, and reporting through the official channel.</li>
+<li><strong>Criminal intrusion</strong> is accessing or disrupting a system without authorization. Intent, curiosity, or “I was just looking” does not make it legal.</li>
+</ul>
+<p>If you cannot point to a written authorization (a contract, a lab you built, a platform’s terms, or a bounty program’s scope page), you do not have a test. You have a legal risk.</p>
+<p>Laws differ by country. In many jurisdictions, unauthorized access, possession of certain tools with intent, and data theft are separate offences. Learn the rules that apply where you live and where the target systems sit. When in doubt, do not proceed.</p>
+<h2>Skills that matter more than tools</h2>
+<p>Beginners often start with a long list of programs. That usually produces a person who can launch a scanner and cannot explain the result. Build the foundation first.</p>
+<ol>
+<li><strong>How packets move.</strong> IP addresses, ports, TCP handshakes, DNS, and the difference between a host being down and a port being filtered. Without this, every scan looks like magic.</li>
+<li><strong>Linux as a daily environment.</strong> The shell, users and groups, file permissions, systemd basics, logs under <code>/var/log</code>, and reading <code>man</code> pages. You will spend most of your study time here.</li>
+<li><strong>HTTP and the web.</strong> Methods, status codes, cookies, sessions, headers, and how a form submission becomes a request. Most junior roles spend the majority of their time on web and API issues.</li>
+<li><strong>A scripting language.</strong> Python or Bash is enough at the start. Use it to parse logs, rename lab notes, and automate boring checks — not to paste attack snippets you do not understand.</li>
+<li><strong>Documentation.</strong> A finding that cannot be reproduced from your notes is not a finding. Write date, scope, steps, evidence, and impact in plain language.</li>
+</ol>
+<p>Tool names will come later, and they will be easier once the above is solid.</p>
+<h2>A 90-day study plan you can actually finish</h2>
+<p>Assume 8–10 focused hours a week. Adjust, but do not skip the legal and documentation weeks.</p>
+<h3>Days 1–14: boundaries and a lab you control</h3>
+<ul>
+<li>Write a one-page personal rule: you test only systems you own, isolated lab virtual machines, or platforms that invite practice (TryHackMe, Hack The Box starting labs, OWASP Juice Shop on your machine, DVWA in a VM).</li>
+<li>Install a type-2 hypervisor (VirtualBox or an equivalent you are comfortable with) on a computer you administer. Create a host-only or internal network so lab machines are not reachable from the rest of your home or office network.</li>
+<li>Install a Linux guest (Debian or Ubuntu Server is fine) and a deliberately vulnerable application <em>inside that isolated network</em>, following the project’s own documentation.</li>
+<li>Start a lab journal: date, what you installed, what you intended to learn, and what you will <em>not</em> do (no scanning of your ISP’s range, no “practice” on a neighbor’s Wi-Fi, no leftover port forwards to the internet).</li>
+</ul>
+<h3>Days 15–35: Linux and networking</h3>
+<ul>
+<li>Use the Linux guest for daily work: package updates, a non-root user, SSH keys <em>on the lab network only</em>, and reading authentication logs after you log in yourself.</li>
+<li>Learn to read <code>ip addr</code>, <code>ss -lntu</code>, and a simple packet capture of <em>your own</em> lab traffic in Wireshark or <code>tcpdump</code>. Describe a DNS lookup and a TLS handshake in your own words.</li>
+<li>Complete a structured beginner networking path on a legal practice platform rather than improvising against live public sites.</li>
+</ul>
+<h3>Days 36–60: the web, from the inside</h3>
+<ul>
+<li>Serve a trivial page on your lab VM. Watch the request in the browser’s developer tools. Change one header at a time and write down what happens.</li>
+<li>Work through OWASP’s official explanations of common web risks, with the defensive question first: “How would I prevent this in an application I maintain?”</li>
+<li>If you use an assistant such as <a href="https://siberai.net/en">SiberAI</a> to quiz yourself, keep lab evidence and real hostnames out of the prompt. Treat study questions as questions, not as a way to outsource judgment about a live system.</li>
+</ul>
+<h3>Days 61–90: structured practice and a small portfolio</h3>
+<ul>
+<li>Finish a beginner-friendly room or path on TryHackMe (or the official starting content on Hack The Box) and write a <em>private</em> report: objective, what you observed, what a defender should change. Do not publish walkthroughs that spoil paid content or dump flags.</li>
+<li>Add one defensive deliverable: a hardening checklist for your Linux VM, or a short incident-response note for “what I would do if this lab host were a real server.”</li>
+<li>Re-read your personal rule. If a technique only works by surprising a system that did not invite you, it does not belong in your notes as a weekend project.</li>
+</ul>
+<h2>How formal credentials fit (and where they do not)</h2>
+<p>A certificate is a signal, not a licence to test other people’s networks.</p>
+<table>
+<thead>
+<tr>
+<th>Credential or path</th>
+<th>Typical level</th>
+<th>What it is useful for</th>
+<th>What it is not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CompTIA Security+</td>
+<td>Foundational</td>
+<td>Vocabulary, basic controls, interview fluency</td>
+<td>A hands-on exploitation exam</td>
+</tr>
+<tr>
+<td>eJPT / similar junior pentest exams</td>
+<td>Early practical</td>
+<td>Structured, exam-based practice with clear rules</td>
+<td>A senior job guarantee</td>
+</tr>
+<tr>
+<td>PNPT or equivalent practical exams</td>
+<td>Intermediate</td>
+<td>Report writing and realistic network testing under a contract-like brief</td>
+<td>A reason to skip written authorization in the real world</td>
+</tr>
+<tr>
+<td>OSCP and later professional exams</td>
+<td>Advanced</td>
+<td>Persistence, methodology, and documenting a long practical exam</td>
+<td>Required on day one; poor fit if the foundation is missing</td>
+</tr>
+<tr>
+<td>A public bug bounty profile</td>
+<td>Variable</td>
+<td>Communication and triage practice <em>inside published scope</em></td>
+<td>A substitute for a lab or for employment contracts</td>
+</tr>
+</tbody>
+</table>
+<p>Pick at most one exam in the first six months. Studying for an exam can organize your time; collecting badges cannot replace a lab journal.</p>
+<h2>Common traps that waste a year</h2>
+<ol>
+<li><strong>Tool collecting.</strong> A folder of programs is not a skill. If you cannot explain the prerequisite protocol, put the tool down.</li>
+<li><strong>Unscoped “practice.”</strong> Scanning random IP ranges, company websites you do not work for, or devices on a shared network is not a lab.</li>
+<li><strong>Copy-pasting payloads.</strong> If you cannot say what an input is meant to demonstrate <em>in a vulnerable lab application</em>, you are not learning; you are gambling.</li>
+<li><strong>Publishing too much.</strong> Live flags, internal hostnames, and “how I got in” write-ups about real organizations can cause harm even when you meant to teach.</li>
+<li><strong>Ignoring defense.</strong> The people who get hired can also write a mitigation, a detection idea, or a patch recommendation.</li>
+</ol>
+<h2>Using study assistants without leaking your lab</h2>
+<p>Language models can drill you on definitions, compare two hardening guides, or help you rephrase a finding in clearer language. They are not an authorization, and they should not receive secrets. The <a href="https://siberai.net/en/security">SiberAI security notes</a> are a reasonable place to start if you also use the product as a study aid: keep API keys out of screenshots, and do not paste production logs into a chat. For product setup itself, the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough; you do not need to invent a parallel “hacking assistant” workflow.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Authorization is the first control, not a footnote. No written scope means no test.</li>
+<li>Networking, Linux, HTTP and clear writing outrank any scanner.</li>
+<li>Ninety days of isolated lab work and structured practice will teach more than a year of unfocused videos.</li>
+<li>Credentials can structure learning; they do not legalize unsolicited scanning.</li>
+<li>Record what you did, what you will not do, and how a defender should fix the issue.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Can I scan a website if I plan to report the findings later?</strong><br/>
+A: Not unless the owner has invited that testing — for example through a bounty program that lists the site, or a contract. A good intention after the fact is not authorization.</p>
+<p><strong>Q: Is installing Kali Linux enough to call myself an ethical hacker?</strong><br/>
+A: No. A distribution is a toolbox. Ethical work is defined by scope, permission, methodology and reporting, which you can practice on Debian or Ubuntu just as well.</p>
+<p><strong>Q: Are practice platforms like TryHackMe legal?</strong><br/>
+A: Yes, when you stay on their systems and follow their terms. They are not permission to reuse the same techniques against a third-party network.</p>
+<p><strong>Q: Do I need to learn assembly and exploit development in the first 90 days?</strong><br/>
+A: No. Those are later specialties. You will get more value from Linux, networking, web fundamentals and written reports.</p>
+<p><strong>Q: What should I put in a beginner portfolio?</strong><br/>
+A: Lab reports you own, hardening notes, and maybe a write-up of an official practice room if the platform allows it. Never include real customer data or out-of-scope targets.</p>
+<p><strong>Q: Can I test my employer’s systems because I have a staff login?</strong><br/>
+A: Only if your role and a written policy or ticket say so. A login is not a pentest charter. Ask security or your manager first and keep the answer.</p>
+<p><strong>Q: Where should I go after this plan?</strong><br/>
+A: Deepen web application defense (see OWASP materials), learn how to read logs during an incident, and — if you still enjoy the work — look at a junior practical exam or a tightly scoped beginner bounty program.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <span></span>
+    <a href="/siberai-kaynaklar/guides/02-legal-home-lab.en.html">Next: Building a legal home lab: VMs, DVWA and safe practice on TryHackMe or Hack The Box</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

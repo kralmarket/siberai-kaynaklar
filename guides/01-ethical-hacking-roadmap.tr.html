@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yeni başlayanlar için etik hacking yol haritası: beceriler, yasal sınırlar ve 90 günlük plan — SiberAI Kaynaklar</title>
+  <meta name="description" content="Etik hacking, yetkili güvenlik testidir. Önce ağların, işletim sistemlerinin ve web uygulamalarının gerçekten nasıl çalıştığını öğrenirsiniz; sonra yalnızca…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Yeni başlayanlar için etik hacking yol haritası: beceriler, yasal sınırlar ve 90 günlük plan — SiberAI Kaynaklar">
+  <meta property="og:description" content="Etik hacking, yetkili güvenlik testidir. Önce ağların, işletim sistemlerinin ve web uygulamalarının gerçekten nasıl çalıştığını öğrenirsiniz; sonra yalnızca…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Yeni başlayanlar için etik hacking yol haritası: beceriler, yasal sınırlar ve 90 günlük plan — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Etik hacking, yetkili güvenlik testidir. Önce ağların, işletim sistemlerinin ve web uygulamalarının gerçekten nasıl çalıştığını öğrenirsiniz; sonra yalnızca…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Yeni başlayanlar için etik hacking yol haritası: beceriler, yasal sınırlar ve 90 günlük plan",
+      "description": "Etik hacking, yetkili güvenlik testidir. Önce ağların, işletim sistemlerinin ve web uygulamalarının gerçekten nasıl çalıştığını öğrenirsiniz; sonra yalnızca…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html">Ethical hacking roadmap for beginners: skills, legal boundaries and a 90-day plan</a></p>
+    <h1>Yeni başlayanlar için etik hacking yol haritası: beceriler, yasal sınırlar ve 90 günlük plan</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Etik hacking, yetkili güvenlik testidir. Önce ağların, işletim sistemlerinin ve web uygulamalarının gerçekten nasıl çalıştığını öğrenirsiniz; sonra yalnızca sahip olduğunuz veya yazılı izniniz olan sistemlerde pratik yaparsınız. Odaklı bir 90 günlük plan — Linux, ağ temelleri, HTTP, yasal bir ev laboratuvarı ve TryHackMe gibi davetli pratik platformları — rastgele “sömürü” videoları biriktirmekten daha işe yarar. Bu rehber savunmacılar, öğrenciler ve genç analistler içindir. Kontrolünüzde olmayan sistemlere girmenin yolunu öğretmez.</p>
+<h2>“Etik hacking” ne demek?</h2>
+<p>Terim gevşek kullanılır; yanlış alışkanlığa bir yıl ayırmadan önce netleştirin.</p>
+<ul>
+<li><strong>Etik hacking / yetkili test</strong>, varlık sahibinin açık izniyle, üzerinde anlaşılmış bir kapsam içinde ve bulguların nasıl raporlanacağı belli bir güvenlik değerlendirmesidir.</li>
+<li><strong>Penetrasyon testi</strong> süreyle sınırlı, profesyonel bir iştir. Test uzmanı yazılı bir kurallar belgesi alır: kapsam içi ağ ve uygulamalar, yasak teknikler, iletişim kişileri ve zaman penceresi.</li>
+<li><strong>Kırmızı takım (red team)</strong> çalışmaları insan ve süreçleri de içerebilir; yine sözleşme ve kısıtlar altındadır.</li>
+<li><strong>Hata ödülü (bug bounty)</strong> yalnızca programın kapsamda yayınladığı varlıkları, o programın kurallarına uyarak ve resmi kanaldan bildirerek test etmektir.</li>
+<li><strong>Yetkisiz erişim</strong> bir sisteme izin olmadan girmek veya onu bozmaktır. Merak, “sadece bakıyordum” veya sonra raporlama niyeti bunu yasal kılmaz.</li>
+</ul>
+<p>Yazılı bir yetkiye (sözleşme, sizin kurduğunuz laboratuvar, platform şartları veya ödül programının kapsam sayfası) işaret edemiyorsanız elinizde bir test yoktur. Yasal risk vardır.</p>
+<p>Yasalar ülkeye göre değişir. Birçok yerde yetkisiz erişim, belirli araçları belirli bir niyetle bulundurma ve veri çalma ayrı suçlar olabilir. Yaşadığınız yerin ve hedef sistemlerin bulunduğu yerin kurallarını öğrenin. Tereddütteyseniz ilerlemeyin.</p>
+<h2>Araç listesinden önce gereken beceriler</h2>
+<p>Yeni başlayanlar çoğu zaman uzun bir program listesiyle işe koyulur. Sonuç, tarayıcı çalıştırıp çıktıyı açıklayamayan bir kişi olur. Temeli önce kurun.</p>
+<ol>
+<li><strong>Paketlerin nasıl ilerlediği.</strong> IP adresleri, portlar, TCP el sıkışması, DNS ve bir makinenin kapalı olması ile bir portun süzülmesi arasındaki fark. Bunlar olmadan her tarama sihir gibi görünür.</li>
+<li><strong>Günlük ortam olarak Linux.</strong> Kabuk, kullanıcı ve gruplar, dosya izinleri, systemd temelleri, <code>/var/log</code> altındaki kayıtlar ve <code>man</code> sayfalarını okumak. Çalışma sürenizin çoğu burada geçecek.</li>
+<li><strong>HTTP ve web.</strong> Yöntemler, durum kodları, çerezler, oturumlar, başlıklar ve bir form gönderiminin nasıl istek haline geldiği. Genç rollerin çoğu zamanı web ve API konularındadır.</li>
+<li><strong>Bir betik dili.</strong> Başlangıçta Python veya Bash yeter. Bunu günlükleri ayrıştırmak, laboratuvar notlarını düzenlemek ve sıkıcı kontrolleri otomatikleştirmek için kullanın; anlamadığınız saldırı parçalarını yapıştırmak için değil.</li>
+<li><strong>Belgeleme.</strong> Notlarınızdan yeniden üretilemeyen bir bulgu, bulgu değildir. Tarihi, kapsamı, adımları, kanıtı ve etkiyi sade dille yazın.</li>
+</ol>
+<p>Araç adları sonra gelir ve yukarıdakiler oturunca öğrenmesi kolaylaşır.</p>
+<h2>Gerçekten bitirilebilecek 90 günlük bir çalışma planı</h2>
+<p>Haftada 8–10 odaklı saat varsayın. Uyarlayın; yasal çerçeve ve belgeleme haftalarını atlamayın.</p>
+<h3>1.–14. günler: sınırlar ve kontrolünüzdeki laboratuvar</h3>
+<ul>
+<li>Tek sayfalık kişisel bir kural yazın: yalnızca sahip olduğunuz sistemler, yalıtılmış sanal makineler veya pratik daveti yapan platformlar (TryHackMe, Hack The Box başlangıç laboratuvarları, kendi makinenizdeki OWASP Juice Shop, bir sanal makinedeki DVWA).</li>
+<li>Yönettiğiniz bir bilgisayara bir tip-2 hipervizör (VirtualBox veya alışkın olduğunuz eşdeğeri) kurun. Laboratuvar makinelerinin ev veya ofis ağının geri kalanından ulaşılmaz olması için yalnızca ana makineye veya iç ağa bağlı bir ağ kullanın.</li>
+<li>Bir Linux konuk sistemi (Debian veya Ubuntu Server uygun) ve <em>o yalıtılmış ağın içinde</em>, projenin kendi belgelerine uyarak kasten zayıf bırakılmış bir uygulama kurun.</li>
+<li>Laboratuvar günlüğü tutun: tarih, ne kurduğunuz, ne öğrenmeyi amaçladığınız ve <em>ne yapmayacağınız</em> (ISS aralığınızı taramak, komşunun kablosuz ağı üzerinde “pratik”, internete açık bırakılmış port yönlendirmesi yok).</li>
+</ul>
+<h3>15.–35. günler: Linux ve ağ</h3>
+<ul>
+<li>Linux konuğu günlük iş için kullanın: paket güncellemeleri, kök olmayan bir kullanıcı, <em>yalnızca laboratuvar ağında</em> SSH anahtarları ve siz oturum açtıktan sonra kimlik doğrulama günlüklerini okumak.</li>
+<li><code>ip addr</code>, <code>ss -lntu</code> ve Wireshark veya <code>tcpdump</code> ile <em>kendi</em> laboratuvar trafiğinizden basit bir yakalamayı okumayı öğrenin. Bir DNS sorgusunu ve bir TLS el sıkışmasını kendi cümlelerinizle anlatın.</li>
+<li>Canlı kamuya açık sitelere karşı doğaçlama yapmak yerine, yasal bir pratik platformunda yapılandırılmış bir başlangıç ağ yolunu tamamlayın.</li>
+</ul>
+<h3>36.–60. günler: içeriğinden web</h3>
+<ul>
+<li>Laboratuvar sanal makinenizde çok küçük bir sayfa sunun. İsteği tarayıcının geliştirici araçlarında izleyin. Bir seferde bir başlığı değiştirip ne olduğunu yazın.</li>
+<li>OWASP’ın yaygın web riskleri için resmi açıklamalarını, önce savunma sorusuyla çalışın: “Bakımını yaptığım bir uygulamada bunu nasıl önlerdim?”</li>
+<li>Kavramları kendinize soru olarak sormak için <a href="https://siberai.net/tr">SiberAI</a> gibi bir asistan kullanıyorsanız, laboratuvar kanıtını ve gerçek makine adlarını istemin dışında tutun. Çalışma sorularını soru olarak ele alın; canlı bir sistem hakkında yargıyı devretmek için değil.</li>
+</ul>
+<h3>61.–90. günler: yapılandırılmış pratik ve küçük bir portföy</h3>
+<ul>
+<li>TryHackMe’de (veya Hack The Box resmi başlangıç içeriğinde) yeni başlayanlara uygun bir odayı veya yolu bitirin ve <em>özel</em> bir rapor yazın: amaç, ne gözlemlediğiniz, bir savunmacının neyi değiştirmesi gerektiği. Ücretli içeriğin sürprizini bozan çözümleri veya bayrak dökümlerini yayınlamayın.</li>
+<li>Bir savunma teslimi ekleyin: Linux sanal makineniz için bir sıkılaştırma listesi veya “bu laboratuvar makinesi gerçek bir sunucu olsaydı ne yapardım?” diye kısa bir olay müdahalesi notu.</li>
+<li>Kişisel kuralınızı yeniden okuyun. Bir teknik yalnızca sizi davet etmemiş bir sistemi şaşırtarak işe yarıyorsa, hafta sonu projesi olarak notlarınıza girmez.</li>
+</ul>
+<h2>Resmi belgeler nereye oturur (ve oturmaz)</h2>
+<p>Sertifika bir işarettir; başkalarının ağlarını test etme ruhsatı değildir.</p>
+<table>
+<thead>
+<tr>
+<th>Belge veya yol</th>
+<th>Tipik düzey</th>
+<th>Ne işe yarar</th>
+<th>Ne değildir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CompTIA Security+</td>
+<td>Temel</td>
+<td>Sözlük, temel kontroller, görüşme akıcılığı</td>
+<td>Uygulamalı sömürü sınavı</td>
+</tr>
+<tr>
+<td>eJPT / benzeri genç sızma sınavları</td>
+<td>Erken pratik</td>
+<td>Net kurallı, sınav tabanlı pratik</td>
+<td>Kıdemli iş garantisi</td>
+</tr>
+<tr>
+<td>PNPT veya eşdeğer pratik sınavlar</td>
+<td>Orta</td>
+<td>Rapor yazımı ve sözleşme benzeri bir özet altında gerçekçi ağ testi</td>
+<td>Gerçek dünyada yazılı yetkiyi atlama gerekçesi</td>
+</tr>
+<tr>
+<td>OSCP ve sonraki profesyonel sınavlar</td>
+<td>İleri</td>
+<td>Sebat, yöntem ve uzun pratik sınavı belgelemek</td>
+<td>İlk günden zorunlu; temel yoksa zayıf uyum</td>
+</tr>
+<tr>
+<td>Açık bir hata ödülü profili</td>
+<td>Değişken</td>
+<td><em>Yayımlanmış kapsam içinde</em> iletişim ve triyaj pratiği</td>
+<td>Laboratuvarın veya iş sözleşmesinin yerini tutmaz</td>
+</tr>
+</tbody>
+</table>
+<p>İlk altı ayda en fazla bir sınav seçin. Sınava çalışmak zamanı düzenleyebilir; rozet biriktirmek laboratuvar günlüğünün yerini tutmaz.</p>
+<h2>Bir yılı yiyip bitirecek yaygın tuzaklar</h2>
+<ol>
+<li><strong>Araç koleksiyonu.</strong> Bir klasör dolusu program beceri değildir. Önkoşul protokolü açıklayamıyorsanız aracı bırakın.</li>
+<li><strong>Kapsamsız “pratik.”</strong> Rastgele IP aralıklarını, çalışmadığınız şirket sitelerini veya paylaşılan ağdaki cihazları taramak laboratuvar değildir.</li>
+<li><strong>Anlamadan yapıştırma.</strong> Bir girdinin <em>zayıf bırakılmış bir laboratuvar uygulamasında</em> neyi gösterdiğini söyleyemiyorsanız öğrenmiyorsunuz; kumar oynuyorsunuz.</li>
+<li><strong>Fazla yayımlama.</strong> Canlı bayraklar, iç makine adları ve gerçek kuruluşlar hakkında “nasıl girdim” yazıları, öğretme niyeti olsa bile zarar verebilir.</li>
+<li><strong>Savunmayı yok saymak.</strong> İşe alınan kişiler bir azaltma, bir tespit fikri veya bir yama önerisi de yazabilir.</li>
+</ol>
+<h2>Çalışma asistanlarını laboratuvarı sızdırmadan kullanmak</h2>
+<p>Dil modelleri tanımlar üzerine soru sorabilir, iki sıkılaştırma rehberini karşılaştırabilir veya bir bulguyu daha net cümlelerle yeniden yazmanıza yardım edebilir. Yetki değildirler ve sır almamalıdırlar. Ürünü çalışma yardımcısı olarak da kullanıyorsanız <a href="https://siberai.net/tr/security">SiberAI güvenlik notları</a> makul bir başlangıçtır: API anahtarlarını ekran görüntülerinden uzak tutun ve üretim günlüklerini sohbete yapıştırmayın. Ürün kurulumu için <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir; paralel bir “hacking asistanı” iş akışı uydurmanız gerekmez.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Yetki ilk kontroldür, dipnot değildir. Yazılı kapsam yoksa test yoktur.</li>
+<li>Ağ, Linux, HTTP ve açık yazım, herhangi bir tarayıcının önündedir.</li>
+<li>Doksan günlük yalıtılmış laboratuvar ve yapılandırılmış pratik, bir yıllık dağınık videodan çok şey öğretir.</li>
+<li>Belgeler öğrenmeyi düzenleyebilir; davetsiz taramayı yasallaştırmaz.</li>
+<li>Ne yaptığınızı, ne yapmayacağınızı ve savunmacının sorunu nasıl onarması gerektiğini kaydedin.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Bulguları sonra raporlamayı planlıyorsam bir siteyi tarayabilir miyim?</strong><br/>
+C: Ancak sahip o testi davet etmişse — örneğin siteyi listeleyen bir ödül programı veya bir sözleşme. Sonradan iyi niyet, yetki değildir.</p>
+<p><strong>S: Kali Linux kurmak beni etik hacker yapar mı?</strong><br/>
+C: Hayır. Bir dağıtım bir araç kutusudur. Etik iş kapsam, izin, yöntem ve raporla tanımlanır; bunları Debian veya Ubuntu üzerinde de çalışabilirsiniz.</p>
+<p><strong>S: TryHackMe gibi pratik platformları yasal mı?</strong><br/>
+C: Onların sistemlerinde kalıp şartlarına uyduğunuzda evet. Aynı teknikleri üçüncü bir ağa karşı yeniden kullanma izni değildir.</p>
+<p><strong>S: İlk 90 günde assembly ve sömürü geliştirmeyi öğrenmem gerekir mi?</strong><br/>
+C: Hayır. Bunlar sonraki uzmanlık alanlarıdır. Linux, ağ, web temelleri ve yazılı raporlar daha çok işe yarar.</p>
+<p><strong>S: Yeni başlayan portföyüne ne koymalıyım?</strong><br/>
+C: Size ait laboratuvar raporları, sıkılaştırma notları ve platform izin veriyorsa resmi bir pratik odasının anlatımı. Gerçek müşteri verisi veya kapsam dışı hedefler asla girmesin.</p>
+<p><strong>S: İşverenimin sistemlerini, personel parolam olduğu için test edebilir miyim?</strong><br/>
+C: Yalnızca rolünüz ve yazılı bir politika veya kayıt bunu söylüyorsa. Bir oturum açma, sızma testi yetkisi değildir. Önce güvenlik ekibine veya yöneticinize sorun ve yanıtı saklayın.</p>
+<p><strong>S: Bu plandan sonra nereye bakmalıyım?</strong><br/>
+C: Web uygulama savunmasını derinleştirin (OWASP kaynakları), bir olay sırasında günlük okumayı öğrenin ve — iş hâlâ ilginizi çekiyorsa — genç bir pratik sınava veya çok sıkı kapsamlı bir başlangıç ödül programına bakın.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <span></span>
+    <a href="/siberai-kaynaklar/guides/02-legal-home-lab.tr.html">Sonraki: Yasal bir ev laboratuvarı kurmak: sanal makineler, DVWA ve TryHackMe veya Hack The Box’ta güvenli pratik</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

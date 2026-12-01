@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olay müdahalesi kontrol listesi: zararı büyütmeden ilk 24 saat — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir güvenlik olayından kuşkulandığınızda ilk gün, bunun bir olay olduğuna karar vermek, kanıtı yok etmeden sınırlamak, bir zaman çizelgesi saklamak ve…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Olay müdahalesi kontrol listesi: zararı büyütmeden ilk 24 saat — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir güvenlik olayından kuşkulandığınızda ilk gün, bunun bir olay olduğuna karar vermek, kanıtı yok etmeden sınırlamak, bir zaman çizelgesi saklamak ve…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Olay müdahalesi kontrol listesi: zararı büyütmeden ilk 24 saat — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir güvenlik olayından kuşkulandığınızda ilk gün, bunun bir olay olduğuna karar vermek, kanıtı yok etmeden sınırlamak, bir zaman çizelgesi saklamak ve…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Olay müdahalesi kontrol listesi: zararı büyütmeden ilk 24 saat",
+      "description": "Bir güvenlik olayından kuşkulandığınızda ilk gün, bunun bir olay olduğuna karar vermek, kanıtı yok etmeden sınırlamak, bir zaman çizelgesi saklamak ve…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/08-incident-response.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/08-incident-response.en.html">Incident response checklist: the first 24 hours without making the damage worse</a></p>
+    <h1>Olay müdahalesi kontrol listesi: zararı büyütmeden ilk 24 saat</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir güvenlik olayından kuşkulandığınızda ilk gün, bunun bir olay olduğuna karar vermek, kanıtı yok etmeden sınırlamak, bir zaman çizelgesi saklamak ve haberdar edilmesi gerekenleri haberdar etmektir. “Sunucuyu temizleyip yine olur mu bakayım” derseniz işi bozarsınız. Bu liste, yanında ayrı bir müdahale ekibi olmayan küçük ekipler ve nöbetçi mühendisler içindir. Bir adli bilişim ders kitabı değildir ve işletmediğiniz sistemleri inceleme izni de değildir.</p>
+<h2>Karar verin, adlandırın, doğaçlamayı bırakın</h2>
+<p>Bir <strong>olay</strong>, eşgüdümlü müdahale gerektiren, kuşkulu veya doğrulanmış bir ele geçirme, kötüye kullanım veya veri teşhiridir. Tek bir başarısız oturum açma genellikle olay değildir. İmkânsız bir konumdan başarılı oturum, bir fidye yazısı, size benzeyen kamuya açık bir döküm veya açıklayamadığınız bir ödeme kanalı değişikliği olaydır.</p>
+<p>Kelimeyi düşündüğünüz anda üç şey yapın:</p>
+<ol>
+<li><strong>Kararlaştırılmış sahibe yüksek sesle söyleyin</strong> (güvenlik sorumlusu, nöbetçi yönetici veya planınızdaki kişi). Tek mühendisin sessiz incelemesi, olguların kaybolma yoludur.</li>
+<li><strong>Başlangıç saati herkesin kullanacağı bir saat diliminde olan özel bir olay kaydı açın</strong> (yalnızca yerel saat değil, dilimi yazın).</li>
+<li><strong>Gelişigüzel onarımları durdurun</strong> — “bakarız” diye paket yükseltmesi, günlük silme, “temizlensin” diye üretim yeniden başlatması — saklamanız gereken kanıta biri karar verene kadar yok.</li>
+</ol>
+<p>Yazılı planınız yoksa bu yazı geçici bir omurga olabilir. Olaydan sonra kendi gerçek planınızı yazın.</p>
+<h2>İlk 24 saat, sırayla</h2>
+<h3>0.–1. saatler: güvenlik, kapsam ve tek bir eşgüdümcü</h3>
+<ul>
+<li>İnsanlar veya emniyet sistemleri risk altındaysa bu, herhangi bir bilişim kaygısından önce gelir.</li>
+<li>Sonraki adımı kararlaştıran bir eşgüdümcü ve zamanı, eylemi ve sonucu yazan bir kâtip atayın. Herkes onlara rapor eder; kimse “bir bakayım diye SSH açmaz.”</li>
+<li>Erişimi genişletmeden ilk olguları yakalayın: uyarılar, bir fidye yazısının görüntüsü, günü başlatan kayıt, yanlış görünen hesap.</li>
+<li>Tek cümlelik bir çalışma hipotezi kurun (“14:10 Europe/Istanbul sonrasında faturalama hostunda çalınmış bir oturum kullanıldı sanıyoruz”) ve bunu hipotez olarak etiketleyin.</li>
+</ul>
+<h3>1.–4. saatler: bitti numarası yapmadan sınırlayın</h3>
+<p>Sınırlama, ne olduğunu öğrenmeye yetecek kanıtı tutarken saldırganın devam etme yeteneğini azaltmak demektir.</p>
+<p>Tipik, geri alınabilir adımlar — beş makinede birden doğaçlama değil, eşgüdümcünün seçimi:</p>
+<ul>
+<li>Açıkça kötüye kullanılan hesabı, o oturumların ne yaptığını kaydettikten sonra devre dışı bırakın veya sıfırlayın ve oturumları iptal edin.</li>
+<li>Hâlâ açıklayamadığınız biçimde konuşan bir hostu anahtardan veya bulut güvenlik grubundan yalıtın. Hemen yeniden kurmak yerine yalıtımı tercih edin.</li>
+<li>Açığa çıkmış olabilecek sırları (API anahtarları, jetonlar, servis parolaları) döndürün ve <em>hangilerinin</em> <em>ne zaman</em> döndürüldüğünü yazın.</li>
+<li>Güvenilir göstergeleriniz varsa açıkça düşmanca bir hedefi kenarda engelleyin ve kuralı kaydedin.</li>
+</ul>
+<p>Diskleri biçimlendirmeyin, her şeyi kapatıp açmayın ve panikle fidye ödemeyin. Hukuk ve yönetim kararları, bunun için adlandırılmış kişilere aittir.</p>
+<h3>4.–12. saatler: kanıtı koruyun ve resmi dikkatle genişletin</h3>
+<ul>
+<li>Ağır onarıma başlamadan önce etkilenen sanal makinelerin anlık görüntüsünü alın ve ilgili günlükleri saklayın. Kopyaların nerede durduğunu ve kimlerin okuyabildiğini not edin.</li>
+<li>Zamanı eşitlenmiş günlükleri toplayın: kimlik doğrulama, VPN, bulut denetim, posta ve kuşkulu pencere çevresindeki uygulama istek kimlikleri.</li>
+<li>Kimlik bilgisi veya güven ilişkisi paylaşan komşu sistemlerde aynı göstergeleri kontrol edin. Bu hâlâ sınırlamadır, tüm şirkette gezme değildir.</li>
+<li>Kişisel veri çıkmış olabilirse, kamuya açık bir cümle taslağı yazmadan önce gizlilik ve hukuk yükümlülüklerinin sahibini işe katın.</li>
+</ul>
+<h3>12.–24. saatler: durağan bir hikâye ve birlikte yaşanabilir bir sınırlama</h3>
+<p>İlk günün sonunda yönetime şunları söyleyebilmelisiniz:</p>
+<ul>
+<li>Ne olduğunu düşündüğünüzü, sade dille, güven düzeyini etiketleyerek.</li>
+<li>Neyin sınırlandığını ve neyin sınırlanmadığını.</li>
+<li>Hangi kanıtı sakladığınızı ve nerede olduğunu.</li>
+<li>Kime haber verildiğini ve yükümlülüklerinize göre sırada kimlerin (müşteriler, düzenleyiciler, bir işleyen) olduğunu — sosyal ağa göre değil.</li>
+<li>İkinci gün ne olacağını: daha derin analiz, yeniden kurulum veya ikisi.</li>
+</ul>
+<p>Bu hikâyeyi anlatamıyorsanız, saat başka bir şey söylese bile hâlâ dördüncü saattesiniz. Bu olabilir; kesinlik uydurmayın.</p>
+<h2>Kısa bir rol haritası</h2>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>İlk gün işi</th>
+<th>Yaygın hata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eşgüdümcü</td>
+<td>Sonraki geri alınabilir adımı buyurur</td>
+<td>Tüm teknik işi tek başına yapmak</td>
+</tr>
+<tr>
+<td>Kâtip</td>
+<td>Saat dilimli zaman çizelgesi</td>
+<td>Kayıt yerine grup sohbetini güncellemek</td>
+</tr>
+<tr>
+<td>Teknik sorumlu</td>
+<td>Yalıtım, anlık görüntü, anahtar döndürme</td>
+<td>Kopya yokken hostu “temizlemek”</td>
+</tr>
+<tr>
+<td>İletişim</td>
+<td>İç geçici açıklama, sonra resmi bildirimler</td>
+<td>Gelişigüzel gönderiler veya kayıtdışı bloglar</td>
+</tr>
+<tr>
+<td>Hukuk / gizlilik (devredeyse)</td>
+<td>Bildirim yükümlülüğü, sözleşmeler, kolluk iletişimi</td>
+<td>Ancak kamuya açık bir yazıdan sonra çağrılmak</td>
+</tr>
+</tbody>
+</table>
+<p>Küçük ekipler birden fazla şapka takar. Şapkaların yine adları olmalıdır.</p>
+<h2>Yapılmaması gerekenler</h2>
+<ul>
+<li>Bir forumdan doğrulanmamış “temizleyici” araçları üretim hostunda çalıştırmayın.</li>
+<li>Dökümleri, anahtarları veya müşteri listelerini kamuya açık sohbette veya kayıtdışı bir yardımcıyla paylaşmayın.</li>
+<li>İçeriden olduğundan kuşkulanılan biriyle tek başınıza yüzleşmeyin veya olayı kamuya açık bir suçlamaya çevirmeyin.</li>
+<li>Yedekten, hâlâ bağlı ve hâlâ ele geçirilmiş aynı yola, plansız geri yüklemeyin.</li>
+<li>O cümleye dayanak bulana kadar “hiçbir şey alınmadı” diye söz vermeyin.</li>
+</ul>
+<p>Temiz bir iç zaman çizelgesi yazmak için yardım gerekiyorsa, sırları ve kişisel veriyi çıkardıktan sonra kısa bir asistan oturumu kâtip notlarını okunabilir bir özete çevirebilir. <a href="https://siberai.net/tr">SiberAI</a> bir yazma aracıdır, olay komutanı değildir. Ham günlükleri ve anahtarları istemin dışında tutun; <a href="https://siberai.net/tr/security">güvenlik notları</a> bu yüzden vardır. <a href="https://siberai.net/tr/docs/quickstart">Hızlı başlangıç</a> yalnızca bildirim taslağı için zaten bir çalışma alanı kullanıyorsanız ilgilidir.</p>
+<p>Saat dilimini baştan sabitlemek küçük görünen, sonra pahalıya mal olan bir ayrıntıdır. “14:10” tek başına yetmez; 14:10 Europe/Istanbul ile 14:10 UTC farklı anlardır ve bulut günlükleri çoğu zaman UTC yazar. Kâtip her satırda dilimi tekrar etsin. İki gün sonra uzlaştırma yapacak kişi size teşekkür eder. Aynı titizlik kaynak adresi, etkilenen hesap ve alınan anlık görüntünün adı için de geçerlidir; takma adlar sonra kaybolur.</p>
+<p>Sınırlama kararını bir sohbet modeline bırakmayın. Araç cümleleri düzeltebilir; hangi hesabın kapatılacağına ve hangi hostun yalıtılacağına insanlar karar verir. İlk günün sonunda, ikinci güne bırakılan işlerin listesi de yazılı olmalıdır: kim yedekleri doğrulayacak, kim düğümleri yeniden kuracak, kim müşteri cümlesini hukukla birlikte son haline getirecek. Liste yoksa gün bitmemiştir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Olayı adlandırmak ve bir eşgüdümcü atamak zaten bir kontroldür.</li>
+<li>Önce geri alınabilir adımlarla sınırlayın; gerçeğin tek kopyasını yok etmeyin.</li>
+<li>İlk saatten itibaren açık bir saat diliminde zaman çizelgesi yazın.</li>
+<li>Bilme yükümlülüğü olanlara söyleyin; sosyal ağda anlatı kurmayın.</li>
+<li>İlk günün ürünü kahramanca bir yeniden kurulum değil, durağan bir hikâye ve birlikte yaşanabilir bir sınırlamadır.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Olay olduğundan emin değiliz. Yine de kayıt açmalı mıyız?</strong><br/>
+C: Evet, kuşkulu olay olarak. Sonra bir notla kapatabilirsiniz. İkinci saatte başlayan bir kayıt, onuncu dakikada başlayandan daha zordur.</p>
+<p><strong>S: Güç kablosunu çekmeli miyiz?</strong><br/>
+C: Yalnızca emniyeti korumanın veya çok küçük, iyi anlaşılmış bir sistemi dondurmanın kararlaştırılmış yolu buysa. Modern sunucularda ani güç kaybı uçucu kanıtı da yok edebilir ve kurtarmayı geciktirebilir. Planlı yalıtımı tercih edin.</p>
+<p><strong>S: Müşterilere ne zaman söyleriz?</strong><br/>
+C: Hukuk ve gizlilik sahipleri yükümlülüğün doğduğunu veya şeffaflığın gerektiğini söylediğinde — arkasında durabileceğiniz olgularla. Bu ilk gün içinde veya daha sonra olabilir; kamuya açık bir yazıyı kendi başınıza yayımlamayın.</p>
+<p><strong>S: İncelemek için her zaman kullandığımız yönetici hesabını kullanabilir miyiz?</strong><br/>
+C: Adanmış, günlüklenen bir müdahale yolunu tercih edin. Ele geçirilmiş bir yönetici kanalı size yalan söyleyebilir. En azından hangi kimliğin ne yaptığını kaydedin.</p>
+<p><strong>S: Saldırgan hâlâ bizimle sohbetteyse?</strong><br/>
+C: Eşgüdümü güvenmek için gerekçeniz olan bir kanala taşıyın, eskisinin okunabildiğini varsayın ve sonraki sınırlama adımınızı orada paylaşmayın.</p>
+<p><strong>S: İlk gün kolluk gerekir mi?</strong><br/>
+C: Olaya ve yerel kurallara bağlıdır (fidye yazılımı, şantaj, belirli veri türleri). Bu, eşgüdümcü artı hukuk kararıdır, yalnız mühendis kararı değil.</p>
+<p><strong>S: İlk gün ne zaman biter?</strong><br/>
+C: Sınırlama durduğunda, kanıt saklandığında ve ertesi günün işi yazıldığında. Saat bir rehberdir, bitiş çizgisi değil.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/07-phishing-recognition.tr.html">Önceki: Oltalamayı tanımak: kişiler ve ekipler için pratik bir kontrol listesi</a>
+    <a href="/siberai-kaynaklar/guides/09-linux-hardening.tr.html">Sonraki: Tek bir sunucu için Linux sıkılaştırma: gerçekten sürdürebileceğiniz pratik bir taban</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

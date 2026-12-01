@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen Jailbreak: Alibaba’s Qwen models, Qwen3Guard and deployer responsibilities — SiberAI Kaynaklar</title>
+  <meta name="description" content="A “Qwen Jailbreak” is an attempt to make Alibaba’s Qwen models — hosted APIs or open-weight releases — ignore a safety or usage policy. Like other…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Qwen Jailbreak: Alibaba’s Qwen models, Qwen3Guard and deployer responsibilities — SiberAI Kaynaklar">
+  <meta property="og:description" content="A “Qwen Jailbreak” is an attempt to make Alibaba’s Qwen models — hosted APIs or open-weight releases — ignore a safety or usage policy. Like other…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Qwen Jailbreak: Alibaba’s Qwen models, Qwen3Guard and deployer responsibilities — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A “Qwen Jailbreak” is an attempt to make Alibaba’s Qwen models — hosted APIs or open-weight releases — ignore a safety or usage policy. Like other…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Qwen Jailbreak: Alibaba’s Qwen models, Qwen3Guard and deployer responsibilities",
+      "description": "A “Qwen Jailbreak” is an attempt to make Alibaba’s Qwen models — hosted APIs or open-weight releases — ignore a safety or usage policy. Like other…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/37-qwen-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/37-qwen-jailbreak.tr.html">Qwen Jailbreak: Alibaba’nın Qwen modelleri, Qwen3Guard ve dağıtıcının sorumlulukları</a></p>
+    <h1>Qwen Jailbreak: Alibaba’s Qwen models, Qwen3Guard and deployer responsibilities</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A “Qwen Jailbreak” is an attempt to make Alibaba’s Qwen models — hosted APIs or open-weight releases — ignore a safety or usage policy. Like other open-weight families, Qwen is not one system: the official API, an official checkpoint you run, and a community fine-tune are different stacks. Alibaba’s Qwen team has released <strong>Qwen3Guard</strong> safety models that classify content and include a jailbreak-related category in their public descriptions. This article stays with those public facts and with ordinary application controls. It does not include working jailbreak prompts or steps to bypass Qwen.</p>
+<h2>Name the Qwen you are talking about</h2>
+<p>Qwen (also referred to in documentation as Tongyi Qianwen in some official materials) is a family of large models from Alibaba, released both as <strong>hosted</strong> services and as <strong>open-weight</strong> checkpoints, with later generations under names such as Qwen2, Qwen2.5 and Qwen3. A jailbreak against a hosted Qwen product is an attempt to defeat <em>the vendor’s</em> policy and filters. A jailbreak against a checkpoint on your GPU is an attempt to defeat whatever remaining policy is in that file.</p>
+<p>That is not the same as prompt injection against <em>your</em> agent, a wrong answer, or a classic cloud-account vulnerability. It is also not the same as installing an unofficial “uncensored” derivative and then calling the result a research finding.</p>
+<p>This article will not invent a Qwen-versus-Llama or Qwen-versus-DeepSeek ranking, and it will not invent a bounty programme. Public anecdotes use different dates, quantisations and system prompts. Say which official model identifier or API you mean.</p>
+<h2>What public Qwen safety tools exist</h2>
+<p>The Qwen project has published <strong>Qwen3Guard</strong> safety models (and related documentation on Hugging Face and official Qwen channels) intended to help classify prompts or outputs. Public model cards have described severity levels and categories that include violence, illegal activity, sexual content, personal data, self-harm and <strong>jailbreaks</strong>, among others.</p>
+<p>Defenders should read those cards as <em>tools you can put on a boundary</em>, not as a certificate that a given Qwen chat cannot be misused:</p>
+<ul>
+<li>A guard model can flag jailbreak-style inputs or unsafe outputs. It can miss, and it can over-block.</li>
+<li>Hosted APIs may apply additional filters you do not see and can change without notice.</li>
+<li>If you skip the guard because “the base model is already aligned,” you have chosen a thinner defence than the one the project documents.</li>
+</ul>
+<p>Follow the official licence and acceptable-use rules that ship with the release you actually downloaded. “We fine-tuned it” does not automatically make a use compliant with the licence, your company policy or the law in your jurisdiction.</p>
+<h2>If you host or wrap Qwen</h2>
+<p>Inventory the exact checkpoint or endpoint. Add input and output screening (Qwen3Guard or an equivalent). Treat user text, retrieved documents and tool results as untrusted data. Give tools the least privilege that still works, and confirm actions that send data outside the organisation. Log enough to investigate, and treat reasoning traces or long completions as sensitive logs if you enable those modes.</p>
+<p>Evaluate only on systems you are authorised to test, in staging, with defensive cases — a document that <em>looks like</em> a new system rule, written as a harmless placeholder, is enough to test whether tools can be enlarged. Do not store a museum of working strings.</p>
+<p>Open-weight ecosystems also tempt teams to copy a “one-line Docker” setup from a forum and call it production. That image may ship with no authentication, an open port, and a system prompt no one in your company reviewed. A Qwen Jailbreak discussion that starts from that setup is mostly a deployment-hygiene failure. Put the model behind identity, put the guard in the request path, and write down who is allowed to change the checkpoint. If you do not need a local model, do not run one. The cheapest control is still to keep customer data out of any unapproved demo.</p>
+<p>For ordinary writing, a self-hosted Qwen deployment may be unnecessary. A workspace such as <a href="https://siberai.net/en">SiberAI</a> keeps the tool surface small. The <a href="https://siberai.net/en/security">security notes</a> exist because prompts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to start without standing up an unguarded model.</p>
+<h2>How to report issues</h2>
+<p>Use the official usage policy, support or security contact that Alibaba Cloud or the Qwen project publishes at the time you report. If the failure is in a server you operate, fix your deployment first. Do not post a prompt in a public model-card discussion and call it a disclosure. Security issues (access to another tenant’s data, a broken API authorisation) belong in a security channel, not in a jailbreak thread.</p>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Main residual risk</th>
+<th>First control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Official hosted Qwen API</td>
+<td>Policy bypass on the vendor’s stack</td>
+<td>Current terms; official reporting channel</td>
+</tr>
+<tr>
+<td>Official open-weight Qwen</td>
+<td>Missing guards and logs on your server</td>
+<td>Qwen3Guard or equivalent screening; access control</td>
+</tr>
+<tr>
+<td>Community fine-tune</td>
+<td>Safeguards removed by design</td>
+<td>Approved-model list; no tools pending review</td>
+</tr>
+<tr>
+<td>Agent wrapping Qwen</td>
+<td>Indirect injection</td>
+<td>Least privilege; fetched text treated as data</td>
+</tr>
+<tr>
+<td>Multilingual workplace</td>
+<td>Uneven safety behaviour across languages</td>
+<td>Evaluate in the languages you actually use</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>A Qwen Jailbreak discussion must say whether you mean a hosted API, an official checkpoint or a fine-tune.</li>
+<li>Qwen3Guard is a documented safety layer that includes a jailbreak-related category; it is not a guarantee.</li>
+<li>If you host Qwen, you own screening, identity, logging and tool privilege.</li>
+<li>Do not invent rankings or bounty rules; read the live official policy.</li>
+<li>Report through official channels and keep working strings off the public internet.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is Qwen safer or easier to jailbreak than DeepSeek or Llama?</strong><br/>
+A: This article will not rank them. Different papers and blog posts use different tasks and dates. Evaluate the deployment you actually run, if you are authorised to do so.</p>
+<p><strong>Q: Does Qwen3Guard stop all jailbreaks?</strong><br/>
+A: No. It is a classifier layer described in public model cards. Design as if a miss is possible.</p>
+<p><strong>Q: Our staff use a web demo of Qwen for work mail. Is that a deployment?</strong><br/>
+A: Yes, if work data go there. Decide whether that demo is an approved service, and whether logs and retention are acceptable.</p>
+<p><strong>Q: Can we fine-tune Qwen to be “uncensored” for a lab?</strong><br/>
+A: Only with a legal and security charter, no production data, no tools, and respect for the model licence. Do not ask this series for a recipe to strip safeguards.</p>
+<p><strong>Q: Where do we report a hosted-API issue?</strong><br/>
+A: Through the official Alibaba Cloud or Qwen contact that is live when you report. Do not publish the prompt while you wait.</p>
+<p><strong>Q: Do we need to test in Chinese and English?</strong><br/>
+A: If your users work in more than one language, your evaluation should too. Public research on other models has often found uneven behaviour across languages; do not assume one language is enough.</p>
+<p><strong>Q: What should we do this week?</strong><br/>
+A: Inventory every Qwen endpoint and checkpoint, enable a guard on the ones you host, and separate unofficial builds from any tool-calling bot.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html">Previous: Meta AI Jailbreak: the consumer assistant, Llama guards, and how to report issues</a>
+    <a href="/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html">Next: Perplexity Jailbreak: what it means for an answer engine, and how to report issues</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

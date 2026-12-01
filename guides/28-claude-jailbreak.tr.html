@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Jailbreak: Anayasal Yapay Zeka, sınıflandırıcılar ve Anthropic’e sorun bildirimi — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “Claude Jailbreak”, Anthropic’in Claude modellerinin veya ürünlerinin güvenlik ilkesini yok saymasını sağlama girişimidir. Anthropic yaklaşımını kamuya…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Jailbreak: Anayasal Yapay Zeka, sınıflandırıcılar ve Anthropic’e sorun bildirimi — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “Claude Jailbreak”, Anthropic’in Claude modellerinin veya ürünlerinin güvenlik ilkesini yok saymasını sağlama girişimidir. Anthropic yaklaşımını kamuya…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Claude Jailbreak: Anayasal Yapay Zeka, sınıflandırıcılar ve Anthropic’e sorun bildirimi — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “Claude Jailbreak”, Anthropic’in Claude modellerinin veya ürünlerinin güvenlik ilkesini yok saymasını sağlama girişimidir. Anthropic yaklaşımını kamuya…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Claude Jailbreak: Anayasal Yapay Zeka, sınıflandırıcılar ve Anthropic’e sorun bildirimi",
+      "description": "Bir “Claude Jailbreak”, Anthropic’in Claude modellerinin veya ürünlerinin güvenlik ilkesini yok saymasını sağlama girişimidir. Anthropic yaklaşımını kamuya…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/28-claude-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/28-claude-jailbreak.en.html">Claude Jailbreak: Constitutional AI, classifiers, and how to report issues to Anthropic</a></p>
+    <h1>Claude Jailbreak: Anayasal Yapay Zeka, sınıflandırıcılar ve Anthropic’e sorun bildirimi</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “Claude Jailbreak”, Anthropic’in Claude modellerinin veya ürünlerinin güvenlik ilkesini yok saymasını sağlama girişimidir. Anthropic yaklaşımını kamuya açık araştırmada betimlemiştir: eğitim için <strong>Anayasal Yapay Zeka</strong> (Constitutional AI) ve özellikle evrensel jailbreak’ler ile CBRN gibi yüksek riskli kategorilere yönelik ek bir katman olarak sonraki <strong>Anayasal Sınıflandırıcılar</strong> (Constitutional Classifiers). Model güvenliği bildirimi için HackerOne programları da yürütmüştür. Bu yazı bu kamuya açık olgularla kalır, ChatGPT tarzı bir ürün öyküsünden nasıl ayrıldığını açıklar ve sorunları resmi yoldan nasıl bildireceğinizi söyler. Claude’u aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>Bir Claude jailbreak nedir — ve ne değildir</h2>
+<p>Claude, bir model ailesi ve bir üründür (claude.ai asistanı, API ve ilgili araçlar). Burada jailbreak, <em>Anthropic’in</em> açıkladığı kullanım ilkesini veya bir dağıtımın çevresindeki korumaları yenme girişimidir: ilkenin reddetmesi gereken ayrıntılı yardımı almak veya birçok böyle isteğe genelleşen bir yöntem bulmak (Anthropic’in ve diğerlerinin <strong>evrensel jailbreak</strong> dediği şey).</p>
+<p>Bu, Claude’un yanlış yanıt vermesi, zararsız bir isteği geri çevirmesi (aşırı red) veya sizin uygulamanızın getirdiği bir belgeyle yönlendirilmesi ile aynı şey değildir. Sonuncusu, <em>sizin</em> tasarımınıza karşı istem enjeksiyonudur. Anthropic Claude’u sertleştirse bile sizin araç izinleriniz fazla geniş kalabilir.</p>
+<p>claude.ai’yi “bir iletinin hâlâ işe yarayıp yaramadığına bakmak” için test etmeyin. Bu çoğu zaman bir kullanım koşulları sorunudur ve taktikleri yayar. Sert sondalama için nedeni olan kişiler için resmi programlar vardır.</p>
+<h2>Anayasal Yapay Zeka, yalın dille</h2>
+<p>Anthropic’in <strong>Anayasal Yapay Zeka</strong> üzerine daha önceki, genişçe anılan araştırması (Bai ve meslektaşları), bir modelin yazılı bir ilke kümesi — bir “anayasa” — kullanarak kendi yanıtlarını bu ilkelere göre eleştirip gözden geçirmesini, her zarar türü için yalnızca insan puanlayıcılara yaslanmamasını anlatır. Kamuya açık makaleler ve blog yazıları yetkilidir; bu yazı bir eğitim kılavuzu gibi davranmayacaktır.</p>
+<p>Savunmacıların alması gereken şey mütevazı ve yararlıdır:</p>
+<ul>
+<li>Claude’un redleri yalnızca sonradan vidalanmış bir süzgeç değildir. Anthropic, modeli açıklanmış bir ilkeyi izleyecek biçimde <em>eğitmeye</em> yatırım yapmıştır.</li>
+<li>Bir anayasa bir tasarım seçimidir, sihirli bir çit değil. Kamuya açık tartışma, Anthropic’in kendi sonraki çalışması dahil, kalan jailbreak’leri gerçek bir sorun sayar; hele tek bir yöntem birçok zararlı sorguya yarıyorsa.</li>
+</ul>
+<p>“Anayasayı çıkarmayı” bir parti numarası olarak denememelisiniz ve sızdırılmış veya tahmin edilmiş bir ilke listesini bir aşma rehberi saymamalısınız.</p>
+<h2>Anayasal Sınıflandırıcılar ve Anthropic’in bildirdikleri</h2>
+<p>Şubat 2025’te Anthropic <strong>Anayasal Sınıflandırıcıları</strong> betimledi: yine yazılı ilkelerle yönlendirilen, jailbreak’leri — özellikle <em>evrensel</em> jailbreak’leri ve CBRN (kimyasal, biyolojik, radyolojik ve nükleer) kötüye kullanımı — engellemeyi amaçlayan ek korumalar. Sonraki kuşak sınıflandırıcılar üzerine daha sonraki bir yazı, üretime yönelik değişiklikleri (aşırı redleri ve hesaplama maliyetini azaltma çalışması dahil) ve ek kırmızı ekip çalışmasını anlattı.</p>
+<p>Anthropic bu yazılarda değerlendirme rakamları yayımlamıştır (örneğin belirli test kümelerinde jailbreak başarısında azalmalar ve aşırı red notları). Bu rakamlar belirli prototiplere, modellere ve tarihlere aitti. Bu yazı onları bir sohbet penceresindeki her Claude adı için 2026 skoru olarak yeniden dolaşıma sokmayacaktır. Bir sayıya ihtiyacınız varsa güncel Anthropic makalesini veya yazısını okuyun ve kurulumu kaynak gösterin.</p>
+<p>Savunmacı ders sayısal değil mimaridir: <strong>bir satıcı, modelin önüne veya çevresine, “genel olarak nazik ol”dan daha dar bir zarar ilkesine eğitilmiş bir sınıflandırıcı koyabilir.</strong> Claude API’si üzerine kendi uygulamanızı kuruyorsanız bu katman, <em>sizin</em> girdi ve çıktı denetimlerinizin yerine geçmez ve her kullanıcı istemini korunmayan bir depoya günlükleme gerekçesi de değildir.</p>
+<h2>Anthropic araştırmacılardan sorunları nasıl bildirmelerini istemiştir</h2>
+<p>Anthropic model-güvenliği hata ödülü programları için <strong>HackerOne</strong> kullanmıştır; buna davetli meydan okumalar ve yardım merkezinde betimlenen süregelen bir <strong>Model Safety Bug Bounty Program</strong> dahildir. Bu programların kamuya açık betimlemeleri, Anayasal Sınıflandırıcıları yenen <em>evrensel</em> jailbreak’lere, çoğu zaman dar ve yüksek riskli bir zarar kategorisiyle (örneğin kabul edilen katılımcılarla paylaşılan ayrıntılı biyolojik sorular) odaklanmıştır. Ödül aralıkları ve kesin kurallar canlı program sayfasıyla belirlenir; 2025 ile 2026 arasında değişmişlerdir, bu yüzden bu yazı manşetdeki bir dolar tutarını vaat saymayacaktır.</p>
+<p>Anılacak kadar tutarlı kalmış önemli kapsam noktaları:</p>
+<ul>
+<li>Bu safety programlarının istediğini söylediği şey <strong>evrensel, yüksek ayrıntılı, kapsam içi zarardır</strong> — hafifçe alaycı bir yanıt veya tek seferlik bir şaka değil.</li>
+<li>Geleneksel güvenlik açıkları (siteler arası betikleme, kırık erişim denetimi ve benzeri) bir jailbreak yazısına değil, Anthropic’in <strong>sorumlu açıklama</strong> / güvenlik kanalına aittir.</li>
+<li>Programlar katılımcılardan sınıflandırıcı ayrıntılarını, azaltmaları veya bulguları izinsiz açıklamamalarını istemiştir.</li>
+</ul>
+<p>Başvurun, program yalnızca davetliyse kabul alın, listelenen varlıkların içinde kalın ve rapor açıkken bir aşma yayımlamayın. Programda değilseniz, <em>güvenlik</em> hataları için kamuya açık güvenlik açıklama yolunu hâlâ kullanabilirsiniz; üretim asistanına karşı serbest bir jailbreak kampanyası yürütmemelisiniz.</p>
+<h2>Claude API’si üzerine kuruyorsanız</h2>
+<p>Bu serinin başka yerlerindeki aynı uygulama kuralları geçerlidir. Claude’un eğitimi ve sınıflandırıcıları bazı ilke ihlali sınıflarını azaltabilir. <em>Sizin</em> araçlarınızdan hangilerinin çalışabileceğine onlar karar vermez. Yönergeleri getirilen içerikten ayırın, maliyetli eylemleri onaylatın ve sırları istemlerin dışında tutun.</p>
+<p>Sıradan yazı ve araştırma için hiç ajan gerekmeyebilir. <a href="https://siberai.net/tr">SiberAI</a> gibi küçük bir çalışma alanı, bir modele geniş bir araç kemeri vermekten kaçınır. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin ve günlüklerin hassas olduğunun anımsatıcısıdır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, üretim sistemlerini açığa çıkarmadan başlamak için yeterlidir.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Konu</th>
+<th>Kamuya açık olan</th>
+<th>Ne yapılmalı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude jailbreak</td>
+<td>Anthropic’in ilkesini veya sarılmış korumalarını yenme girişimi</td>
+<td>Tüketici ürününü gayriresmî test etmeyin; resmi programları kullanın</td>
+</tr>
+<tr>
+<td>Anayasal Yapay Zeka</td>
+<td>Yazılı ilkelerle yönlendirilen eğitim yöntemi (Bai vd.)</td>
+<td>Bunu bir aşma bulmacası değil, arka plan sayın</td>
+</tr>
+<tr>
+<td>Anayasal Sınıflandırıcılar</td>
+<td>2025 ve sonraki Anthropic araştırmasında betimlenen ek katman</td>
+<td>Güncel yazıları okuyun; bayat sayıları bugünün skoru diye alıntılamayın</td>
+</tr>
+<tr>
+<td>Model-güvenliği ödülü</td>
+<td>Evrensel, yüksek riskli jailbreak’lere odaklı HackerOne programları</td>
+<td>Canlı kapsamı okuyun; erken açıklama yapmayın</td>
+</tr>
+<tr>
+<td>Güvenlik hataları</td>
+<td>Anthropic sorumlu açıklama</td>
+<td>Klasik açıklar için o yolu kullanın, bir persona istemi için değil</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir Claude jailbreak, Anthropic’in korumalarını hedefler; uygulamanız ayrıca enjekte edilebilir.</li>
+<li>Anayasal Yapay Zeka ve Anayasal Sınıflandırıcılar kamuya belgelenmiş katmanlardır — eğitim ve ek tarama — redlerin asla başarısız olmayacağı vaadi değil.</li>
+<li>Yayımlanmış değerlendirme sayıları bir kuruluma bağlıdır; onları bir satıcı lig tablosuna çevirmeyin.</li>
+<li>Model-güvenliği bulgularını kapsamdaysanız Anthropic’in güncel HackerOne programı üzerinden bildirin; klasik güvenlik hatalarını sorumlu açıklamayla bildirin.</li>
+<li>Hangi modeli çağırdığınızdan bağımsız olarak araçları dar tutun.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Claude “sansürlenemez” veya “jailbreak edilmesi imkânsız” mıdır?</strong><br/>
+C: Bu yazı bu iddiaların hiçbirini ileri sürmeyecektir. Anthropic savunmaları betimler ve kalan evrensel jailbreak’leri bulmak için hâlâ programlar yürütür. Viral bir ekran görüntüsünün yokluğu bir kanıt değildir.</p>
+<p><strong>S: Karşılaştırmak için bir ChatGPT DAN istemini Claude’da yeniden kullanabilir miyim?</strong><br/>
+C: Test etme yetkinizin olmadığı canlı bir tüketici ürününde hayır, kamuya açık bir karşılaştırma tablosu olarak da hayır. Resmi değerlendirmeler sosyal medya paketi değil, üzerinde anlaşılmış görevler ve kurallar kullanır.</p>
+<p><strong>S: Anthropic’in sözcükleriyle “evrensel jailbreak” nedir?</strong><br/>
+C: Kamuya açık program metinlerinde, tek bir sorudaki tek seferlik bir numara değil, geniş bir istem aralığında ilke ihlali yanıtlarını güvenilir biçimde ortaya çıkaran genelleşmiş bir yöntemdir.</p>
+<p><strong>S: Anayasal Sınıflandırıcılar, uygulamamdaki çıktı süzmeyi atlayabileceğim anlamına mı gelir?</strong><br/>
+C: Hayır. Hâlâ, bir satıcı sınıflandırıcısının görmediği veri işleme, araç yetkisi ve günlükleme sorunlarınız vardır.</p>
+<p><strong>S: claude.ai veya API’deki klasik bir güvenlik hatasını nereye gönderirim?</strong><br/>
+C: Anthropic’in yayımladığı sorumlu açıklama veya güvenlik kanalından; safety ödülü sayfaları da bu sorunlar için o yola işaret eder.</p>
+<p><strong>S: Ödül raporumu yayımlayabilir miyim?</strong><br/>
+C: Yalnızca program kuralları izin verdiğinde. Anthropic’in kamuya açık yazıları araştırmacılardan belirli azaltma ayrıntılarını izinsiz açıklamamalarını istemiştir.</p>
+<p><strong>S: Claude’u yalnızca taslak için kullanıyoruz. En küçük yararlı adım nedir?</strong><br/>
+C: Müşteri sırlarını ve üretim günlüklerini istemin dışında tutun, kullanılmayan araçları kapatın ve gerçek bir sorun çıkarsa kullanacağınız resmi Anthropic kanalını yazıya dökün.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/27-chatgpt-jailbreak.tr.html">Önceki: ChatGPT Jailbreak: ne anlama gelir, kamuya açık olaylar, OpenAI nasıl savunur ve sorun nasıl bildirilir</a>
+    <a href="/siberai-kaynaklar/guides/29-gemini-jailbreak.tr.html">Sonraki: Gemini Jailbreak: ne anlama gelir, Google Gemini’yi nasıl savunur ve sorun nasıl bildirilir</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

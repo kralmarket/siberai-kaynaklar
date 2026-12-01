@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ağ denetimi için Nmap: güvenli varsayılanlar, envanter ve sonuçları okumak — SiberAI Kaynaklar</title>
+  <meta name="description" content="Nmap bir ağ haritalayıcısıdır. Bir denetimde sıkıcı ve zorunlu bir soruyu yanıtlar: test etmenize izin verilen bir aralıkta hangi hostlar ve servisler…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ağ denetimi için Nmap: güvenli varsayılanlar, envanter ve sonuçları okumak — SiberAI Kaynaklar">
+  <meta property="og:description" content="Nmap bir ağ haritalayıcısıdır. Bir denetimde sıkıcı ve zorunlu bir soruyu yanıtlar: test etmenize izin verilen bir aralıkta hangi hostlar ve servisler…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ağ denetimi için Nmap: güvenli varsayılanlar, envanter ve sonuçları okumak — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Nmap bir ağ haritalayıcısıdır. Bir denetimde sıkıcı ve zorunlu bir soruyu yanıtlar: test etmenize izin verilen bir aralıkta hangi hostlar ve servisler…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Ağ denetimi için Nmap: güvenli varsayılanlar, envanter ve sonuçları okumak",
+      "description": "Nmap bir ağ haritalayıcısıdır. Bir denetimde sıkıcı ve zorunlu bir soruyu yanıtlar: test etmenize izin verilen bir aralıkta hangi hostlar ve servisler…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/05-nmap-network-audit.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/05-nmap-network-audit.en.html">Nmap for network auditing: safe defaults, inventories and reading the results</a></p>
+    <h1>Ağ denetimi için Nmap: güvenli varsayılanlar, envanter ve sonuçları okumak</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Nmap bir ağ haritalayıcısıdır. Bir denetimde sıkıcı ve zorunlu bir soruyu yanıtlar: test etmenize izin verilen bir aralıkta hangi hostlar ve servisler gerçekten dinliyor? Yazılı bir kapsamla kullanın, yavaş ve şaşırtıcı olmayan seçeneklerle başlayın, tam komutu ve zamanı kaydedin, çıktıyı bir skor değil bir envanter olarak görün. Bu rehber hazırlığı, temkinli kullanımı ve yaygın sonuç durumlarının nasıl okunacağını anlatır. Atlatma, kayıtdışı “gizlilik” tarifleri veya sahip olmadığınız ya da sözleşmede olmayan ağları taramayı kapsamaz.</p>
+<h2>Nmap ne zaman doğru araçtır</h2>
+<p>Yazılı bir envanter gerektiğinde kullanın: kurduğunuz bir laboratuvar ağı, kayıtlı bir bakım penceresinde işveren sistemleriniz veya kurallar belgesinde adresleri geçen bir sızma testi. Bir kafe kablosuz ağında, bir bulut komşusunda veya hayranı olduğunuz bir markada “dışarıda ne var bakayım” için kullanmayın.</p>
+<p>İş yalnızca OSINT ise kamuya açık kaynaklarda kalın. Yalnızca laboratuvar sanal makinenizde 22. portun hâlâ açık olup olmadığını bilmeniz gerekiyorsa, konuğun kendi üzerindeki <code>ss</code> çoğu zaman yeterlidir ve hiç ağ gürültüsü çıkarmaz.</p>
+<h2>Çoğu hatayı önleyen hazırlık</h2>
+<ol>
+<li><strong>Aralığı yazıyla doğrulayın.</strong> Tam CIDR veya host listesini notlara yapıştırın. Üçüncü bir servisi, bir iş ortağı bağlantısını veya ISS donanımınızı içermediğini kontrol edin.</li>
+<li><strong>Ağı izleyen kişilere söyleyin.</strong> Beklenmeyen bir tarama olay gibi görünebilir. Pencereyi, kaynak adresi ve bir iletişim kişisi verin.</li>
+<li><strong>Taraması beklenen bir kaynak host seçin.</strong> Laboratuvarda bu analist sanal makinesidir. Üretimde kayıttaki sıçrama sunucusudur — otel ağındaki dizüstü bilgisayarınız değil.</li>
+<li><strong>“Yeter”in ne olduğunu kararlaştırın.</strong> Açık port envanteri, tam bir servis sürüm incelemesinden farklı bir iştir. Daha küçük işle başlayın.</li>
+<li><strong>Komutu çalıştırmadan yazın.</strong> Değişiklik kaydında veya laboratuvar günlüğünde her bayrağı savunabilmelisiniz.</li>
+</ol>
+<p>Sözdizimi için başvuru Nmap’in resmi belgeleridir. Belleğe ve internetteki rastgele komut listelerine tercih edin.</p>
+<h2>Bir denetim için temkinli varsayılanlar</h2>
+<p>Katmanlar halinde düşünün ve geldiğiniz envanteri alınca durun.</p>
+<h3>1. adım: verilen kaynaktan, kapsam içi hostlar ayakta mı?</h3>
+<p>Yazılı listeye karşı sınırlı bir keşif, işin izin verdiği yoklamalara hangi adreslerin yanıt verdiğini görmek için yeterlidir. Kimse yanıt vermiyorsa sorun bir süzgeç, yanlış bir VLAN veya aralıktaki bir yazım hatası olabilir — hedefi genişletme gerekçesi değildir.</p>
+<h3>2. adım: bu hostlarda hangi TCP portları dinliyor?</h3>
+<p>Doğrulanmış hostlarda, üretim bağlantısını boğmayacak bir zamanlamayla standart bir port incelemesi olağan sonraki adımdır. Duyarlı ağlarda daha yavaş daha iyidir. Bir host veya ara kutu trafiği düşürmeye başlarsa durun ve işletmecilerle konuşun; “daha agresif seçenekler dene”yerek zorlamayın.</p>
+<h3>3. adım: bu dinleyiciler neye benziyor?</h3>
+<p>Servis ve sürüm tespiti isteğe bağlıdır, daha gürültülüdür ve bazen yanlıştır. Denetim bir yazılım envanteri istediğinde kullanın ve servis başlıklarını ipucu kabul edin. Bir başlık değiştirilmiş, bir sürüm dizgisi eski olabilir. Kritik bulguları yapabiliyorsanız hostta veya sahibin paket listesiyle doğrulayın.</p>
+<p>UDP ayrı bir uyarı hak eder: daha yavaştır ve yanlış okunması daha kolaydır. Yalnızca kapsam gerektiriyorsa (örneğin DNS veya VPN servislerini envantere almanız bekleniyorsa) ekleyin ve sonuçları yorumlamak için zaman ayırın.</p>
+<h2>Gerçekten göreceğiniz durumları nasıl okursunuz</h2>
+<table>
+<thead>
+<tr>
+<th>Görebileceğiniz durum</th>
+<th>Denetçi için sade anlam</th>
+<th>Ne varsaymamalısınız</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open (açık)</td>
+<td>O portta bir şey yoklamayı kabul etti</td>
+<td>Servisin zayıf olduğu veya oturum açabileceğiniz</td>
+</tr>
+<tr>
+<td>Closed (kapalı)</td>
+<td>Host yanıt verdi, orada dinleyen servis yok</td>
+<td>Hostun genel olarak “güvenli” olduğu</td>
+</tr>
+<tr>
+<td>Filtered (süzülmüş)</td>
+<td>İşe yarar yanıt yok; bir süzgeç yoklamayı düşüyor olabilir</td>
+<td>“Daha sert denemenin” yetkili veya akıllı olduğu</td>
+</tr>
+<tr>
+<td>Unfiltered / open|filtered</td>
+<td>Yoklama net ayıramadı</td>
+<td>Portun bu yüzden saldırıya değecek kadar ilginç olduğu</td>
+</tr>
+<tr>
+<td>Down / keşifte yanıt yok</td>
+<td>Adres kullandığınız keşif yöntemine yanıt vermedi</td>
+<td>Adresin boş olduğu; yalnızca pingleri yok sayıyor olabilir</td>
+</tr>
+</tbody>
+</table>
+<p>Raporunuz tarama zamanını, kaynağı, tam seçenekleri ve bu belirsizliği içermelidir. “Filtered” bir sonuçtur; aracın başarısızlığı değildir ve zekice numaralarla çözmeniz gereken bir yapboz da değildir.</p>
+<h2>İyi envanter alışkanlıkları</h2>
+<ul>
+<li>Sonuçları paylaşılmış bir görüntü sohbetine değil, iş notlarıyla birlikte sakladığınız bir dosyaya aktarın.</li>
+<li>Listeyi sahibin <em>çalıştığını sandığı</em> şeyle uzlaştırın. Denetimin değeri çoğu zaman unutulmuş bir geliştirme portudur, dramatik bir bulgu değil.</li>
+<li>Kazara görünen üçüncü taraf adreslerini işaretleyin ve onlara dokunmayı bırakın.</li>
+<li>Beklenmeyen bir yönetim servisi bulursanız kaydedin ve kararlaştırılmış bildirim yolunu kullanın. “Varsayılan parolayı bir deneyeyim” demeyin.</li>
+<li>İkinci bir enstantane gerekiyorsa işin ilerleyen zamanında aynı komutu yineleyin ki iki envanter karşılaştırılabilsin.</li>
+</ul>
+<h2>Denetim gününde kim ne konuşur</h2>
+<p>Tarama başlamadan önce üç cümlenin yazılı olması çoğu yanlış anlaşılmayı keser. İşletmeciye: “Kaynak adres budur, aralık budur, saatler bunlardır, acil durumda şu kişiye ulaşın.” Uygulama sahibine: “Bu bir envanterdir; servisleri kırmayı veya parolaları denemeyi içermez.” Kendinize: “Kapsam dışına çıkan ilk adreste duracağım.”</p>
+<p>Tarama sırasında beklenmeyen bir kesinti, yüksek gecikme veya bir izleme uyarısı görürseniz komutu “daha nazik” hale getirmek için doğaçlama yapmayın. Durun, pencereyi ve kaynağı hatırlatın, ne gördüğünüzü söyleyin. Bir üretim hattını kurtaran şey genellikle ikinci bir bayrak değil, durma disiplinidir.</p>
+<p>İş bittiğinde aynı gün kısa bir teslim yapın: hangi hostların yanıt verdiği, hangi beklenmeyen dinleyicilerin bulunduğu, hangilerinin sahibin envanteriyle uyuşmadığı ve hangi adreslere <em>bilinçli olarak</em> dokunulmadığı. Ham çıktıyı ek olarak saklayın; ana metin bir insanın okuyacağı envanter olmalıdır.</p>
+<p>Laboratuvarda bunu prova edin. Analist konuğundan, yazılı laboratuvar aralığına karşı aynı temkinli sırayı çalıştırın. Üretimde ilk kez denenecek alışkanlık, durma ve bildirme alışkanlığı olmasın.</p>
+<h2>Bu yazının öğretmeyeceği şeyler</h2>
+<p>Ana amacı taramayı gizlemek, bir güvenlik kontrolünden sızmak veya hizmeti reddetmek olan teknikler burada kapsam dışıdır. Bir laboratuvar komutunu kamuya açık internet için tarife çeviren herhangi bir yürüyüş de öyledir. Bir bayrak yalnızca işletmecilere daha az görünmek için varsa, sizi zaten bekleyen bir ağdaki olağan denetime girmez.</p>
+<p>Günlük pratik için bu serinin önceki yazısındaki yalıtılmış laboratuvarı veya resmi eğitim aralıklarını kullanın. Yalnızca ayırdığınız adresleri tarayın.</p>
+<p>Bir envanteri yazarken kısa, net bir tablo ham dökümden iyidir. Nmap çıktısını sistem sahibi için bir taslak nota çevirmek üzere <a href="https://siberai.net/tr">SiberAI</a> kullanıyorsanız, kapsam dışı adresleri çıkarın ve jeton içeren başlıkları yapıştırmayın. <a href="https://siberai.net/tr/security">Güvenlik notları</a> uygulama günlükleri kadar tarama çıktısı için de geçerlidir. Nmap çalıştırmak için ürüne ihtiyacınız yoktur; dikkatli bir kaynak host yeterlidir ve yazmak için zaten SiberAI kullanıyorsanız olağan <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeter.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Yetki, yazılı aralık ve işletmecilere haber, herhangi bir yoklamadan önce gelir.</li>
+<li>Denetim, zekice bir sürpriz değil, yeniden üretilebilir bir envanter ister.</li>
+<li>Açık, kapalı ve süzülmüş durumları davet değil, betimleme olarak okuyun.</li>
+<li>Sürüm başlıkları ipucudur; bulgu önemliyse doğrulayın.</li>
+<li>Kapsam, ağ veya işletmeciler dur demesini söylediğinde durun.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Kendi ev laboratuvarımda Nmap çalıştırmak yasal mı?</strong><br/>
+C: Yalıtılmış, kontrolünüzdeki bir ağda ayırdığınız adreslerde evet. Evin geri kalanını, komşuları veya ISS’nizi tarama izni değildir.</p>
+<p><strong>S: Yaka kartım olduğu için işverenimin ağını tarayabilir miyim?</strong><br/>
+C: Yalnızca aralığı ve pencereyi adlandıran açık, genellikle yazılı bir yetkiyle. Yaka kartı bir tarama beratı değildir.</p>
+<p><strong>S: Ayakta olduğunu bildiğim bir host neden “down” göründü?</strong><br/>
+C: Birçok sistem pinge yanıt vermez. Keşif yönteminiz o ağ için yanlış olabilir veya yolda bir süzgeç olabilir. Yaklaşımı değiştirmeden önce işletmeciye sorun.</p>
+<p><strong>S: İşletim sistemi tespitini her zaman açmalı mıyım?</strong><br/>
+C: Hayır. Ek gürültüdür ve yanlış olabilir. Denetim gerçekten bu tahmine ihtiyaç duyduğunda ekleyin ve tahmin olarak etiketleyin.</p>
+<p><strong>S: Nmap tanımadığım bir hostta bir port listelerse ne yapmalıyım?</strong><br/>
+C: Taramayı genişletmeyi bırakın. Adresi yazılı kapsamla karşılaştırın. Kapsam dışındaysa kazayı kaydedin ve o hosta karşı devam etmeyin.</p>
+<p><strong>S: Büyük bir “en sık portlar” taraması, tam port aralığından daha güvenli midir?</strong><br/>
+C: Daha kısadır ve ilk envanter için çoğu zaman yeterlidir. Tam aralığı çalıştırıp çalıştıramayacağınız teknik bir cesaret değil, iş sorusudur. Üretim ağlarında bunu önceden anlaşın.</p>
+<p><strong>S: Sonuçları nasıl saklamalıyım?</strong><br/>
+C: İş dosyasının geri kalanıyla birlikte, erişimi kontrol edilmiş biçimde, sözleşmeye göre silinerek veya arşivlenerek. Tarama çıktısı iç düzeni açığa çıkarabilir ve duyarlı kabul edilmelidir.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/04-authorized-recon-osint.tr.html">Önceki: Yetkili keşif ve OSINT: izniniz olan testler için bir yöntem</a>
+    <a href="/siberai-kaynaklar/guides/06-password-security.tr.html">Sonraki: Parola güvenliği ve karma: 2026’da hesapları gerçekten ne korur</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

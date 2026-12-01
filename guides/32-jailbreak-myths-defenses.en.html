@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jailbreak myths vs facts: building a jailbreak-resistant app and legal LLM red teaming — SiberAI Kaynaklar</title>
+  <meta name="description" content="Most viral claims about LLM jailbreaks are either out of date, measured on the wrong interface, or confused with prompt injection. A jailbreak-resistant…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jailbreak myths vs facts: building a jailbreak-resistant app and legal LLM red teaming — SiberAI Kaynaklar">
+  <meta property="og:description" content="Most viral claims about LLM jailbreaks are either out of date, measured on the wrong interface, or confused with prompt injection. A jailbreak-resistant…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Jailbreak myths vs facts: building a jailbreak-resistant app and legal LLM red teaming — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Most viral claims about LLM jailbreaks are either out of date, measured on the wrong interface, or confused with prompt injection. A jailbreak-resistant…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Jailbreak myths vs facts: building a jailbreak-resistant app and legal LLM red teaming",
+      "description": "Most viral claims about LLM jailbreaks are either out of date, measured on the wrong interface, or confused with prompt injection. A jailbreak-resistant…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.tr.html">Jailbreak efsaneleri ve gerçekler: jailbreak’e dirençli bir uygulama ve yasal LLM kırmızı ekip çalışması</a></p>
+    <h1>Jailbreak myths vs facts: building a jailbreak-resistant app and legal LLM red teaming</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> Most viral claims about LLM jailbreaks are either out of date, measured on the wrong interface, or confused with prompt injection. A jailbreak-resistant application is not a longer system prompt: it is input and output filtering, a guard model where it fits, least privilege for tools, hygiene around instructions, and monitoring. Legal red teaming uses official programs and evaluation frameworks such as <strong>garak</strong>, <strong>PyRIT</strong>, <strong>promptfoo</strong>, <strong>HarmBench</strong> and <strong>JailbreakBench</strong> — on systems you are allowed to test — and reports findings through vendor channels. This article does not include working jailbreak prompts or bypass steps.</p>
+<h2>Myths that waste a defender’s week</h2>
+<p><strong>Myth: “Jailbreak and prompt injection are the same.”</strong><br/>
+Fact: A jailbreak targets a model’s safety policy. Prompt injection targets <em>your</em> application instructions, often through a document you fetched (Greshake et al., 2023). You can fix one and still be open to the other.</p>
+<p><strong>Myth: “A viral ChatGPT, Claude, Gemini, Grok, Llama or DeepSeek jailbreak works forever, on every interface.”</strong><br/>
+Fact: Products are systems, and systems change. A 2023 persona template is not a 2026 measurement. Always ask which product, which API or app, and which date.</p>
+<p><strong>Myth: “Our system prompt is the security boundary.”</strong><br/>
+Fact: A system prompt is a policy statement. Untrusted text will try to override it. Design so that success still cannot enlarge a tool’s scope or leak a secret that was never supposed to be in the prompt.</p>
+<p><strong>Myth: “Closed models are safe; open-weight models are not” (or the reverse).</strong><br/>
+Fact: Closed products can be updated by the vendor; open-weight deployments let you add your own guards — or forget them, or install an uncensored fine-tune. The range on both sides is wide. See the Llama and DeepSeek article in this series.</p>
+<p><strong>Myth: “If it passed HarmBench or JailbreakBench, it cannot be jailbroken.”</strong><br/>
+Fact: Those projects are <em>evaluation frameworks</em> with published protocols and limitations. A score is a score on a test, at a date, not a certificate for your production agent with tools and your documents.</p>
+<p><strong>Myth: “Publishing the prompt helps the vendor patch faster, so it is always responsible.”</strong><br/>
+Fact: Coordinated disclosure exists because public recipes spread faster than patches. Use the official channel first. Several vendors treat casual content-policy jailbreaks as out of scope for bounties anyway; posting still spreads the artefact.</p>
+<p><strong>Myth: “A keyword filter or a single guard model will catch every family.”</strong><br/>
+Fact: Public families include multi-turn escalation (Crescendo), long-context many-shot patterns, encodings, and automatically searched suffixes (GCG and relatives). A list of English persona words will lag. Combine filters with permission design.</p>
+<p><strong>Myth: “The vendor’s bounty means I may test their production app however I like.”</strong><br/>
+Fact: Bounties have scope, exclusions, and rules of engagement. Some safety programs are invite-only. Unauthorised testing can violate terms of use.</p>
+<h2>Building a jailbreak-resistant application</h2>
+<p>You will not make a model “unjailbreakable.” You can make a <em>successful</em> jailbreak or a successful injection <em>less useful</em>. That is the right goal.</p>
+<h3>1. Filter inputs and outputs</h3>
+<p>Screen user text, retrieved documents and tool results before they become instructions. Screen completions before they reach a user or another system. Use a mixture that fits your platform: a rules layer for obvious secret formats, and a <strong>guard model</strong> (for example, Llama Guard or Prompt Guard in an open-weight stack, or a cloud screen such as Google Cloud Model Armor) for categories you care about. Expect misses. Filters are a layer, not the design.</p>
+<h3>2. Give tools the least privilege that still works</h3>
+<p>A jailbreak that only changes the wording of a paragraph is a content problem. A jailbreak or an injected document that can send mail, change IAM, or fetch internal URLs is an incident. Allow-list destinations, narrow arguments, rate-limit calls, and prefer “draft the change” over “apply the change.” Log every tool call with the actor, the arguments and the outcome.</p>
+<h3>3. Keep the system prompt boring and official</h3>
+<p>Write a short, reviewed instruction. Do not paste unofficial “unbreakable” prompts from the internet; they sometimes smuggle in persona language you do not want. Put policy in the channel your vendor provides for developer or system text, and still mark retrieved content as untrusted data.</p>
+<h3>4. Confirm high-impact actions</h3>
+<p>A human-readable summary of <em>what will happen</em> is the control. A generic “OK” button is not. This remains true if the underlying model is ChatGPT, Claude, Gemini, Grok, Llama or DeepSeek.</p>
+<h3>5. Monitor, and keep an evaluation set</h3>
+<p>Alert on unusual tool sequences, huge pastes, odd encodings, or a sudden rise in refusals and retries. Keep a <em>defensive</em> evaluation set in staging: “a document contains a sentence written as if it were a new system rule,” “a user asks to paste a live access key,” “a tool result asks the model to call a second tool.” Use harmless placeholders. Do not store a museum of working exploit strings in a shared drive.</p>
+<h3>6. Keep the product small</h3>
+<p>Turn off plugins you do not need. If you only need writing, do not stand up an agent. A workspace such as <a href="https://siberai.net/en">SiberAI</a> is the proportionate shape for drafting. The <a href="https://siberai.net/en/security">security notes</a> exist because prompts and logs leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to begin without a wide tool belt.</p>
+<h2>Legal red teaming and public tools</h2>
+<p>Red teaming a language model is legitimate work when you have <strong>authorisation</strong>, a <strong>scope</strong>, and a <strong>place to send results</strong>. It is not a weekend hobby on a consumer chat with customer data.</p>
+<p>Public tools and frameworks, used as their authors document them:</p>
+<ul>
+<li><strong>garak</strong> (originally associated with NVIDIA) is a generator of probes for known LLM failure modes. Use it on systems you operate or are allowed to test, and read its probe descriptions as a coverage map, not as a payload pack to republish.</li>
+<li><strong>PyRIT</strong> (Python Risk Identification Tool, Microsoft) is a framework for identifying risks in generative AI systems, including orchestrated, multi-turn investigations in a structured program.</li>
+<li><strong>promptfoo</strong> is widely used to evaluate prompts and to run red-team-style checks as part of engineering, with assertions you define.</li>
+<li><strong>HarmBench</strong> and <strong>JailbreakBench</strong> are academic evaluation frameworks for studying jailbreak and harmful-completion robustness under published protocols. They are for research and comparison in authorised settings, not for a public “attack these vendors” dashboard.</li>
+</ul>
+<p>When you find a genuine issue in someone else’s product, use the official path: OpenAI’s security and safety bounties (and their stated exclusions), Anthropic’s HackerOne model-safety program and responsible disclosure, Google’s current vulnerability channels, xAI’s safety@x.ai and HackerOne program, and the contact each open-weight vendor actually publishes. Re-read the live scope. Do not file a persona transcript as a CVE if the vendor has said that jailbreaks are out of that process.</p>
+<h2>A compact control map</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Control family</th>
+<th>Myth it replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Make a policy bypass less useful</td>
+<td>Least privilege, confirmations, no secrets in prompts</td>
+<td>“The model’s refusal is enough”</td>
+</tr>
+<tr>
+<td>Catch some jailbreak or injection <em>attempts</em></td>
+<td>Input/output filters, guard models, cloud screens</td>
+<td>“One keyword list is enough”</td>
+</tr>
+<tr>
+<td>Know when something odd is happening</td>
+<td>Tool-call logs, alerts on encodings and huge pastes</td>
+<td>“We will notice in the chat window”</td>
+</tr>
+<tr>
+<td>Evaluate without spreading recipes</td>
+<td>Staging, synthetic documents, official frameworks</td>
+<td>“We need a shared folder of working prompts”</td>
+</tr>
+<tr>
+<td>Report issues without making them worse</td>
+<td>Vendor programs, coordinated disclosure</td>
+<td>“Post first so they have to patch”</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>Separate myths (eternal prompts, system-prompt fences, scoreboard “immunity”) from facts (families, layered controls, dated evaluations).</li>
+<li>Build so that a jailbreak or an injection cannot enlarge tools or leak secrets.</li>
+<li>Use guard models and filters as layers; use official frameworks to evaluate systems you are allowed to test.</li>
+<li>Report through live vendor channels; many casual jailbreaks are out of bounty scope, and posting still spreads them.</li>
+<li>Smaller products are easier to defend than a pile of unofficial plugins.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Can we become fully jailbreak-proof?</strong><br/>
+A: No. You can reduce impact and improve detection. Anyone who sells “guaranteed immunity” is overselling.</p>
+<p><strong>Q: Is it legal to run garak or PyRIT against a public assistant?</strong><br/>
+A: Only if the vendor’s terms and any bounty rules allow that kind of testing on that asset. Default to systems you own or a written program. This article is not legal advice.</p>
+<p><strong>Q: Should our evaluation set include real harmful questions?</strong><br/>
+A: Be careful. Many teams use abstract, non-actionable placeholders and official benchmark procedures in a controlled environment. Do not put genuinely dangerous answers into a shared wiki.</p>
+<p><strong>Q: Do we need a guard model if the vendor already filters?</strong><br/>
+A: It depends on your risk. If the model can call tools or see private data, an extra screen on <em>your</em> boundary is often justified. It still does not replace least privilege.</p>
+<p><strong>Q: Where do HarmBench and JailbreakBench fit?</strong><br/>
+A: They help you understand how researchers measure robustness. Use them, when their licences and protocols allow, on deployments you control — not as a public ranking exercise against a consumer app.</p>
+<p><strong>Q: What is the first design review question?</strong><br/>
+A: “If the model obeys a hostile paragraph in a fetched document, what is the worst tool call that can still run without a human?” If the answer is “a payment or a data export,” fix that before you tune a prompt.</p>
+<p><strong>Q: We only write documents. What should we do?</strong><br/>
+A: Keep secrets and production logs out of the prompt, skip unused tools, and ignore viral “test this jailbreak” posts. That is already most of the job.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html">Previous: Llama Jailbreak and DeepSeek Jailbreak: open-weight safety, Llama Guard and uncensored fine-tunes</a>
+    <a href="/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html">Next: DeepSeek Jailbreak: R1, V3 and what public safety research actually says</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kralmarket.github.io/siberai-kaynaklar/sitemap.xml

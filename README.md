@@ -1,6 +1,10 @@
-# SiberAI API ve yerel ajan kaynakları
+# SiberAI Kaynaklar
 
-SiberAI adına hazırlanmıştır. Bu depo, [SiberAI](https://siberai.net/) resmi dokümantasyonuna giden kısa, olgusal bir başlangıç notudur. Kod çalıştırılmamış, canlı API çağrısı yapılmamıştır.
+SiberAI adına hazırlanmış açık eğitim kaynağı. Canlı site:
+
+**https://kralmarket.github.io/siberai-kaynaklar/**
+
+Depo, [SiberAI](https://siberai.net/) resmi dokümantasyonuna giden olgusal notları ve siber güvenlik / yapay zeka güvenliği üzerine eğitici rehberleri (İngilizce ve Türkçe) barındırır. Rehberler izinsiz erişim, sömürü tarifi veya çalışan jailbreak komutu öğretmez. Kod çalıştırılmamış, canlı API çağrısı yapılmamıştır.
 
 ## SiberAI nedir?
 
@@ -38,3 +42,7 @@ Erişim geçerli hesap, çalışma alanı yetkisi ve yeterli bakiye gerektirir. 
 - [Yerel ajan](https://siberai.net/docs/agent)
 - [Güvenlik](https://siberai.net/security)
 - [Güvenlik analizi kullanım senaryosu](https://siberai.net/use-cases/security-analysis)
+
+## Bu depodaki rehberler
+
+`guides/` altında 42 konu × İngilizce ve Türkçe olmak üzere 84 sayfa vardır. Dizin: [GitHub Pages hub](https://kralmarket.github.io/siberai-kaynaklar/).

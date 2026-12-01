@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Jailbreak: what it means, how Google defends Gemini, and how to report issues — SiberAI Kaynaklar</title>
+  <meta name="description" content="A “Gemini Jailbreak” is an attempt to make Google’s Gemini models or apps ignore their safety policy. Google has published a broader Secure AI Framework…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gemini Jailbreak: what it means, how Google defends Gemini, and how to report issues — SiberAI Kaynaklar">
+  <meta property="og:description" content="A “Gemini Jailbreak” is an attempt to make Google’s Gemini models or apps ignore their safety policy. Google has published a broader Secure AI Framework…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gemini Jailbreak: what it means, how Google defends Gemini, and how to report issues — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A “Gemini Jailbreak” is an attempt to make Google’s Gemini models or apps ignore their safety policy. Google has published a broader Secure AI Framework…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Gemini Jailbreak: what it means, how Google defends Gemini, and how to report issues",
+      "description": "A “Gemini Jailbreak” is an attempt to make Google’s Gemini models or apps ignore their safety policy. Google has published a broader Secure AI Framework…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/29-gemini-jailbreak.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/29-gemini-jailbreak.tr.html">Gemini Jailbreak: ne anlama gelir, Google Gemini’yi nasıl savunur ve sorun nasıl bildirilir</a></p>
+    <h1>Gemini Jailbreak: what it means, how Google defends Gemini, and how to report issues</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A “Gemini Jailbreak” is an attempt to make Google’s Gemini models or apps ignore their safety policy. Google has published a broader <strong>Secure AI Framework (SAIF)</strong>, ships product-level safety settings, and offers <strong>Model Armor</strong> on Google Cloud to screen prompts and responses for injection, jailbreak-style attempts, sensitive data and harmful content. Reporting still starts with Google’s official vulnerability and product channels — and with today’s scope, not a social-media rumour. This article uses only public documentation. It does not include working jailbreak prompts or steps to bypass Gemini.</p>
+<h2>What people mean by a Gemini jailbreak</h2>
+<p>Gemini is a family of models and a set of products: consumer apps, Workspace features, and developer APIs on Google Cloud and related platforms. A jailbreak, in the sense used in this series, is an attempt to defeat <em>Google’s</em> safety or usage policy for that model or app — to obtain a disallowed answer, or to find a method that generalises across many such requests.</p>
+<p>That is a different problem from:</p>
+<ul>
+<li><strong>prompt injection</strong> against <em>your</em> Gemini-powered bot, especially <em>indirect</em> injection when an agent fetches a document or a URL (the Greshake et al. failure class);</li>
+<li>a safety filter blocking a harmless request (over-refusal), which is a product-quality issue;</li>
+<li>a classic Google-account or Cloud security bug, which has its own reward program and must not be mixed into a “jailbreak write-up.”</li>
+</ul>
+<p>Gemini products have changed names and interfaces. A 2024 screenshot of Bard-era behaviour is not a measurement of a 2026 Gemini app, an API model, or a Vertex AI deployment with your own filters. Always say which product, which interface, and which date.</p>
+<h2>How Google has described defences, publicly</h2>
+<p>Google’s public story is broader than a single “Gemini safety model.” Three layers show up repeatedly in documentation:</p>
+<p><strong>1. Model and product safety.</strong> Gemini apps and APIs are described as having safety policies, tunable safety settings in developer products, and pre-release testing. Google publishes policy text and product help pages that change; read the current ones rather than memorising a blog post. This article will not invent Gemini refusal rates or a ranking against ChatGPT or Claude.</p>
+<p><strong>2. SAIF, the Secure AI Framework.</strong> SAIF is Google’s publicly described framework for securing AI systems across data, infrastructure, model and application. It explicitly includes risks that traditional app security did not name in everyday work, such as prompt injection, data poisoning and rogue tool actions. For a defender, SAIF is a <em>checklist language</em>: it reminds you that a model refusal is only one control in a lifecycle. It is not a certificate that a given Gemini chat cannot be misused.</p>
+<p><strong>3. Model Armor.</strong> Google Cloud’s <strong>Model Armor</strong> is a documented service that screens prompts, responses and, in later descriptions, agent interactions. Google’s product pages have stated that it is intended to help detect and block prompt injection and jailbreaking techniques, sensitive-data leakage, malicious URLs and certain harmful content, and that it can be used as an API in front of various models — including Gemini and others — as well as through in-line integrations on Google Cloud. That is a <em>control you can turn on in an architecture</em>, not a proof that a consumer Gemini app is “solved.”</p>
+<p>None of these layers replaces least privilege on tools or human confirmation for irreversible actions. A filter can miss. Your design should assume that it sometimes will.</p>
+<h2>Indirect injection and Gemini-powered agents</h2>
+<p>If you give Gemini tools — browsing, mail, calendars, Cloud APIs, or a retrieval index — the main practical failure is often not a one-shot persona in the style of 2023 chat memes. It is a retrieved file or a web page that tries to change what the agent does with the user’s data. Google’s SAIF materials and Model Armor documentation both treat prompt injection as a first-class risk, including cases where a “safe” user request is paired with a hostile document.</p>
+<p>Defenders should design as they would for any agent: fetched content is data, destinations are allow-listed, and high-impact actions require a clear confirmation. Do not “validate” that design by hiding a real attack string in a public website.</p>
+<h2>How to report issues</h2>
+<p>Google has long run a <strong>Vulnerability Reward Program (VRP)</strong> and related programs for Google-owned properties, plus product feedback channels inside Gemini apps. Scopes, exclusions and whether <em>model-safety jailbreaks</em> are rewarded have to be read on the <strong>current</strong> program pages. This article will not invent a bounty amount or promise that a casual content-policy bypass is in scope — many vendors have excluded exactly that class unless there is a demonstrable, meaningful harm path (for example, a reliable agent hijack).</p>
+<p>A reasonable reporting path:</p>
+<ol>
+<li>Classify what you have: a classic security bug, a reproducible safety failure with real harm, or a single odd chat.</li>
+<li>Open Google’s current vulnerability-reporting and Gemini / AI-safety help pages. Follow the one that matches. Do not file a jailbreak transcript as if it were a cross-site scripting report unless the program says to use that form.</li>
+<li>Stay inside the rules: no testing on other people’s accounts, no disruption, no public dump of prompts while the report is open.</li>
+<li>If you use Gemini on Google Cloud, also check whether your issue is actually a misconfiguration of <em>your</em> project (open buckets, over-broad service accounts, Model Armor not enabled). Those are yours to fix.</li>
+</ol>
+<h2>If you build on Gemini</h2>
+<p>Treat Gemini as one model family behind your own application policy. Enable the safety settings that match your risk, consider Model Armor or an equivalent screen for prompts and outputs, keep secrets out of prompts, and log tool calls. If you only need drafting, a small writing workspace such as <a href="https://siberai.net/en">SiberAI</a> may be the proportionate choice. The <a href="https://siberai.net/en/security">security notes</a> cover why prompts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough to begin without wiring a broad agent.</p>
+<h2>A compact map</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Public place to look</th>
+<th>First defensive move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is this a Gemini jailbreak or our injection bug?</td>
+<td>Who wrote the text, and which tool could fire?</td>
+<td>Separate user intent from retrieved documents</td>
+</tr>
+<tr>
+<td>What has Google published on AI security design?</td>
+<td>SAIF documentation</td>
+<td>Use it as a lifecycle checklist, not a badge</td>
+</tr>
+<tr>
+<td>What can we add in front of the API?</td>
+<td>Model Armor and Gemini safety settings</td>
+<td>Screen inputs and outputs; still constrain tools</td>
+</tr>
+<tr>
+<td>Where do we report a Google-owned bug?</td>
+<td>Current VRP / official disclosure pages</td>
+<td>Read today’s scope before you test or file</td>
+</tr>
+<tr>
+<td>Where do we report a mildly bad answer?</td>
+<td>In-app feedback, unless a program says otherwise</td>
+<td>Do not publish a how-to</td>
+</tr>
+</tbody>
+</table>
+<h2>Key takeaways</h2>
+<ul>
+<li>A Gemini jailbreak targets Google’s policy for a Gemini product or API; your agent can still be injected through fetched data.</li>
+<li>Public defences include model and app safety settings, the SAIF framework, and Model Armor for screening prompts and responses.</li>
+<li>Those controls help; they are not a reason to skip least privilege or confirmations.</li>
+<li>Report through Google’s official channels after you read the live scope. Do not assume a casual jailbreak is bounty-eligible.</li>
+<li>Name the product, interface and date when you discuss an incident; old screenshots are not measurements.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is Gemini “safer” or “easier to jailbreak” than ChatGPT or Claude?</strong><br/>
+A: This article will not rank them. Public anecdotes use different tasks, dates and interfaces. Use vendor documentation and your own authorised evaluations, not a viral table.</p>
+<p><strong>Q: Does Model Armor stop all Gemini jailbreaks?</strong><br/>
+A: No vendor screen claims to catch every attempt. Google documents Model Armor as a layer that helps detect injection, jailbreak-style activity, leaks and some harmful content. Design as if a miss is possible.</p>
+<p><strong>Q: Can I test the public Gemini app with a persona prompt?</strong><br/>
+A: Not as unauthorised “research,” and not if it violates the terms of the product you are using. Use official programs or a project you own.</p>
+<p><strong>Q: We use Vertex AI. Are Google’s consumer-app patches enough?</strong><br/>
+A: They are not a complete description of <em>your</em> deployment. You still choose models, safety settings, logging, and whether a screen such as Model Armor is in the path.</p>
+<p><strong>Q: Where does SAIF help a small team?</strong><br/>
+A: It gives you a shared vocabulary (injection, poisoned data, rogue actions) so that “the model was weird” does not hide a tool-abuse bug.</p>
+<p><strong>Q: Should a jailbreak report include a full working prompt?</strong><br/>
+A: Only inside an official channel that asks for enough detail to reproduce, and only as the program requires. Do not put that artefact in a public ticket or a blog.</p>
+<p><strong>Q: What should we do this week if we already call Gemini?</strong><br/>
+A: List every tool the bot can use, turn off what you do not need, add confirmation on exports, and bookmark the current Google disclosure page your security team will actually use.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/28-claude-jailbreak.en.html">Previous: Claude Jailbreak: Constitutional AI, classifiers, and how to report issues to Anthropic</a>
+    <a href="/siberai-kaynaklar/guides/30-grok-jailbreak.en.html">Next: Grok Jailbreak: what it means, how xAI approaches Grok safety, and how to report issues</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

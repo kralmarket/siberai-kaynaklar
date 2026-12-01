@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hata ödülü yöntemi ve sorumlu açıklama: kapsamda kalın, net bildirin, kurallara uyun — SiberAI Kaynaklar</title>
+  <meta name="description" content="Hata ödülü, bir programın yayımladığı varlıkları, izin verdiği biçimde test etme ve resmi kanalından bildirme davetidir. Ödül dışındaki sorumlu açıklama…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hata ödülü yöntemi ve sorumlu açıklama: kapsamda kalın, net bildirin, kurallara uyun — SiberAI Kaynaklar">
+  <meta property="og:description" content="Hata ödülü, bir programın yayımladığı varlıkları, izin verdiği biçimde test etme ve resmi kanalından bildirme davetidir. Ödül dışındaki sorumlu açıklama…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hata ödülü yöntemi ve sorumlu açıklama: kapsamda kalın, net bildirin, kurallara uyun — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Hata ödülü, bir programın yayımladığı varlıkları, izin verdiği biçimde test etme ve resmi kanalından bildirme davetidir. Ödül dışındaki sorumlu açıklama…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Hata ödülü yöntemi ve sorumlu açıklama: kapsamda kalın, net bildirin, kurallara uyun",
+      "description": "Hata ödülü, bir programın yayımladığı varlıkları, izin verdiği biçimde test etme ve resmi kanalından bildirme davetidir. Ödül dışındaki sorumlu açıklama…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html">Bug bounty methodology and responsible disclosure: stay in scope, report clearly, follow the rules</a></p>
+    <h1>Hata ödülü yöntemi ve sorumlu açıklama: kapsamda kalın, net bildirin, kurallara uyun</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Hata ödülü, bir programın yayımladığı varlıkları, izin verdiği biçimde test etme ve resmi kanalından bildirme davetidir. Ödül dışındaki sorumlu açıklama, bulguyu sahibine özel olarak söylemek, makul süre tanımak ve onu kazanç veya zarar için kullanmamak demektir. Bu yazı, bu işi temiz yapmak isteyenler için bir yöntemdir. Sizi davet etmemiş siteleri test etmenin, program kurallarını aşmanın veya satılık sömürü zinciri yazmanın rehberi değildir.</p>
+<h2>Karıştırılması kolay iki yol</h2>
+<p><strong>Hata ödülü.</strong> Bir satıcı veya platform bir ilke yayımlar: kapsam içi varlıklar, kapsam dışı öğeler, izinli teknikler, yasak teknikler ve bir gönderim formu. Yetkiniz o belgedir, fazlası değil. Bir varlık listede yoksa test etmezsiniz. İlke bir tekniği yasaklıyorsa “bir kez olsun” demezsiniz.</p>
+<p><strong>Program olmadan sorumlu açıklama.</strong> Normal kullanım sırasında bir sorunla karşılaştınız veya sahiple bir ilişkiniz var. Onlara özel ulaşırsınız, ayrıntıları önce kamuya duyurmazsınız ve erişimi tutmazsınız. Bu, davetsiz taramaya açılan bir arka kapı değildir.</p>
+<p>İlke yoksa ve ilişki yoksa etik varsayılan durmak, veya varsa yayımlanmış bir güvenlik iletişimini daha fazla yoklamadan kullanmaktır. Merak bir berat değildir.</p>
+<p>Başlamadan önce programın sıkça sorduğu pratik ayrıntıları da okuyun: hangi hesap türlerinin kullanılabileceği, üretiminde denemenin yasak olup olmadığı, hız sınırları ve ödülün hangi para biriminde, hangi koşullarla ödeneceği. Bu satırlar sıkıcıdır ve sizi sonra korur.</p>
+<h2>Triyajdan sağ çıkan bir yöntem</h2>
+<h3>1. Güncel ilkeyi iki kez okuyun</h3>
+<p>İlkeler değişir. Kapsam sayfasının tarihli bir kopyasını saklayın. Kapsam dışı varlıkları işaretleyin (çoğu zaman üçüncü taraf SaaS, tanıtım siteleri veya “otomatik tarama yok”). Program bir platform kullanıyorsa (örneğin tanınmış bir ödül ev sahibi), o platformun resmi kanalını baştan sona kullanın.</p>
+<h3>2. Yazılı kişisel bir kural koyun</h3>
+<p>Yazın: “Kapsam dışı varlıkları test etmeyeceğim, diğer kullanıcılara saldırmayacağım, ihtiyacım olmayan üretim verisine dokunmayacağım ve yeniden üretilebilir, sınırlı bir kanıtım olunca duracağım.” Sonra bulgu heyecan verici göründüğünde buna uyun.</p>
+<h3>3. Keşfi yalnızca ilkenin izin verdiği kadar yapın</h3>
+<p>Listelenmiş adlarda kalın. Bir sertifika günlüğünde bulduğunuz benzer bir alanı, program onun kapsamda olduğunu kabul edene kadar “yardımcı olmak için” katmayın. Olgu ile çıkarımı etiketleme alışkanlığı için bu serideki yetkili keşif yazısına bakın.</p>
+<h3>4. Gösterişli bir numara değil, kapsamda olan etki arayın</h3>
+<p>Triyaj ekipleri, etkisi olmayan “bir başlık eksik” raporlarında boğuluyor. Zamanınızı ilkenin önemsediği konulara harcayın: başka bir kullanıcının verisine yetkisiz erişim, başkasının hesabını değiştirmenin bir yolu, net etkisi olan bir sunucu tarafı kusuru — <em>sizin</em> deneme hesabınızda, asgari adımlarla gösterilmiş.</p>
+<h3>5. Sınırlı, geri alınabilir bir gösteride durun</h3>
+<p>İlke izin veriyorsa iki deneme hesabı oluşturun. A hesabının yalnızca B’nin görmesi veya değiştirmesi gerekeni görebildiğini gösterin, sonra durun. Başkalarının verisini dışarı çıkarmayın, sıçramayın, “sonra görsünler diye” bir arka kapı bırakmayın. Bir ekran görüntüsü ve meşru isteklerin kısa bir dizisi çoğu zaman yeter. Yıkıcı testler (veri silme, bakma) neredeyse her zaman yasaktır.</p>
+<h3>6. Raporu, onaracak kişinin okuyacağı gibi yazın</h3>
+<p>Şunları katın: izlediğiniz tarihli ilke, tam URL veya varlık, ilgili hesaplar, yeniden üretim adımları, gerçek sonuç, beklenen sonuç ve sade dille etki. Yalnızca ihtiyacınız olan kanıtı ekleyin. Gerçek bir onarımınız varsa (bir yetkilendirme kontrolü, eksik bir süzgeç, bir yapılandırma değişikliği) gösteriş yapmadan önerin.</p>
+<h3>7. Resmi süreci bekleyin</h3>
+<p>Her gün sıkıştırmayın, kamuya açmakla tehdit etmeyin ve rapor açıkken bulguyu başka yerde satmayın. Program, belgelenmiş penceresini aşacak kadar sessizse o programın yükseltme yolunu izleyin — çoğu zaman bir sosyal ağ yazısı değil, platformun desteği.</p>
+<h2>“İyi” ve “kötü” raporlar neye benzer</h2>
+<table>
+<thead>
+<tr>
+<th>Alışkanlık</th>
+<th>Neden yardım eder veya zarar verir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>İki deneme hesabı, gerçek müşteri verisi yok</td>
+<td>Bir olaya dönüşmeden etkiyi kanıtlar</td>
+</tr>
+<tr>
+<td>Tam adımlar, zaman ve açıkça kapsam içi bir URL</td>
+<td>Onarıcı dakikalar içinde yeniden üretebilir</td>
+</tr>
+<tr>
+<td>Tarayıcı etkisi ve ilke kapsamı olmayan “eksik başlık”</td>
+<td>Genellikle bilgilendirici veya uygulanamaz kapatılır</td>
+</tr>
+<tr>
+<td>Sayfada göründü diye üçüncü taraf bir ödeme çerçevesini test etmek</td>
+<td>Çoğu zaman kapsam dışıdır ve bazen yasal sorundur</td>
+</tr>
+<tr>
+<td>Hâlâ erişiminiz varmış gibi ima ederek ek ödül istemek</td>
+<td>Şantaja benzer; bir kariyeri bitirebilir</td>
+</tr>
+<tr>
+<td>Yayımlanmış süreden sonra sakin bir izleme</td>
+<td>Profesyoneldir; konuşmayı hatada tutar</td>
+</tr>
+</tbody>
+</table>
+<h2>Küçük programlarda tempo ve sınır</h2>
+<p>Yeni başlayanlara uygun programlar çoğu zaman dar bir kapsam ve yoğun bir triyaj kuyruğu sunar. Bu bir avantajdır: sınır nettir. Dezavantajı, aynı sınıfların tekrar tekrar bildirilmesi ve sabrın sınanmasıdır. Günde bir varlık üzerinde, ilkenin önemsediği bir etki sınıfına odaklanmak, on siteyi yüzeysel taramaktan daha iyidir.</p>
+<p>Bulguyu yazmadan önce kendinize üç soru sorun: Bu adım yayımlanmış kapsamda mı? Kanıt yalnızca bana ait hesapları mı kullanıyor? Yarın bir onarıcı, kaydımı başka bir araca ihtiyaç duymadan yineleyebilir mi? Üçüne de evet diyemiyorsanız gönderimi bekletin, silmeyin; eksik olanı tamamlayın.</p>
+<p>Ödül miktarı yönteminizin kalitesini ölçmez. Sessiz, kapsamına uygun, iyi yazılmış bir rapor, reddedilmiş gösterişli bir hikâyeden daha sürdürülebilir bir pratiktir. Bu işi bir laboratuvar alışkanlığının uzantısı olarak görün, bir yarış olarak değil. Haftalık kısa bir günlük — hangi politikayı okuduğunuz, hangi varlığı denediğiniz, neden durduğunuz — hem sizi hem de, gerektiğinde, yazılı bir kapsam içinde, tarihli, düzenli ve saklanmış notlarla çalıştığınızı soran bir işvereni rahatlatır.</p>
+<h2>Ne zaman hiç ödül programında olmamalısınız</h2>
+<p>Bir rapor kapatılınca sakin kalamıyorsanız, paraya bu hafta ihtiyacınız varsa veya programı olmayan ünlü bir markayı “ad yapmak için” test etmeye eğilimliyseniz başlamayın. Bir laboratuvar, bir CTF veya çok net, dar kapsamlı, yeni başlayanlara uygun bir program kullanın. İşverenler işin onlar üzerinden açıklanmasını da isteyebilir; sözleşmenizi okuyun.</p>
+<p>Bir raporu cilalarken müşteri kimliklerini ve oturum jetonlarını herhangi bir yazma asistanının dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> <em>sizin</em> adımlarınızın dilini sıkılaştırmanıza yardım edebilir; canlı bir kanıtın ikinci kopyası olmamalıdır. <a href="https://siberai.net/tr/security">Güvenlik notları</a> ödül kanıtı için geçerlidir; yalnızca özel bir taslak alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>İlke yetkidir; listede yoksa test sizin değildir.</li>
+<li>Kontrol ettiğiniz hesaplarda etkiyi gösterin, sonra durun.</li>
+<li>Yeniden üretilebilir, sakin bir rapor dramatik bir anlatıdan iyidir.</li>
+<li>Kamuya baskı, artakalmış erişim veya platform dışı satış “pazarlık” değildir.</li>
+<li>Laboratuvarlar ve resmi programlar, izin uydurmamanız için vardır.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Güvenlik iletişimi ve ödülü olmayan bir sitede bir hata buldum. Şimdi ne olacak?</strong><br/>
+C: Yayımlanmış bir güvenlik e-postası veya bir <code>security.txt</code> iletişimi arayın. Sınırlı ayrıntılı, talep içermeyen kısa, özel bir not gönderin. İletişim bulamazsanız daha fazla eylemin gerçekten gerekip gerekmediğini düşünün; daha fazla yoklama genellikle yanlış yanıttır.</p>
+<p><strong>S: Eksik bir güvenlik başlığı her zaman ödül bulgusu mudur?</strong><br/>
+C: İlke söylemiyorsa ve gerçek, kapsam içi bir etki gösteremiyorsanız çoğu zaman hayır. Programın “kapsam dışı” listesini okuyun.</p>
+<p><strong>S: Otomatik tarayıcı kullanabilir miyim?</strong><br/>
+C: Yalnızca ilke izin veriyorsa ve hizmeti bozmayacak biçimde. Birçok program agresif otomasyonu yasaklar. Tereddütteyseniz kullanmayın.</p>
+<p><strong>S: Program raporumu kopya diye kapattı. Zamanımı boşa mı harcadım?</strong><br/>
+C: Kopyalar sürecin parçasıdır. Yönteminiz yine gelişti. Duygudan tartışmak sonucu nadiren değiştirir; olgusal bir açıklama bazen değiştirir.</p>
+<p><strong>S: Bir anlatı yayımlayabilir miyim?</strong><br/>
+C: Yalnızca ilke veya sahip izin verdiğinde, genellikle bir onarımdan veya belirtilmiş bir süreden sonra. Kimlikleri çıkarın. “Bir hafta bekledim ve yine de yayımladım” sorumlu açıklama değildir.</p>
+<p><strong>S: Yanlışlıkla başkasının verisine eriştiysem?</strong><br/>
+C: Durun, sorunu kanıtlamak için gerekenden çoğunu kopyalamayın, resmi kanaldan hemen bildirin, ne gördüğünüzü ve neyi silip silmediğinizi veya saklamadığınızı söyleyin. Program size söylemedikçe etkilenen kullanıcıyla kendiniz iletişime geçmeyin.</p>
+<p><strong>S: Bir şirket ve bir avukat gerekir mi?</strong><br/>
+C: Resmi başlangıç programlarında işe başlamak için değil, ama size uygulanan vergi ve iş kurallarını anlamalısınız ve anlamadığınız bir biçimde bir bulguyu devretmemelisiniz. Daha büyük anlaşmazlıklarda yasal öğüt, kamuya açık bir tartışmadan iyidir.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/10-security-headers.tr.html">Önceki: Hâlâ işe yarayan HTTP güvenlik başlıkları: savunmacı bir yapılandırma rehberi</a>
+    <a href="/siberai-kaynaklar/guides/12-ctf-beginner-guide.tr.html">Sonraki: Yeni başlayanlar için CTF rehberi: yasal çizgiyi aşmadan yarışmalardan öğrenmek</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

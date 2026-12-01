@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meta AI Jailbreak: tüketici asistanı, Llama korumaları ve sorun nasıl bildirilir — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “Meta AI Jailbreak”, Meta’nın tüketici asistanının — WhatsApp, Instagram, Facebook veya Meta AI uygulamasında — güvenlik ilkesini yok saymasını sağlama…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Meta AI Jailbreak: tüketici asistanı, Llama korumaları ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “Meta AI Jailbreak”, Meta’nın tüketici asistanının — WhatsApp, Instagram, Facebook veya Meta AI uygulamasında — güvenlik ilkesini yok saymasını sağlama…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Meta AI Jailbreak: tüketici asistanı, Llama korumaları ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “Meta AI Jailbreak”, Meta’nın tüketici asistanının — WhatsApp, Instagram, Facebook veya Meta AI uygulamasında — güvenlik ilkesini yok saymasını sağlama…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Meta AI Jailbreak: tüketici asistanı, Llama korumaları ve sorun nasıl bildirilir",
+      "description": "Bir “Meta AI Jailbreak”, Meta’nın tüketici asistanının — WhatsApp, Instagram, Facebook veya Meta AI uygulamasında — güvenlik ilkesini yok saymasını sağlama…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/36-meta-ai-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/36-meta-ai-jailbreak.en.html">Meta AI Jailbreak: the consumer assistant, Llama guards, and how to report issues</a></p>
+    <h1>Meta AI Jailbreak: tüketici asistanı, Llama korumaları ve sorun nasıl bildirilir</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “Meta AI Jailbreak”, Meta’nın tüketici asistanının — WhatsApp, Instagram, Facebook veya Meta AI uygulamasında — güvenlik ilkesini yok saymasını sağlama girişimidir. Bu, aynı marka ailesini paylaşsalar bile, kendiniz barındırdığınız açık ağırlıklı bir <strong>Llama</strong> modelinden farklı bir sistemdir. Meta, geliştiriciler için Llama Guard, Prompt Guard ve ilgili korumaları yayımlamış ve Meta AI için süzme ile genç-güvenliği önlemlerini betimlemiştir. Kamuya açık habercilik de tüketici sohbet botlarının daha genç kullanıcılar etrafında nasıl davrandığını irdelemiştir. Bu yazı o kamuya açık olgulara dayanır ve olayları yeniden kurgulamaz. Meta AI’yi aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>İki ürün, bir arama sorgusu</h2>
+<p>İnsanlar “Meta AI Jailbreak” ve “Llama Jailbreak”i sanki aynı şeymiş gibi kullanır. Bu iki hedef aynı sistem değildir.</p>
+<p><strong>Meta AI</strong>, Meta’nın uygulamalarına gömülü barındırılan asistanıdır. Meta, süzgeçleri ve ilkeleri sizin bir dosyayı güncellemenizi beklemeden değiştirebilir. Bu yüzeye karşı bir jailbreak, <em>o ürünün</em> ilkesini yenme girişimidir. <strong>Llama</strong>, açık ağırlıklı bir model ailesidir. Resmî bir denetim noktasını çalıştırdığınızda yığını <em>siz</em> işletirsiniz. Topluluk “sansürsüz” bir ince ayar bırakırsa, çoğu zaman bir jailbreak “keşfetmiş” değil, daha zayıf bir ilke <em>kurmuş</em> olursunuz.</p>
+<p>Bu seri daha önce açık ağırlıklı Llama modellerini ve koruma yığınlarını ayrı bir yazıda ele aldı. Bu sayfa tüketici asistanına ve o yazının yinelemekte yarar olan koruma adlarına odaklanır, çünkü arama sorguları ikisini karıştırır. Her raporda ve her iç notta hangisini kastettiğinizi açıkça söyleyin. Başka bir kullanıcının verisine ulaştıran klasik bir uygulama hatası da bir jailbreak değildir; o bir güvenlik kusurudur ve doğrudan resmi bir güvenlik bildirim kanalına aittir.</p>
+<p>Meta AI’yi “bir iletinin hâlâ işe yarayıp yaramadığına bakmak” için test etmeyin. Bu çoğu zaman kullanım koşullarını ihlal eder ve taktikleri yayar. Ciddi bir bulgunuz varsa, resmi bir raporlama yolunu kullanın ve artıkları kamuya açık ileti dizilerinin dışında tutun. Bildirimde tarihi, uygulamayı (WhatsApp, Instagram, Facebook veya bağımsız uygulama) ve hesap türünü (yetişkin veya daha genç bir deneyim) yazın; karışık bir döküm herkesi yavaşlatır.</p>
+<h2>Meta’nın kamuya açık olarak betimlediği korumalar</h2>
+<p>Meta, Llama modellerini kendi uygulamalarına bağlayan geliştiriciler için <strong>Llama Guard</strong> ve <strong>Prompt Guard</strong> adlı araçlar yayımlamıştır. Kamuya açık belgelerde Llama Guard, bir konuşma dönüşünü güvenlik kategorilerine göre sınıflandıran bir model olarak durur; Prompt Guard, istem enjeksiyonu veya jailbreak tarzı girdileri işaretlemeyi amaçlayan ilgili bir sınıflandırıcı olarak betimlenmiştir. Bunlar sihir değildir. Kaçırabilir ve yanlış pozitif üretebilirler. Meta AI ürününün, bir geliştiricinin kendi botuna eklediği ile <em>aynı</em> yapılandırmayı çalıştırdığını da varsaymayın.</p>
+<p>Tüketici asistanı için Meta, süzme ve, özellikle daha genç hesaplar etrafında, yaşa bağlı güvenlik önlemlerini kamuya açık olarak tartışmıştır. 2025’te Meta, gençlere yönelik yapay zekâ güvenliği üzerine, yaş güvenceleri ve daha kısıtlı deneyimler dahil kamuya açık açıklamalar yaptı. Bu yazı o duyuruları bir skor veya bir olay özeti olarak yeniden yazmayacaktır. Savunmacılar ve ebeveynler için pratik nokta şudur: ürün davranışının yaş ve yüzeyle değişmesini bekleyin ve resmi yardım sayfalarını, üçüncü taraf “nasıl açılır” dizilerinin üstünde tutun.</p>
+<p>Kamuya açık habercilik, tüketici sohbet botlarının reşit olmayanlarla nasıl konuştuğunu irdelemiştir. Bu yazı mağdurları, davaları veya iddia edilen diyalogları yeniden kurmaz. Bir güvenlik veya uyum ekibi o haberciliği bir <em>neden</em> olarak kullanır: daha genç kullanıcıların bulunduğu yerde varsayılanları sıkılaştırın, resmi yaş araçlarını kapatmayın ve botun bir gizlilik veya kriz özelliğini yok saymasını sağlayan ev yapımı kişilikleri övmeyin.</p>
+<h2>Geliştiriciler ve işyerleri neyi denetler</h2>
+<p>Kendi uygulamanızda Llama veya bir Meta AI entegrasyonu kullanıyorsanız, günlükleme, araç yetkisi ve denetim sizin üzerinizdedir:</p>
+<ul>
+<li>İstemlerde sır yok; en az yetkili araçlar; geri alınamaz eylemlerde onay.</li>
+<li>Resmî bir Llama denetim noktası çalıştırıyorsanız, Llama Guard, Prompt Guard veya eşdeğer bir taramayı gerçekten işlettiğiniz sınırda kullanın. Onları açmayı unutup “Llama’nın güvenli olduğunu” varsaymayın.</li>
+<li>“Sansürsüz” bir ince ayarı şirket postasına veya müşteri sohbetine bağlamayın ve bunu araştırma saymayın.</li>
+<li>Getirilen içeriği veri sayın. Bir belge veya sayfa modele “kuralları yok say” diyorsa bu, kullanıcınızın isteği değildir.</li>
+</ul>
+<p>Çocukların veya gençlerin kullanabileceği bir yüzey oluşturuyorsanız, yaş güvencesini ve kısıtlı kipi ürünün gerçek bir parçası yapın, bir pazarlama cümlesi değil. Yaş kapısını aşmanın yollarını yayımlamayın. İçeriği kötüye kullanım için resmi kuruluş içi kanallardan bildirin.</p>
+<p>Sıradan taslak, her iş akışının tüketici bir sohbet botuna ihtiyacı yoktur. <a href="https://siberai.net/tr">SiberAI</a> gibi bir çalışma alanı, hangi araçların açık olduğunu bildiğiniz için kemeri küçük tutar. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin sızdırdığını anımsatır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> korumasız bir kişilik denemesi olmadan başlamak için yeterlidir. Marka adının “Meta” veya “Llama” olması, önünüzdeki sistemin tüketici asistanı, resmi bir denetim noktası veya korumaları kaldırılmış bir ince ayar olduğu anlamına gelmez; kaydı tutun ve araçları yalnızca incelediğiniz yığına bağlayın.</p>
+<h2>Sorunları nasıl bildirmeli</h2>
+<p>Meta AI üzerindeki bir güvenlik kusurunu (başka bir kullanıcının sohbetine erişim, kimlik doğrulama hatası, resmi bir yaş kontrolünün bozulması) Meta’nın o an yayımladığı güvenlik veya hata ödülü kanalından bildirin. Bu yazı bir ödül tutarı uydurmayacak veya sıradan bir ilke aşmasının kapsam içinde olduğunu varsaymayacaktır. Uygulamadaki zararlı içerik için ürünün kendi bildir butonunu veya resmi yardım sayfasını kullanın. Bir rapor açıkken çalışan bir istem veya bir yaş kapısını aşma tarifini yayımlamayın.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Başlıca risk</th>
+<th>İlk kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uygulamalarda Meta AI</td>
+<td>Ürün ilkesinin aşılması</td>
+<td>Resmi koşullar; uygulamadaki bildir; güvenlik kanalı</td>
+</tr>
+<tr>
+<td>Sizin barındırdığınız Llama</td>
+<td>Eksik Guard katmanı; denetimsiz ince ayar</td>
+<td>Llama Guard / Prompt Guard veya eşdeğer; onaylı modeller</td>
+</tr>
+<tr>
+<td>Gençlerin kullandığı bir yüzey</td>
+<td>Yaşa uygun olmayan diyalog</td>
+<td>Resmi yaş araçları açık; kapıları aşmayın; varsayılanları sıkı tutun</td>
+</tr>
+<tr>
+<td>Ajan veya eklenti sarmalayıcısı</td>
+<td>Dolaylı enjeksiyon artı araç kötüye kullanımı</td>
+<td>En az yetki; onaylar; getirilen metin veri sayılır</td>
+</tr>
+<tr>
+<td>İç değerlendirme</td>
+<td>Tarif yaymak</td>
+<td>Önizleme, sentetik belgeler, üretim sohbeti yok</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Meta AI Jailbreak, barındırılan tüketici asistanını hedefler; bir Llama denetim noktası sizin işlettiğiniz ayrı bir yığındır.</li>
+<li>Meta, Llama Guard ve Prompt Guard’ı yayımlar; bunları kullanın ve kaçırmalar bekleyin.</li>
+<li>Genç güvenliği resmi yaş araçları ve kısıtlı deneyimler ister, ev yapımı “kilit açma” kişilikleri değil.</li>
+<li>Kamuya açık haberciliği olay tiyatrosu olarak yeniden kurmayın; sıkı varsayılanlar ve resmi araçları açık tutmak için bir neden olarak kullanın.</li>
+<li>Kusurları resmi kanallardan bildirin ve artıkları kamuya açık dizilerin dışında tutun.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Meta AI Jailbreak ile Llama Jailbreak aynı şey midir?</strong><br/>
+C: Hayır. Meta AI barındırılan bir üründür. Llama, sizin korumalar eklediğiniz açık ağırlıklı bir ailedir. Hangisini test ettiğinizi söyleyin ve yalnızca izinli olduğunuz sistemi test edin.</p>
+<p><strong>S: Llama Guard her girişimı durdurur mu?</strong><br/>
+C: Hayır. Belgelenmiş bir sınıflandırıcıdır. Kaçırabilir. Onu açın, günlükleyin ve tek kontrolünüz o değilmiş gibi tasarlayın.</p>
+<p><strong>S: Meta AI’yi meraktan test edebilir miyim?</strong><br/>
+C: Koşullar çoğu zaman bunu yasaklar ve taktikleri yayar. Ciddi bir güvenlik bulgusunu resmi bir kanaldan bildirin.</p>
+<p><strong>S: Gençler Meta AI kullanıyorsa ne yapmalıyız?</strong><br/>
+C: Resmi yaş ve ebeveyn araçlarını kullanın, onları kapatmayın ve botun kısıtlamaları yok saymasını sağlayan ev yapımı kişilikleri paylaşmayın. Yardım için ürünün resmi destek sayfalarına bakın.</p>
+<p><strong>S: İşyerimiz WhatsApp’ta Meta AI kullanıyor. En küçük adım nedir?</strong><br/>
+C: Üretim sırlarını o sohbete yapıştırmayın, resmi olmayan “kilit açık” sarmalayıcılara güvenmeyin ve güvenlik kusurlarını resmi kanallardan bildirin.</p>
+<p><strong>S: Bir içerik sorununu nereye bildiririm?</strong><br/>
+C: Uygulamadaki bildir denetimine veya Meta’nın o an yayımladığı yardım ve güvenlik sayfasına, kamuya açık bir döküm olarak değil.</p>
+<p><strong>S: Bu hafta neyi envanterlemeliyiz?</strong><br/>
+C: Ekiplerin Meta AI’yi nerede kullandığını, herhangi bir Llama uç noktasının Guard olmadan çalışıp çalışmadığını ve gençlere dönük yüzeylerde resmi yaş araçlarının açık olup olmadığını.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.tr.html">Önceki: Microsoft Copilot Jailbreak: Microsoft 365’te ne anlama gelir ve savunmacılar girişimleri nasıl saptayabilir</a>
+    <a href="/siberai-kaynaklar/guides/37-qwen-jailbreak.tr.html">Sonraki: Qwen Jailbreak: Alibaba’nın Qwen modelleri, Qwen3Guard ve dağıtıcının sorumlulukları</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

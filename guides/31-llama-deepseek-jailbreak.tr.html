@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Llama Jailbreak ve DeepSeek Jailbreak: açık ağırlıklı güvenlik, Llama Guard ve sansürsüz ince ayarlar — SiberAI Kaynaklar</title>
+  <meta name="description" content="“Llama Jailbreak” ve “DeepSeek Jailbreak” aramaları çoğu zaman üç sorunu karıştırır: barındırılan bir API’nin ilkesini yenme girişimleri, açık ağırlıklı bir…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Llama Jailbreak ve DeepSeek Jailbreak: açık ağırlıklı güvenlik, Llama Guard ve sansürsüz ince ayarlar — SiberAI Kaynaklar">
+  <meta property="og:description" content="“Llama Jailbreak” ve “DeepSeek Jailbreak” aramaları çoğu zaman üç sorunu karıştırır: barındırılan bir API’nin ilkesini yenme girişimleri, açık ağırlıklı bir…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Llama Jailbreak ve DeepSeek Jailbreak: açık ağırlıklı güvenlik, Llama Guard ve sansürsüz ince ayarlar — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="“Llama Jailbreak” ve “DeepSeek Jailbreak” aramaları çoğu zaman üç sorunu karıştırır: barındırılan bir API’nin ilkesini yenme girişimleri, açık ağırlıklı bir…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Llama Jailbreak ve DeepSeek Jailbreak: açık ağırlıklı güvenlik, Llama Guard ve sansürsüz ince ayarlar",
+      "description": "“Llama Jailbreak” ve “DeepSeek Jailbreak” aramaları çoğu zaman üç sorunu karıştırır: barındırılan bir API’nin ilkesini yenme girişimleri, açık ağırlıklı bir…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/31-llama-deepseek-jailbreak.en.html">Llama Jailbreak and DeepSeek Jailbreak: open-weight safety, Llama Guard and uncensored fine-tunes</a></p>
+    <h1>Llama Jailbreak ve DeepSeek Jailbreak: açık ağırlıklı güvenlik, Llama Guard ve sansürsüz ince ayarlar</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> “Llama Jailbreak” ve “DeepSeek Jailbreak” aramaları çoğu zaman üç sorunu karıştırır: barındırılan bir API’nin ilkesini yenme girişimleri, açık ağırlıklı bir modelin <em>sizin</em> kopyanızı yenme girişimleri ve redleri kasıtlı olarak söken “sansürsüz” ince ayarlar pazarı. Meta, <strong>Llama Guard</strong>, <strong>Prompt Guard</strong> ve <strong>LlamaFirewall</strong> gibi açık korumalar yayımlamıştır. DeepSeek, Mistral ve diğer açık ağırlıklı satıcılar dağıtım güvenliği işinin çoğunu yine size bırakır. Bu yazı bu ödünleşmeleri ve sansürsüz türevlerin ilke risklerini açıklar. Çalışan jailbreak istemleri, korumaları kaldırmaya yönelik ince ayar tarifleri veya herhangi bir modeli aşma adımları içermez.</p>
+<h2>Açık ağırlık farklı bir jailbreak öyküsüdür</h2>
+<p>ChatGPT, Claude, Gemini veya Grok ile konuştuğunuzda bir satıcı sistemi işletir: model, bir ilke, süzgeçler, izleme ve bir kullanım koşulları yüzeyi. Bir jailbreak asıl olarak <em>onların</em> yığınını yenme girişimidir ve onlar size yeni bir dosya göndermeden o yığını güncelleyebilir.</p>
+<p><strong>Llama</strong>, bir <strong>DeepSeek</strong> açık ağırlıklı sürümü, bir <strong>Mistral</strong> açık modeli veya benzer bir denetim noktasını indirdiğinizde yığını <em>siz</em> (veya bulut ev sahibiniz) işletirsiniz. Taban model güvenlik eğitimi almış olabilir. Çalıştırdığınız sunucuda sınıflandırıcı, günlükleme ilkesi ve hız sınırı olmayabilir. Bir meslektaş, denetim noktasını “sansürsüz” diye pazarlanan bir topluluk ince ayarıyla değiştirmiş olabilir. O dünyada “Llama Jailbreak” neredeyse döngüsel bir anlama gelebilir: yenmeye çalıştığınız koruma zaten kaldırılmış olabilir.</p>
+<p>Bu, her iki yöne de kesen merkezi ödünleşmedir:</p>
+<ul>
+<li>Barındırma, günlükleme, veri yerleşimi ve <em>kendi</em> korumalarınızı ekleme yeteneği üzerinde denetim kazanırsınız.</li>
+<li>Yamalama, değerlendirme, erişim denetimi ve denetlemediğiniz bir türev modeli çalıştırma riskini devralırsınız.</li>
+</ul>
+<p>Bu yazı Llama’yı DeepSeek, Mistral veya herhangi bir kapalı modele karşı “jailbreak kolaylığı”nda sıralamayacaktır. Kamuya açık anekdotlar farklı tarihler, nicemlemeler, sistem istemleri ve sarmalayıcılar kullanır. Özel bir sistem istemi olan 4 bitlik gayriresmî bir derleme, Meta’nın başvuru kartı anlamında “Llama” değildir.</p>
+<h2>Llama Guard, Prompt Guard ve LlamaFirewall</h2>
+<p>Meta, Llama <em>ile birlikte</em> kullanılmak üzere, taban modelin tek başına yeterli olduğu iddiası olarak değil, bir <strong>sistem düzeyi koruma</strong> ailesi yayımlamıştır:</p>
+<ul>
+<li><strong>Llama Guard</strong>, istemleri ve yanıtları zararlı içerik kategorilerinden oluşan bir sınıflamaya göre sınıflandıran bir güvenlik modelleri ailesidir. Girdi denetimi, çıktı denetimi veya ikisi olarak kullanılabilir. Meta, ekiplerin onu kendi kategorilerine uyarlayabileceğini belgelemiştir.</li>
+<li><strong>Prompt Guard</strong>, bir tam yanıttaki her zarar kategorisini puanlamak yerine, <em>girdilerdeki istem enjeksiyonu ve jailbreak tarzı girişimleri</em> saptamaya yönelik daha küçük bir sınıflandırıcıdır.</li>
+<li><strong>LlamaFirewall</strong>, Meta’nın betimlemelerinde bu araçları (ve CodeShield gibi diğerlerini) ajan tarzı uygulamaların çevresinde düzenlemenin bir yolu olarak belgelenir: enjeksiyon, riskli araç kullanımı ve güvensiz kod kalıpları.</li>
+</ul>
+<p>Meta’nın kendi geliştirici rehberliği, kapalı model satıcılarının farklı sözcüklerle de yaptığı bir noktada tutarlı olmuştur: <strong>her riske uyan tek bir korkuluk yoktur.</strong> Sistem düzeyi araçları uygulama politikasıyla birleştirin ve <em>sizin</em> kitleniz ile diliniz için test edin.</p>
+<p>Llama’yı barındırıp bu katmanları “model zaten hizalı” diye atlıyorsanız, Meta’nın belgelendirdiğinden daha ince bir savunma seçmişsinizdir. Onları ekleseniz bile araçlarda en az yetkiye hâlâ ihtiyacınız vardır. Bir koruma modeli kaçırabilir.</p>
+<h2>DeepSeek, Mistral ve açık ağırlıklı rafın gerisi</h2>
+<p><strong>DeepSeek</strong> yetenekli açık ağırlıklı modeller yayımlamış ve barındırılan API’ler de sunmuştur. “DeepSeek Jailbreak” hakkındaki kamuya açık konuşma bazen API ürününü, bazen yerel bir denetim noktasını anlatır; bunlar farklı sistemlerdir. Bu yazı DeepSeek red oranları, bir sıralama veya var olduğunu varsaymanız gereken bir ödül programı uydurmayacaktır. Bir bildirim yoluna ihtiyacınız varsa DeepSeek’in <em>güncel</em> resmi kullanım ilkesine ve güvenlik veya destek iletişimine bakın ve onu kullanın — bir sosyal medya gelen kutusunu değil.</p>
+<p><strong>Mistral</strong> benzer biçimde açık ağırlıklı modeller ile ticari ürünlerin (API ve sohbet) bir karışımını sunar. Açık bir denetim noktası için günlükleme, erişim denetimi ve ek bir sınıflandırıcı eklemesi gereken çoğu zaman dağıtıcıdır. Barındırılan bir ürün için satıcı, sizin görmediğiniz süzgeçleri güncelleyebilir. Hangisini kastettiğinizi söyleyin.</p>
+<p>Diğer açık ağırlıklı aileler aynı ayrımı izler. Model kartındaki marka, <em>sizin</em> sunucunuzda bir koruma, bir izin listesi veya bir denetim günlüğü olup olmadığını söylemez.</p>
+<h2>Sansürsüz ince ayar sorunu</h2>
+<p>Açık ağırlıklı ekosistemlerin ayırt edici bir riski, redlerin <strong>kasıtlı</strong> kaldırılmasıdır. Topluluk ince ayarları bazen kendilerini sansürsüz, süzgeçsiz veya “abliterated” diye pazarlar. Bu projelerin bazıları güvenlik eğitiminin nasıl işlediğine dair araştırma olarak çerçevelenir. Diğerleri yalnızca bir üründür: özgün sürümün geri çevirmek üzere eğitildiği isteklere yanıt verecek bir model.</p>
+<p>Bir savunmacı için önemli olgular bir tarif gerektirmez:</p>
+<ul>
+<li>Kuruluşunuz popüler gayriresmî bir denetim noktasını bir barındırma sitesinden sessizce çekerse, bir jailbreak keşfetmiş değil, <em>daha zayıf bir ilke kurmuş</em> olabilirsiniz.</li>
+<li>Lisans ve kabul edilebilir kullanım kuralları hâlâ geçerlidir. Meta’nın Llama lisansları ve kullanım ilkeleri kısıtlar içermiştir; diğer satıcıların kendilerininkiler vardır. “İnce ayarladım” bir kullanımı otomatik olarak yasal veya kendi şirket politikanız, düzenleyiciniz ya da model lisansı ile uyumlu kılmaz.</li>
+<li>Araçların (posta, kod çalıştırma, ödemeler, tıbbi veya hukuki tavsiye yüzeyleri) arkasındaki sansürsüz bir model, kişisel verisi ve aracı olmayan kutulu bir laboratuvar deneyi yürüten bir araştırmacıdan farklı bir risktir.</li>
+<li>O modele ne sorulduğunun günlükleri kendileri hassas bir arşiv olabilir.</li>
+</ul>
+<p>Bu seride korumaları sökmeye yönelik yönergeler yayımlamayın veya istemeyin. Ekibinizin başarısızlıkları incelemek için bir laboratuvara ihtiyacı varsa, denetimli bir ortam, net bir yetki belgesi ve hukuk ile güvenliğe gerekçelendirebileceğiniz bir denetim noktası kullanın.</p>
+<h2>İlke ve pratik kontroller</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Başlıca jailbreak ile ilgili risk</th>
+<th>İlk kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Satıcının barındırdığı bir Llama veya DeepSeek API’sini çağırıyorsunuz</td>
+<td><em>Onların</em> yığınında ilke aşması; <em>sizin</em> araçlarınızda enjeksiyon</td>
+<td>Güncel ilkelerini okuyun; araçlarınızı kısıtlayın</td>
+</tr>
+<tr>
+<td>Resmi açık ağırlıklı sürümü barındırıyorsunuz</td>
+<td>Eksik korumalar, eksik günlükler, gayriresmî sistem istemleri</td>
+<td>Girdi/çıktı taraması ekleyin (Llama için Llama Guard ve Prompt Guard düşünün), kimlik ve izleme</td>
+</tr>
+<tr>
+<td>İşyerinde “sansürsüz” bir ince ayar dağıtılıyor</td>
+<td>Korumalar tasarım gereği kaldırılmış</td>
+<td>Denetim noktalarını envanterleyin; onaylı bir model listesi isteyin</td>
+</tr>
+<tr>
+<td>Yukarıdakilerden herhangi biri üzerinde bir ajan kuruyorsunuz</td>
+<td>Dolaylı enjeksiyon artı araç kötüye kullanımı</td>
+<td>En az yetki, onaylar, getirilen metnin veri sayılması</td>
+</tr>
+<tr>
+<td>Yalnızca yazıya ihtiyacınız var</td>
+<td>Gereksiz araç yüzeyi</td>
+<td>Küçük bir çalışma alanı kullanın; “yapabiliyoruz diye” yerel bir ajan bağlamayın</td>
+</tr>
+</tbody>
+</table>
+<p>Sıradan taslak için kendi barındırdığınız bir modele hiç ihtiyacınız olmayabilir. <a href="https://siberai.net/tr">SiberAI</a> gibi bir çalışma alanı araç yüzeyini küçük tutar. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin sızdırabileceğinin anımsatıcısıdır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, korumasız bir denetim noktası ayağa kaldırmadan başlamak için yeterlidir.</p>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Açık ağırlıklı jailbreak konuşması, barındırılan bir API’yi mi, çalıştırdığınız resmi bir denetim noktasını mı, yoksa bir topluluk ince ayarını mı kastettiğinizi söylemelidir.</li>
+<li>Meta, Llama Guard, Prompt Guard ve LlamaFirewall’u isteğe bağlı bir folklor değil, dikkate almanız beklenen katmanlar olarak belgeler.</li>
+<li>DeepSeek, Mistral ve benzeri sürümler günlükleme, erişim denetimi ve uygulama politikası ekleme görevinizi kaldırmaz.</li>
+<li>“Sansürsüz” ince ayarlar korumayı <em>kaldırabilir</em>; bunu zekice bir jailbreak saymak noktayı kaçırır ve lisansları ile şirket kurallarını ihlal edebilir.</li>
+<li>Politikasını denetlemediğiniz bir modele geniş bir araç kemeri bağlamayın.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Llama veya DeepSeek’i yalnızca dizüstü bilgisayarımda çalıştırıyorsam jailbreak’ler benim sorunum mudur?</strong><br/>
+C: Modele başka kimse ulaşamıyorsa ve araçları veya hassas verisi yoksa pratik risk küçüktür. Bir uç nokta paylaştığınız veya araç bağladığınız anda bu bir dağıtım olur.</p>
+<p><strong>S: Llama Guard tüm Llama jailbreak’lerini durdurur mu?</strong><br/>
+C: Hayır. Belgelenmiş bir sınıflandırıcı katmanıdır. Meta’nın kendisi korumaların birleştirilip uyarlanması gerektiğini söyler. Bir kaçırmanın mümkün olduğunu varsayarak tasarlayın.</p>
+<p><strong>S: Prompt Guard, Llama Guard ile aynı mıdır?</strong><br/>
+C: Hayır. Meta’nın kamuya açık betimlemelerinde Llama Guard, istemlerde ve yanıtlarda zarar kategorilerini puanlar; Prompt Guard, enjeksiyon ve jailbreak tarzı <em>girdileri</em> saptamaya yöneliktir.</p>
+<p><strong>S: Sansürsüz ince ayarlar yasa dışı mıdır?</strong><br/>
+C: Otomatik olarak değil ve bu yazı hukuki tavsiye değildir. Yine de bir model lisansını, bir kabul edilebilir kullanım kuralını veya kuruluşunuzun politikasını ihlal edebilirler ve onları kullanıcılara veya araçlara açarsanız tedbirsiz olabilirler.</p>
+<p><strong>S: Bir Llama jailbreak’ini Meta’ye bildirebilir miyim?</strong><br/>
+C: Meta’nin barındırdığı ürünler veya resmi programlar için Meta’nin şu anda yayımladığı kanalı kullanın. İşlettiğiniz bir sunucu için hata çoğu zaman <em>sizin</em> dağıtımınızdadır. Bir aşmayı, kamuya açık bir model kartı yorumunda istemi yayımlayarak “bildirmeyin.”</p>
+<p><strong>S: Açık ağırlık her zaman kapalı bir modelden daha az güvenli midir?</strong><br/>
+C: Hayır. İlke olarak, bir tüketici sohbetinin sunduğundan daha güçlü günlükleme ve daha sıkı korumalar ekleyebilirsiniz. Hiçbir şey de yapmayabilirsiniz. Aralık geniştir; iş sizindir.</p>
+<p><strong>S: Bu hafta ne yapmalıyız?</strong><br/>
+C: Kullanımdaki her denetim noktasını ve API’yi envanterleyin, gayriresmî “sansürsüz” modelleri işaretleyin ve güvenlik ile hukuk bir amaç ve bir koruma düzeni üzerinde anlaşana kadar bu modellerin araç çağırmasına izin vermeyin.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/30-grok-jailbreak.tr.html">Önceki: Grok Jailbreak: ne anlama gelir, xAI Grok güvenliğine nasıl yaklaşır ve sorun nasıl bildirilir</a>
+    <a href="/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.tr.html">Sonraki: Jailbreak efsaneleri ve gerçekler: jailbreak’e dirençli bir uygulama ve yasal LLM kırmızı ekip çalışması</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

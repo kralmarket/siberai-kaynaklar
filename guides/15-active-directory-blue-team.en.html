@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Active Directory security basics for blue teams: inventory, hardening and what to watch — SiberAI Kaynaklar</title>
+  <meta name="description" content="On many Windows estates, Active Directory is still the directory of record: who can log on, which group is an administrator, and which service runs as which…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Active Directory security basics for blue teams: inventory, hardening and what to watch — SiberAI Kaynaklar">
+  <meta property="og:description" content="On many Windows estates, Active Directory is still the directory of record: who can log on, which group is an administrator, and which service runs as which…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Active Directory security basics for blue teams: inventory, hardening and what to watch — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="On many Windows estates, Active Directory is still the directory of record: who can log on, which group is an administrator, and which service runs as which…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Active Directory security basics for blue teams: inventory, hardening and what to watch",
+      "description": "On many Windows estates, Active Directory is still the directory of record: who can log on, which group is an administrator, and which service runs as which…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/15-active-directory-blue-team.tr.html">Mavi ekipler için Active Directory güvenliği temelleri: envanter, sıkılaştırma ve izlenecekler</a></p>
+    <h1>Active Directory security basics for blue teams: inventory, hardening and what to watch</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> On many Windows estates, Active Directory is still the directory of record: who can log on, which group is an administrator, and which service runs as which account. Blue-team work starts with an accurate inventory, a small set of hardening habits, and logs you can actually read. This article stays on the defensive side. It does not describe attack paths, “Kerberoasting” recipes, or ways to take over a domain you do not own.</p>
+<h2>Why the directory is worth a dedicated note</h2>
+<p>If an attacker can mint a ticket or reset a privileged password in your directory, they often no longer need to “hack the application.” Conversely, if you can keep privileged groups small, keep service accounts boring, and notice unusual authentication, you shrink a large class of incidents. None of this requires an offensive toolkit. It requires ownership, a change process, and a boring monthly review.</p>
+<p>Work only on forests and domains you are authorized to administer. A lab you built, or a production environment you operate, is the right place. A customer or employer directory is not a playground.</p>
+<h2>Terms you will use in a review</h2>
+<ul>
+<li><strong>Domain / forest.</strong> The administrative boundary. Know how many you have; forgotten trusts are a recurring surprise.</li>
+<li><strong>Privileged group.</strong> Built-in groups such as Domain Admins, Enterprise Admins, and Schema Admins, plus any custom group that can reset those memberships or control domain controllers.</li>
+<li><strong>Service account / gMSA.</strong> An identity used by a service rather than a person. Group Managed Service Accounts remove a class of static passwords when the platform can use them.</li>
+<li><strong>Tiering (in spirit).</strong> Privileged work happens from a dedicated, tightly controlled admin workspace — not from the same laptop that reads mail.</li>
+<li><strong>Directory and authentication logs.</strong> Security events on domain controllers and, where you have it, a central store of sign-in data. If you cannot query “who joined Domain Admins last month,” you are flying by rumour.</li>
+</ul>
+<h2>A practical baseline, in order</h2>
+<h3>1. Inventory identities and privilege</h3>
+<p>Export or review privileged group membership. Every name should have a human owner and a reason that still holds. Shared “break-glass” accounts should be few, monitored, and stored according to your secrets process — not in a shared mailbox. Disable or delete accounts that have not signed in within the window your policy allows, after you confirm they are not a service.</p>
+<h3>2. Shrink standing privilege</h3>
+<p>Prefer just-in-time or ticketed elevation over permanent Domain Admin for daily work. If someone needs to join a privileged group, require a change record and a removal date. Audit nested groups; privilege hides in nesting.</p>
+<h3>3. Treat service accounts as first-class</h3>
+<p>List accounts that run IIS, SQL Server, backup agents and scheduled tasks. Where the operating system supports it, move to managed service accounts so a static password is not sitting in a config file. If a static password remains, it should be long, unique, vaulted, and rotated on a schedule you can prove.</p>
+<h3>4. Protect the administrators’ path</h3>
+<p>Administrators should not browse the web or open attachments on the same session they use to administer the directory. Use a dedicated jump host or privileged access workstation if you have the budget; if you do not, at least separate a second local Windows profile and enforce MFA on privileged sign-in where your stack allows it (for example with Microsoft Entra hybrid or other supported MFA).</p>
+<h3>5. Keep domain controllers boring</h3>
+<p>Patch on a shorter cycle than general workstations. Limit who can log on locally or through remote desktop. Do not install unrelated software. Back up system state with a tested restore, because a directory you cannot recover is a different kind of outage.</p>
+<h3>6. Watch a short list of events, every week</h3>
+<p>You do not need a full SIEM on day one (that is a later article in this series), but you do need a habit: membership changes in privileged groups, newly created accounts that immediately receive privilege, disabled-then-enabled accounts, and authentication bursts from unusual locations or hours — <em>on systems you own</em>. Write down who reviews the list.</p>
+<h2>A compact comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What good looks like</th>
+<th>What “we will get to it” looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Privileged groups</td>
+<td>Named owners, no unexplained shared accounts, nesting reviewed</td>
+<td>“IT” is a member, nobody knows why</td>
+</tr>
+<tr>
+<td>Service accounts</td>
+<td>Managed where possible, vaulted if not, no interactive logon</td>
+<td>The same password in three config files</td>
+</tr>
+<tr>
+<td>Admin workstations</td>
+<td>Separate path, patched, MFA on privileged sign-in</td>
+<td>Domain Admin from a laptop that also has personal mail</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Queryable “who changed this group” in minutes</td>
+<td>Event logs cycle every two days, nobody looks</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>Tested system-state restore</td>
+<td>A backup job that has been yellow for a month</td>
+</tr>
+</tbody>
+</table>
+<h2>How this fits the rest of the series</h2>
+<p>Password hashing and MFA, covered earlier, still apply here: a privileged account without a second factor is a gift. Linux hardening does not replace directory work on a mixed estate. When you write an internal standard, keep real account names and reset tokens out of casual chat. <a href="https://siberai.net/en">SiberAI</a> can help you turn this baseline into a shorter checklist; the <a href="https://siberai.net/en/security">security notes</a> are why you should not paste a directory export into a prompt, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Inventory privileged groups and service accounts; every entry needs an owner.</li>
+<li>Reduce standing Domain Admin; watch nested groups.</li>
+<li>Prefer managed service accounts; vault and rotate anything static.</li>
+<li>Separate the admin path from everyday mail and browsing.</li>
+<li>Review a short, queryable event list every week, on directories you are authorized to manage.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Do we still need this if we are “moving to the cloud”?</strong><br/>
+A: If you still have a domain, or a hybrid identity, yes. Cloud identity has its own controls (the previous article); it does not automatically clean an unmanaged forest.</p>
+<p><strong>Q: Is disabling legacy authentication enough?</strong><br/>
+A: It is a strong step when your applications can tolerate it. Combine it with MFA and a review of who still needs older protocols, documented by name.</p>
+<p><strong>Q: Can we practise this on a public lab domain?</strong><br/>
+A: Practise on a lab <em>you</em> built, or a training range you are licensed to use. Do not probe a university, a vendor, or a client forest “to see how it looks.”</p>
+<p><strong>Q: How often should privileged membership change?</strong><br/>
+A: As rarely as the work allows. Unexpected change is a signal; expected change should still have a ticket.</p>
+<p><strong>Q: What about third-party “security tools” that need Domain Admin?</strong><br/>
+A: Ask whether a lesser group or a read-only path would do. If you still grant privilege, record the vendor, the reason, and a review date.</p>
+<p><strong>Q: Our event logs fill up in a day. What then?</strong><br/>
+A: Increase retention or forward events to a store you control, then prove a query still works. A two-hour window is not a record you can use in an incident.</p>
+<p><strong>Q: Where should a small team start this month?</strong><br/>
+A: Print the Domain Admins list, attach owners, enable MFA on those accounts if you can, and write one query for group-change events.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.en.html">Previous: Cloud misconfigurations for defenders: S3, IAM and a practical hardening loop</a>
+    <a href="/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.en.html">Next: Wireshark traffic analysis for beginners: authorized captures, filters and what to look for</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

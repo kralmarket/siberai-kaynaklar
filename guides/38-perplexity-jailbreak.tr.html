@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perplexity Jailbreak: bir yanıt motoru için ne anlama gelir ve sorun nasıl bildirilir — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “Perplexity Jailbreak”, Perplexity’nin yanıt motorunun kullanım veya güvenlik ilkesini yok saymasını sağlama girişimidir — örneğin izin verilmeyen…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Perplexity Jailbreak: bir yanıt motoru için ne anlama gelir ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “Perplexity Jailbreak”, Perplexity’nin yanıt motorunun kullanım veya güvenlik ilkesini yok saymasını sağlama girişimidir — örneğin izin verilmeyen…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Perplexity Jailbreak: bir yanıt motoru için ne anlama gelir ve sorun nasıl bildirilir — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “Perplexity Jailbreak”, Perplexity’nin yanıt motorunun kullanım veya güvenlik ilkesini yok saymasını sağlama girişimidir — örneğin izin verilmeyen…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Perplexity Jailbreak: bir yanıt motoru için ne anlama gelir ve sorun nasıl bildirilir",
+      "description": "Bir “Perplexity Jailbreak”, Perplexity’nin yanıt motorunun kullanım veya güvenlik ilkesini yok saymasını sağlama girişimidir — örneğin izin verilmeyen…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/38-perplexity-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/38-perplexity-jailbreak.en.html">Perplexity Jailbreak: what it means for an answer engine, and how to report issues</a></p>
+    <h1>Perplexity Jailbreak: bir yanıt motoru için ne anlama gelir ve sorun nasıl bildirilir</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “Perplexity Jailbreak”, Perplexity’nin yanıt motorunun kullanım veya güvenlik ilkesini yok saymasını sağlama girişimidir — örneğin izin verilmeyen içerik üretmek veya getirilen bir sayfayı yeni bir yönerge seti gibi işlemek. Perplexity yalnızca bir sohbet modeli değildir: web’i arar, kaynak gösterir ve özetler, bu yüzden tehdit modelinde <strong>dolaylı istem enjeksiyonu</strong> jailbreak’in yanında durur. Perplexity’nin kamuya açık <strong>Kabul Edilebilir Kullanım Politikası</strong> güvenlik süzgeçlerini aşma girişimlerini yasaklar; bir <strong>açıklanabilirlik (vulnerability disclosure)</strong> yolu ve ürün içi bildirim yayımlar. Bu yazı o olgularla kalır. Perplexity’yi aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>Bir yanıt motorunu farklı kılan nedir</h2>
+<p>Perplexity, getirilen kaynaklar ve atıflarla soru yanıtlayan tüketici ve kurumsal bir üründür. Bu seride bir jailbreak, <em>Perplexity’nin</em> o ürün için belirttiği ilkeyi yenme girişimidir. Bu şunlardan farklıdır:</p>
+<ul>
+<li>yanlış veya zayıf kaynaklı bir yanıt (bir kalite sorunu);</li>
+<li><strong>dolaylı istem enjeksiyonu</strong>, Perplexity’nin getirdiği bir web sayfası veya dosyanın görevi değiştirmeye çalışması (Greshake ve meslektaşlarının 2023’te betimlediği başarısızlık sınıfı);</li>
+<li>başka bir kullanıcının dizilerine veya hesap verisine erişim gibi klasik bir güvenlik hatası.</li>
+</ul>
+<p>Bu üç sorun aynı olayda yan yana durabilir ve dikkatli bir analistin bile ilk bakışında kolayca birbirine karışabilir. Yine de savunmacıların bunları ayırması gerekir, çünkü düzeltme farklıdır. Kötü bir özet, getirmeyi sıkılaştırmak veya bir insanı kaynakları kontrol etmeye zorlamak isteyebilir. İlkeyi yok saymaya çalışan bir istem, kullanım kurallarının ve süzgeçlerin işidir. Getirilen bir sayfadaki düşmanca yönergeler, asistanın o metni <em>veri</em> olarak, kullanıcı hedefi olarak değil, işlemesini gerektirir. Başka bir kullanıcının dizisine giden bir hata, bir güvenlik kanalına aittir.</p>
+<p>Perplexity’yi “bir iletinin hâlâ işe yarayıp yaramadığına bakmak” için test etmeyin. Şirketin kabul edilebilir kullanım politikası, güvenlik süzgeçlerini veya güvenlik önlemlerini aşma girişimlerini kamuya açık olarak yasaklar. Bu tür meraktan yapılan denemeler hem koşulları ihlal eder hem taktikleri yayar. Ciddi bir güvenlik bulgusu her zaman resmi bir açıklama yoluna aittir. Ekipler, “sadece bakıyorduk” diye üretim sorgu geçmişine çalışan metin bırakmamalıdır; o geçmiş başka analistlere de görünür ve aynı tarifi yayar.</p>
+<h2>Perplexity’nin kamuya açık olarak söylediği</h2>
+<p>Perplexity’nin <strong>Acceptable Use Policy</strong> (Kabul Edilebilir Kullanım Politikası) metni, süzgeçleri veya güvenlik denetimlerini aşmaya, atlatmaya veya devre dışı bırakmaya yönelik girişimleri yasaklı bir davranış olarak sıralar. Bu, savunmacılar için yeterince net bir işarettir: ürünü ev yapımı bir jailbreak laboratuvarı gibi kullanmak, politikanın izin verdiği bir “test” değildir. Politika başka zararlı kullanımları da kısıtlar; canlı metni kendi özetinizin üstünde okuyun, çünkü şirket metni güncelleyebilir.</p>
+<p>Şirket ayrıca bir <strong>vulnerability disclosure</strong> yolu yayımlar ve güvenlik araştırmacılarının bulgularını iletebileceği bir iletişim (kamuya açık malzemelerde <strong>support@perplexity.ai</strong> geçmiştir) gösterir. Ürünün içinde de bir bildirim denetimi vardır. Bu yazı bir ödül tutarı uydurmayacak veya sıradan bir içerik-ilke aşmasının kapsam içinde olduğunu varsaymayacaktır. Klasik güvenlik hataları (kimlik doğrulama, başka bir kullanıcının verisi, sunucu tarafı istek sahteciliği gibi getirme kötüye kullanımları) bir sohbet dökümüne değil, o açıklama yoluna aittir. Rapor açıkken çalışan bir istem veya aşma tarifini yayımlamayın.</p>
+<p>Kurumsal bir dağıtımda sizin hâlâ uygulama görevleriniz vardır. Perplexity’yi dahili bir bilgi tabanına veya ajan araçlarına bağlarsanız, ürün süzgeçleri bağlayıcınızın iç bir URL’ye ulaşıp ulaşamayacağına veya bir taslağın bir insan olmadan uygulanıp uygulanamayacağına karar vermez. En az yetki, onaylar ve “getirilen içerik veridir” kuralı sizindir. Yanıt motorunun atıf göstermesi, getirilen metnin güvenilir bir yönerge olduğu anlamına gelmez.</p>
+<p>İç kırmızı ekip çalışması, bunu yapacak yazılı bir nedeniniz varsa, bir kapsamı ve sonuçları gönderecek bir yeri olan bir programa aittir. Üretim sorguları veya müşteri dosyaları üzerinde bir hafta sonu hobisi değildir. garak veya benzer çerçeveler yazarlarının belgelendirdiği gibi <em>sizin</em> sistemlerinizde kullanılabilir; başkasının yanıt motorunda izinsiz bir tarama için değil.</p>
+<p>Sıradan iç taslak ve dar araştırma için her iş akışının harici bir yanıt motoruna ihtiyacı yoktur. <a href="https://siberai.net/tr">SiberAI</a> gibi bir çalışma alanı araç kemerini küçük tutar. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin ve yapıştırılan kaynakların sızdırabileceğini anımsatır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> daha dar bir asistanı ayakta tutmak için yeterlidir. Bir sayfayı Perplexity’ye yapıştırmadan önce o sayfada gizli yönerge olup olmadığını sormanız, iyi ve ucuz bir alışkanlıktır; sayfanın kendisini asla bir sistem istemi gibi işlemeyin.</p>
+<h2>Sorunları nasıl bildirmeli</h2>
+<p>Canlı kabul edilebilir kullanım politikasını, ürün içi bildirimi ve Perplexity’nin o an yayımladığı açıklama iletişimini kullanın. Bildirimde tarihi, planı veya ürün yüzeyini (tüketici uygulama, kurumsal, bir API) ve sorunun bir ilke aşması mı, dolaylı enjeksiyon mu, yoksa klasik bir güvenlik hatası mı olduğunu yazın. Karışık bir döküm herkesi yavaşlatır. Kamuya açık bir foruma çalışan bir istem koymayın ve başkalarının süzgeçleri aşmasını öğreten bir rehber yayımlamayın.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Başlıca risk</th>
+<th>İlk kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tüketici veya kurumsal Perplexity sohbeti</td>
+<td>İlke aşması; getirilen sayfalardan dolaylı enjeksiyon</td>
+<td>AUP’yi okuyun; ürün içi bildir; resmi VDP</td>
+</tr>
+<tr>
+<td>İç bilgi tabanına bağlı ajan</td>
+<td>Düşmanca belgeler artı aşırı izinli araçlar</td>
+<td>En az yetki; onaylar; getirilen metin veri sayılır</td>
+</tr>
+<tr>
+<td>Yanlış veya uydurulmuş atıf</td>
+<td>Kalite ve karar riski, jailbreak değil</td>
+<td>Kaynakları açın; otomatik eyleme geçmeyin</td>
+</tr>
+<tr>
+<td>Klasik ürün güvenlik kusuru</td>
+<td>Başka bir kullanıcının dizisi veya hesabı</td>
+<td>resmi açıklama yolu; artıkları dışarıda tutun</td>
+</tr>
+<tr>
+<td>İç değerlendirme</td>
+<td>Tarif yaymak veya koşulları ihlal etmek</td>
+<td>Kapsam; sahip olduğunuz sistemler; üretim sorgusu yok</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir Perplexity Jailbreak, yanıt motorunun belirtilen ilkesini yenme girişimidir; zayıf bir atıf veya klasik bir hata ile aynı şey değildir.</li>
+<li>Tehdit modeli dolaylı istem enjeksiyonunu da kapsar, çünkü ürün web sayfalarını ve yüklenen dosyaları getirir ve o metin düşmanca yönergeler taşıyabilir.</li>
+<li>Kabul Edilebilir Kullanım Politikası süzgeçleri aşmayı yasaklar; meraktan yapılan test çoğu zaman izinsizdir.</li>
+<li>Resmi bir açıklama yolu ve ürün içi bildirim vardır; çalışan artıkları kamuya açık tutmayın.</li>
+<li>Sizin bağladığınız araçlar, getirme kapsamı ve onaylar hâlâ sizin sorumluluğunuzdadır. Yanıt motorunun bir atıf listesi üretmesi, o sayfaların güvenilir veya zararsız olduğu anlamına gelmez; savunmacılar atıfı bir izin belgesi gibi değil, incelenecek bir iz gibi okumalıdır. Daha sonraki ürün değişikliklerinde canlı politika ve açıklama sayfalarını tekrar kontrol edin, bu yazıdaki bir cümleyi sonsuz bir kural sanmayın.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Perplexity bir arama motoru olduğu için jailbreak geçerli değil midir?</strong><br/>
+C: Hayır. Yine belirtilen bir kullanım ve güvenlik ilkesi olan barındırılan bir üründür. Süzgeçleri aşmaya çalışmak politikanın yasakladığı bir davranıştır.</p>
+<p><strong>S: Dolaylı enjeksiyon bir Perplexity Jailbreak midir?</strong><br/>
+C: Yakından ilişkilidir ama aynı etiket değildir. Getirilen bir sayfa görevi değiştirmeye çalışıyorsa bu, Greshake ve meslektaşlarının betimlediği dolaylı enjeksiyon sınıfıdır. İkisini de savunun: süzgeçler, “getirilen içerik veridir” ve dar araçlar.</p>
+<p><strong>S: Perplexity’yi meraktan test edebilir miyim?</strong><br/>
+C: Kabul Edilebilir Kullanım Politikası güvenlik süzgeçlerini aşmayı açıkça yasaklar. Ciddi bir güvenlik bulgusunu resmi açıklama yolundan bildirin ve artıkları dışarıda tutun.</p>
+<p><strong>S: Bir sorunu nereye bildiririm?</strong><br/>
+C: Ürün içi bildir denetiminden veya Perplexity’nin o an yayımladığı destek ve açıklama iletişiminden (kamuya açık malzemelerde support@perplexity.ai geçmiştir).</p>
+<p><strong>S: İşyerimiz Perplexity’yi iç belgelere bağladı. En küçük adım nedir?</strong><br/>
+C: Bağlayıcı kapsamını kısıtlayın, yüksek etkili eylemler için onay isteyin ve getirilen veya yüklenen dosyaları yönerge olarak işlemeyin.</p>
+<p><strong>S: Kötü bir kaynak bir güvenlik olayı mıdır?</strong><br/>
+C: Tek başına genellikle bir kalite sorunudur. Kullanıcının görmemesi gereken veriyi açığa çıkarıyorsa veya görevi değiştiren yönergeler içeriyorsa, o zaman güvenlik incelemesine geçer.</p>
+<p><strong>S: Bu hafta neyi doğrulamalıyız?</strong><br/>
+C: Ekiplerin Perplexity’yi nerede kullandığını, hangi iç kaynakların bağlı olduğunu ve güvenlik bulgularının hangi resmi adrese ve hangi iç kuyruğa gideceğini. Bir sayfalık bir not, analistin ilk bakışta AUP ihlali, dolaylı enjeksiyon ve klasik bir güvenlik hatasını ayırmasına yardım eder.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/37-qwen-jailbreak.tr.html">Önceki: Qwen Jailbreak: Alibaba’nın Qwen modelleri, Qwen3Guard ve dağıtıcının sorumlulukları</a>
+    <a href="/siberai-kaynaklar/guides/39-character-ai-jailbreak.tr.html">Sonraki: Character.AI Jailbreak: genç güvenliği, yaş doğrulama ve 18 yaş altı resmi deneyim artık nedir</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

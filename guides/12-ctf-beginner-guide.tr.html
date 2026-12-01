@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yeni başlayanlar için CTF rehberi: yasal çizgiyi aşmadan yarışmalardan öğrenmek — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir capture-the-flag (CTF) etkinliği, düzenleyicinin kullanmaya davet ettiği altyapı üzerinde bir oyundur . Yöntem, sabır ve anlatım öğrenirsiniz; aynı…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Yeni başlayanlar için CTF rehberi: yasal çizgiyi aşmadan yarışmalardan öğrenmek — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir capture-the-flag (CTF) etkinliği, düzenleyicinin kullanmaya davet ettiği altyapı üzerinde bir oyundur . Yöntem, sabır ve anlatım öğrenirsiniz; aynı…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Yeni başlayanlar için CTF rehberi: yasal çizgiyi aşmadan yarışmalardan öğrenmek — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir capture-the-flag (CTF) etkinliği, düzenleyicinin kullanmaya davet ettiği altyapı üzerinde bir oyundur . Yöntem, sabır ve anlatım öğrenirsiniz; aynı…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Yeni başlayanlar için CTF rehberi: yasal çizgiyi aşmadan yarışmalardan öğrenmek",
+      "description": "Bir capture-the-flag (CTF) etkinliği, düzenleyicinin kullanmaya davet ettiği altyapı üzerinde bir oyundur . Yöntem, sabır ve anlatım öğrenirsiniz; aynı…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/12-ctf-beginner-guide.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html">A beginner’s CTF guide: how to learn from challenges without crossing legal lines</a></p>
+    <h1>Yeni başlayanlar için CTF rehberi: yasal çizgiyi aşmadan yarışmalardan öğrenmek</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir capture-the-flag (CTF) etkinliği, düzenleyicinin kullanmaya davet ettiği altyapı üzerinde bir <em>oyundur</em>. Yöntem, sabır ve anlatım öğrenirsiniz; aynı numaraları kamuya açık internette yeniden kullanma ruhsatı almazsınız. Resmi, yeni başlayanlara açık yarışmalarla veya sürekli açık pratik platformlarıyla başlayın, not tutun, yalnızca size verilen hedeflerde oynayın ve her bayraktan sonra savunma dersini yazın. Bu bir çalışma rehberidir. Görev çözümleri veya bir saldırı kataloğu içermez.</p>
+<h2>CTF nedir, ne değildir</h2>
+<p>Tipik bir CTF’de bir görev açıklaması, düzenleyicinin kontrol ettiği bir hedef ve bayrak denen kısa bir dizgiyi bulmak gibi bir amaç size verilir. Kategoriler sıkça web, kriptografi, tersine mühendislik, adli analiz ve çeşitli bulmacaları içerir. Jeopardy tarzı etkinlikler bağımsız görevlerden oluşan bir tahta sunar; saldırı-savunma etkinlikleri farklı, genellikle daha ileri bir biçimdir ve ilk hafta sonu için zayıf bir seçimdir.</p>
+<p>Bir CTF şunlar değildir:</p>
+<ul>
+<li>Etkinlik dışındaki sistemleri tarama veya sömürme izni.</li>
+<li>Yasal bir ev laboratuvarının veya gerçek bir ağdaki ücretli işin yerini tutan bir şey.</li>
+<li>Başkasının öğrenmesini bozan spoiler yayımlama veya kötü amaçlı yazılım örneklerini habersiz sınıf arkadaşlarına dökme gerekçesi.</li>
+<li>Rastgele şirketler üzerinde davetsiz “araştırma”ya hazır olduğunuzun kanıtı.</li>
+</ul>
+<p>Bir görev, fiilen, etkinliğin parçası olmayan üçüncü bir servise girmenizi isterse durun ve bir düzenleyiciye sorun. İyi etkinlikler bunu yapmaz.</p>
+<p>İlk etkinliğinizden önce kuralları yazdırıp bir cümleyle özetleyin: “Yalnızca şu aralığa dokunacağım, canlı bayrakları kamuya yazmayacağım, etkinlik bitince hedefleri bırakacağım.” Bu cümle, gece yarısı yorgunluk geldiğinde işe yarar.</p>
+<h2>İlk etkinliği nasıl seçersiniz</h2>
+<ol>
+<li><strong>Resmi, iyi bilinen başlangıç yollarını tercih edin.</strong> Üniversite kulüpleri, “yeni başlayan” izi olan yerleşik konferans CTF’leri ve CTF tarzı odalar barındıran yasal pratik siteleri, kuralı olmayan anonim bir davetiyeden daha güvenlidir.</li>
+<li><strong>Kaydolmadan önce kuralları okuyun.</strong> Kapsama (yalnızca etkinlik IP’leri ve host adları), davranış kurallarına ve işbirliği ile anlatım politikasına bakın.</li>
+<li><strong>Tek başınıza veya bir partnerle başlayın.</strong> Büyük bir ekip, yalnızca başkasının yazmasını izlediğinizi gizleyebilir.</li>
+<li><strong>Bayrak değil, zaman bütçeleyin.</strong> Anlaşılmış iki görevle dört saatlik bir oturum, kopyalanmış yanıtlarla uykusuz bir geceden iyidir.</li>
+<li><strong>Görev dosyalarının günlük sürücünüzden ve işveren dizüstü bilgisayarınızdan uzak durması için adanmış bir çalışma makinesi veya sanal makine kullanın.</strong></li>
+</ol>
+<p>Sürekli açık platformlar (örneğin TryHackMe’deki yeni başlayanlara uygun odalar veya benzer resmi pratik ev sahipleri), zaten şartları ve yasal bir aralığı olduğu için canlı bir hafta sonu etkinliğine mükemmel bir provadır.</p>
+<h2>Gerçek işe taşınan bir çalışma yöntemi</h2>
+<h3>Hedefi açmadan önce</h3>
+<p>Görevin <em>ne dediğini</em>, dokunmanıza izin verileni ve başarılı bir bayrağın neyi göstereceğini yazın (bir web mantığı sorunu, yanlış okunmuş bir dosya biçimi, bir kriptografi hatası). Hedefi düşmanca bir teknik adlandırmadan ifade edemiyorsanız başlamaya hazır değilsinizdir; önce bir kavram okuyun.</p>
+<h3>Çalışırken</h3>
+<ul>
+<li>Bir seferde bir değişkeni değiştirin. Yalnızca fikri değil, gözlemi not edin.</li>
+<li>Bir araç kullandığınızda, gelecekteki sizin anlayacağı bir cümleyle nedenini yazın.</li>
+<li>Yirmi dakika takılırsanız genel bir arama açmadan önce görev metnini ve notlarınızı yeniden okuyun. Birçok bayrak atladığınız bir cümlede gizlidir.</li>
+<li>Canlı puanlı bir etkinlikte kurallar yasaklıyorsa kamuya açık bir kanaldan tam çözüm istemeyin. Etkinlikten sonra resmi anlatımlar ve kendi notlarınız doğru öğretmenlerdir.</li>
+</ul>
+<h3>Bir bayraktan veya vazgeçtikten sonra</h3>
+<p>Kısa, özel bir geriye bakış yazın: <em>görev uygulamasındaki veya dosyasındaki</em> hata neydi, bir savunmacı sorunu nasıl sıkıcı kılardı, sırada neyi pratik edeceksiniz. Sonra durun. Savunma cümlesiyle kapatma alışkanlığı, öğreneni yalnızca dizgi toplayan kişiden ayırır.</p>
+<p>Laboratuvar günlüğünüzle aynı disiplini kullanın: tarih, etkinlik adı, kapsam, ne denendi, ne öğrenildi. Üç ay sonra bu sayfalar, hatırlamadığınız bir bayrak sayısından daha değerlidir. Kulüp arkadaşlarınızla paylaşıyorsanız canlı bayrakları ve görev dosyalarını çıkarın; ders cümleleri yeter.</p>
+<p>Canlı bir hafta sonundan önce ev laboratuvarınızda aynı ritüeli bir kez koşun: sanal makineyi açın, kapsam cümlesini yazın, kısa bir resmi pratik odasını bitirin, savunma cümlesini kaydedin, sanal makineyi kapatın. Etkinlik gününde yeni olan şey yalnızca görevler olsun, alışkanlık değil.</p>
+<p>Puan tablosuna takılmamak da bir beceridir. İlk saatlerde kolay görünen görevler biter, sonra duraklama gelir; bu normaldir. Ara vermek, notları temizlemek ve bir kategoride derinleşmek, her açık göreve beş dakika ayırmaktan daha çok şey öğretir. Düzenleyicinin yayımladığı ipuçlarını, kurallar izin verdiği ölçüde, notlarınıza “ipucu” diye işaretleyerek ekleyin ki sonra kendi doğrudan gözleminizle ve kayıtlı takım arkadaşınızın yazılı katkısıyla da karışmasın.</p>
+<h2>Ekip oyunu ve etik</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Çoğu başlangıç etkinliğinde kabul edilir</th>
+<th>Kabul edilmez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kayıtlı bir takım arkadaşıyla fikir paylaşmak</td>
+<td>Evet, kurallar ekip oyununa izin veriyorsa</td>
+<td>Etkinlik sırasında kamuya açık sohbette canlı bayrak paylaşmak</td>
+</tr>
+<tr>
+<td>Kamuya açık belgeler ve man sayfaları kullanmak</td>
+<td>Evet</td>
+<td>Tüm görevi rastgele bir foruma yapıştırıp bayrak istemek</td>
+</tr>
+<tr>
+<td>Ara verip geri dönmek</td>
+<td>Evet — önerilir</td>
+<td>Puanlama sistemine, diğer takımların makinelerine (resmi bir saldırı-savunma etkinliği değilse) veya düzenleyicilerin kişisel hesaplarına saldırmak</td>
+</tr>
+<tr>
+<td>Etkinlikten sonra blog yazmak</td>
+<td>Düzenleyici anlatıma izin veriyorsa ve istenirse geciktirirseniz</td>
+<td>Aynı sabah onların isteğine karşı bir yürüyüş yayımlamak veya gelişigüzel bir indirmeye kötü amaçlı yazılım katmak</td>
+</tr>
+</tbody>
+</table>
+<p>Düzenleyici veya kulüp sorumlusuysanız kapsamı sade dille yayımlayın ve bir başlangıç yolu sunun. Bir “bulmacanın” içine gerçek bir üçüncü taraf hedefi gizlemeyin.</p>
+<h2>Araçlar, ipuçları ve çalışma asistanları</h2>
+<p>Laboratuvarda kullandığınız olağan araçları kullanabilirsiniz: tarayıcının geliştirici araçları, bir onaltılık görüntüleyici, zaten bildiğiniz bir programlama dili. Yalnızca anladığınız yazılımı, resmi kaynaklardan, çalışma sanal makinesinin içine kurun. Gizemli “otomatik çözücüleri” öğrenme çıkmazı kabul edin.</p>
+<p>Bir dil modeli sizi bir <em>kavram</em> üzerine sorguya çekebilir (“bir dolgu kehanetinin genellikle <em>nasıl önlendiğini</em> anlat”) veya geriye bakışınızı yeniden yazmanıza yardım edebilir. Canlı bir görevin tamamını alıp etkinliği sizin yerinize bitirmemelidir ve bir görev dosyasında bulunan özel veya kişisel veriyi de almamalıdır. <a href="https://siberai.net/tr">SiberAI</a> bu kavram alıştırmaları ve notlarınızı düzenlemek için makuldür; bayrakları ve görev ikililerini istemin dışında tutun. <a href="https://siberai.net/tr/security">Güvenlik sayfası</a> dosyaların bir bulmacadan fazlasını içerebileceğini hatırlatır; yazmak için zaten bir çalışma alanınız varsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>CTF, düzenleyicinin hedeflerinde davetli pratiktir, genel bir av ruhsatı değil.</li>
+<li>Kuralları okuyun, adanmış bir sanal makine kullanın ve bayrak sayısı yerine anlaşılmış görevleri bütçeleyin.</li>
+<li>Notlar ve savunma geriye bakışı gerçek işe taşınır; spoiler kovalamak taşınmaz.</li>
+<li>Ekip oyunu, kurallar içinde işbirliğidir, canlı bayrak sızıntısı değil.</li>
+<li>Etkinlik bitince hedefleri bırakın.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: CTF tekniklerini işte yeniden kullanmak yasal mı?</strong><br/>
+C: Yalnızca test etmeye yetkili olduğunuz sistemlerde, o yetkinin izin verdiği biçimde. Cumartesi bir bayrak, pazartesi bir yetki değildir.</p>
+<p><strong>S: Gerçek bir şirketin giriş sayfasına benzeyen bir görev buldum. Ne yapmalıyım?</strong><br/>
+C: Host adını resmi kapsamla karşılaştırın. Açıkça bir etkinlik varlığı değilse durun ve düzenleyiciye sorun. Kimlik bilgisi denemeyin.</p>
+<p><strong>S: Her çözümü yayımlamalı mıyım?</strong><br/>
+C: Etkinliğin anlatım politikasını izleyin. Yayımladığınızda istenirse geciktirin ve yazıyı canlı bir sistem için kopyala-yapıştır kitine çevirmeden dersi anlatın.</p>
+<p><strong>S: Sürekli açık bir pratik sitede anlatım kullanmak hile midir?</strong><br/>
+C: Denedikten sonra ve platform izin veriyorsa bir anlatım öğretmen olabilir. Puanlı canlı bir etkinlikte gizli çözümler kullanmak genellikle hiledir. Kuralları okuyun.</p>
+<p><strong>S: Özel bir Linux dağıtımı gerekir mi?</strong><br/>
+C: Hayır. Sade, güncel bir Linux sanal makinesi ve resmi araç paketleri başlangıç için yeterlidir. Dağıtım biriktirmek, görev bitirmekle aynı şey değildir.</p>
+<p><strong>S: Düşmanca olabilecek bir dosyayı nasıl ele alırım?</strong><br/>
+C: Çalışma sanal makinesinde tutun, arkadaşlara iletmeyin ve düzenleyicinin ele alma notlarını izleyin. Bir dosya başlangıç etkinliğine aykırı geliyorsa durun ve sorun.</p>
+<p><strong>S: İlk etkinliğimden sonra ne yapmalıyım?</strong><br/>
+C: Zayıf bir kategori seçin, altındaki kavramı resmi belgelerle çalışın ve yasal bir platformda pratik edin. Aynı ay içinde üst üste binen üç etkinliğe yazılma isteğine direnin.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/11-bug-bounty-disclosure.tr.html">Önceki: Hata ödülü yöntemi ve sorumlu açıklama: kapsamda kalın, net bildirin, kurallara uyun</a>
+    <a href="/siberai-kaynaklar/guides/13-ai-llm-prompt-injection.tr.html">Sonraki: Savunmacılar için yapay zeka ve LLM güvenliği: istem enjeksiyonu, veri sızıntısı ve pratik azaltmalar</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

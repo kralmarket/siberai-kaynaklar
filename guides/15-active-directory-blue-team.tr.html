@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mavi ekipler için Active Directory güvenliği temelleri: envanter, sıkılaştırma ve izlenecekler — SiberAI Kaynaklar</title>
+  <meta name="description" content="Birçok Windows ortamında Active Directory hâlâ resmi dizindir: kim oturum açabilir, hangi grup yöneticidir, hangi hizmet hangi hesap olarak çalışır. Mavi…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mavi ekipler için Active Directory güvenliği temelleri: envanter, sıkılaştırma ve izlenecekler — SiberAI Kaynaklar">
+  <meta property="og:description" content="Birçok Windows ortamında Active Directory hâlâ resmi dizindir: kim oturum açabilir, hangi grup yöneticidir, hangi hizmet hangi hesap olarak çalışır. Mavi…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mavi ekipler için Active Directory güvenliği temelleri: envanter, sıkılaştırma ve izlenecekler — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Birçok Windows ortamında Active Directory hâlâ resmi dizindir: kim oturum açabilir, hangi grup yöneticidir, hangi hizmet hangi hesap olarak çalışır. Mavi…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Mavi ekipler için Active Directory güvenliği temelleri: envanter, sıkılaştırma ve izlenecekler",
+      "description": "Birçok Windows ortamında Active Directory hâlâ resmi dizindir: kim oturum açabilir, hangi grup yöneticidir, hangi hizmet hangi hesap olarak çalışır. Mavi…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/15-active-directory-blue-team.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/15-active-directory-blue-team.en.html">Active Directory security basics for blue teams: inventory, hardening and what to watch</a></p>
+    <h1>Mavi ekipler için Active Directory güvenliği temelleri: envanter, sıkılaştırma ve izlenecekler</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Birçok Windows ortamında Active Directory hâlâ resmi dizindir: kim oturum açabilir, hangi grup yöneticidir, hangi hizmet hangi hesap olarak çalışır. Mavi ekip işi doğru bir envanterle, küçük bir sıkılaştırma alışkanlık kümesiyle ve gerçekten okuyabileceğiniz günlüklerle başlar. Bu yazı savunma tarafında kalır. Saldırı yollarını, “Kerberoasting” tariflerini veya sahip olmadığınız bir etki alanını ele geçirmenin yollarını anlatmaz.</p>
+<p>Dizin sıkıcı görünebilir; ta ki bir grup üyeliği sessizce değişene ve kimsenin bunu günlerce fark etmemesine kadar. Bu yazının amacı o sessizliği kısaltmaktır. Araç markasından önce sahiplik, değişiklik süreci ve her ay tekrarlanan kısa bir inceleme gelir. Çalışmayı yalnızca yönetmeye yetkili olduğunuz ormanlarda ve etki alanlarında yapın. Kurduğunuz bir laboratuvar veya işlettiğiniz bir üretim ortamı doğru yerdir. Bir müşteri veya işveren dizini oyun alanı değildir.</p>
+<p>Unutulmuş bir güven ilişkisi, eski bir servis hesabı ve “bir kez lazım oldu” diye eklenmiş bir Domain Admins üyesi, çoğu ortamda gösterişli bir saldırı tekniğinden daha sık sorun çıkarır. Bunları bulmak için saldırgan olmanız gerekmez; listeyi açmanız ve her satır için bir isim yazmanız yeterlidir. Bu alışkanlık, sonraki araç satın almalarından önce gelmelidir çünkü araç, envanteri olmayan bir ekibe sihirli bir görünürlük vermez. Önce kâğıt, sonra ürün. Aylık incelemenin çıktısı da kısa olmalıdır: değişen üyelikler, kapatılan hesaplar, hâlâ gerekçesiz duran servis hesapları ve bir sonraki ayın tek iyileştirme maddesi. Uzun bir rapor yazılmazsa rapor hiç yazılmaz. Bir sayfalık, tarihli, imzalı bir not çoğu denetçi için kahramanca ama bir kez üretilmiş bir slayt destesinden daha değerlidir ve ekibin bir sonraki turda nereden devam edeceğini gösterir.</p>
+<h2>Dizinin ayrı bir notu hak etmesinin nedeni</h2>
+<p>Bir saldırgan dizinizde bir bilet üretebilir veya ayrıcalıklı bir parolayı sıfırlayabilirse, çoğu zaman “uygulamayı kırmaya” artık ihtiyacı kalmaz. Tersine, ayrıcalıklı grupları küçük tutabilir, servis hesaplarını sıkıcı tutabilir ve olağandışı kimlik doğrulamayı fark edebilirseniz, büyük bir olay sınıfını küçültürsünüz. Bunun hiçbiri bir saldırı araç seti gerektirmez. Sahiplik, bir değişiklik süreci ve sıkıcı bir aylık inceleme gerektirir.</p>
+<h2>İncelemede kullanacağınız terimler</h2>
+<ul>
+<li><strong>Etki alanı / orman.</strong> Yönetim sınırı. Kaç tane olduğunuzu bilin; unutulmuş güvenler yinelenen bir sürprizdir.</li>
+<li><strong>Ayrıcalıklı grup.</strong> Domain Admins, Enterprise Admins ve Schema Admins gibi yerleşik gruplar, artı bu üyelikleri sıfırlayabilen veya etki alanı denetleyicilerini denetleyebilen özel gruplar.</li>
+<li><strong>Servis hesabı / gMSA.</strong> Bir kişiden çok bir hizmetin kullandığı kimlik. Grup Yönetimli Servis Hesapları, platform kullanabildiğinde durağan parola sınıfını kaldırır.</li>
+<li><strong>Katmanlama (ruh olarak).</strong> Ayrıcalıklı iş, postayı okuyan aynı dizüstü bilgisayardan değil, ayrılmış, sıkı denetimli bir yönetici çalışma alanından yapılır.</li>
+<li><strong>Dizin ve kimlik doğrulama günlükleri.</strong> Etki alanı denetleyicilerindeki güvenlik olayları ve varsa oturum açma verisinin merkezi deposu. “Geçen ay Domain Admins’e kim katıldı?” diye soramıyorsanız, söylentiyle uçuyorsunuz demektir.</li>
+</ul>
+<h2>Sırayla pratik bir taban çizgisi</h2>
+<h3>1. Kimlikleri ve ayrıcalığı envantere alın</h3>
+<p>Ayrıcalıklı grup üyeliğini dışa aktarın veya inceleyin. Her adın bir insan sahibi ve hâlâ geçerli bir gerekçesi olmalıdır. Paylaşılan “kırılan cam” hesapları az, izlenen ve sır sürecinize göre saklanan hesaplar olmalıdır — paylaşılan bir postada değil. Politikanızın izin verdiği pencerede oturum açmamış hesapları, servis olmadıklarını doğruladıktan sonra devre dışı bırakın veya silin.</p>
+<h3>2. Sürekli duran ayrıcalığı küçültün</h3>
+<p>Günlük iş için kalıcı Domain Admin yerine zamanında veya kayıtla yükseltmeyi tercih edin. Birinin ayrıcalıklı bir gruba katılması gerekiyorsa bir değişiklik kaydı ve bir çıkarma tarihi isteyin. İç içe grupları denetleyin; ayrıcalık iç içelikte gizlenir.</p>
+<h3>3. Servis hesaplarını birinci sınıf kabul edin</h3>
+<p>IIS, SQL Server, yedek aracıları ve zamanlanmış görevleri çalıştıran hesapları listeleyin. İşletim sistemi destekliyorsa yönetimli servis hesaplarına geçin ki durağan bir parola bir yapılandırma dosyasında oturmasın. Durağan bir parola kalırsa uzun, benzersiz, kasada ve kanıtlayabileceğiniz bir takvimde döndürülmüş olmalıdır.</p>
+<h3>4. Yöneticilerin yolunu koruyun</h3>
+<p>Yöneticiler, dizini yöneticikleri oturumda web gezinmemeli veya ek açmamalıdır. Bütçeniz varsa ayrılmış bir atlama sunucusu veya ayrıcalıklı erişim iş istasyonu kullanın; yoksa en azından ikinci bir yerel Windows profili ayırın ve yığınınızın izin verdiği yerde ayrıcalıklı oturum açmada MFA zorunlu kılın (örneğin Microsoft Entra karma veya başka desteklenen MFA ile).</p>
+<h3>5. Etki alanı denetleyicilerini sıkıcı tutun</h3>
+<p>Genel iş istasyonlarından daha kısa bir döngüde yamalayın. Yerel veya uzak masaüstü ile kimlerin oturum açabileceğini sınırlayın. İlgisiz yazılım kurmayın. Dizini kurtaramamak başka tür bir kesintidir; sistem durumunu sınanmış bir geri yükleme ile yedekleyin.</p>
+<h3>6. Kısa bir olay listesini her hafta izleyin</h3>
+<p>İlk günden tam bir SIEM gerekmez (bu seride sonraki bir yazıdır) ama bir alışkanlık gerekir: ayrıcalıklı gruplarda üyelik değişiklikleri, hemen ayrıcalık alan yeni hesaplar, kapatılıp açılan hesaplar ve — <em>sahipliğinizdeki sistemlerde</em> — olağandışı yerlerden veya saatlerden kimlik doğrulama patlamaları. Listeyi kimin incelediğini yazın.</p>
+<h2>Kısa bir karşılaştırma</h2>
+<table>
+<thead>
+<tr>
+<th>Kontrol</th>
+<th>İyinin görünümü</th>
+<th>“Bir ara bakarız”ın görünümü</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ayrıcalıklı gruplar</td>
+<td>Adlı sahipler, açıklanmayan paylaşılan hesap yok, iç içelik gözden geçirilmiş</td>
+<td>“IT” üye, kimse nedenini bilmiyor</td>
+</tr>
+<tr>
+<td>Servis hesapları</td>
+<td>Mümkünse yönetimli, değilse kasada, etkileşimli oturum yok</td>
+<td>Aynı parola üç yapılandırma dosyasında</td>
+</tr>
+<tr>
+<td>Yönetici iş istasyonları</td>
+<td>Ayrı yol, yamalı, ayrıcalıklı oturumda MFA</td>
+<td>Kişisel postası da olan bir dizüstünden Domain Admin</td>
+</tr>
+<tr>
+<td>Günlükleme</td>
+<td>Dakikalar içinde sorgulanabilir “bu grubu kim değiştirdi”</td>
+<td>Olay günlükleri iki günde dönüyor, kimse bakmıyor</td>
+</tr>
+<tr>
+<td>Yedekler</td>
+<td>Sınanmış sistem durumu geri yüklemesi</td>
+<td>Bir aydır sarı duran bir yedek işi</td>
+</tr>
+</tbody>
+</table>
+<h2>Bunun serinin geri kalanıyla ilişkisi</h2>
+<p>Daha önce işlenen parola özetleme ve MFA burada da geçerlidir: ikinci etkeni olmayan ayrıcalıklı bir hesap bir armağandır. Linux sıkılaştırması, karma bir ortamda dizin işinin yerini tutmaz. İç bir standart yazarken gerçek hesap adlarını ve sıfırlama jetonlarını gelişigüzel sohbetin dışında tutun. <a href="https://siberai.net/tr">SiberAI</a> bu taban çizgisini daha kısa bir kontrol listesine çevirmenize yardım edebilir; <a href="https://siberai.net/tr/security">güvenlik notları</a> bir dizin dışa aktarımını bir isteme yapıştırmamanızın nedenidir ve yalnızca bir yazma alanı gerekiyorsa <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Öne çıkanlar</h2>
+<ul>
+<li>Ayrıcalıklı grupları ve servis hesaplarını envantere alın; her kaydın bir sahibi olmalıdır.</li>
+<li>Sürekli duran Domain Admin’i azaltın; iç içe grupları izleyin.</li>
+<li>Yönetimli servis hesaplarını tercih edin; durağan olan her şeyi kasaya koyun ve döndürün.</li>
+<li>Yönetici yolunu günlük posta ve gezintiden ayırın.</li>
+<li>Yönetmeye yetkili olduğunuz dizinlerde her hafta kısa, sorgulanabilir bir olay listesini inceleyin.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: “Buluta geçiyoruz” diyorsak buna hâlâ ihtiyacımız var mı?</strong><br/>
+C: Hâlâ bir etki alanınız veya karma bir kimliğiniz varsa evet. Bulut kimliğinin kendi kontrolleri vardır (önceki yazı); yönetilmeyen bir ormanı kendiliğinden temizlemez.</p>
+<p><strong>S: Eski kimlik doğrulamayı kapatmak yeter mi?</strong><br/>
+C: Uygulamalarınız buna dayanabiliyorsa güçlü bir adımdır. Adıyla belgelenmiş, hâlâ eski protokoller gerekenlerin bir incelemesi ve MFA ile birleştirin.</p>
+<p><strong>S: Bunu kamuya açık bir laboratuvar etki alanında pratik edebilir miyiz?</strong><br/>
+C: <em>Sizin</em> kurduğunuz bir laboratuvarda veya lisanslı olduğunuz bir eğitim alanında pratik edin. Bir üniversiteyi, bir satıcıyı veya bir müşteri ormanını “nasıl duruyor diye” yoklamayın.</p>
+<p><strong>S: Ayrıcalıklı üyelik ne sıklıkla değişmelidir?</strong><br/>
+C: İşin izin verdiği kadar seyrek. Beklenmeyen değişim bir işarettir; beklenen değişimin yine de bir kaydı olmalıdır.</p>
+<p><strong>S: Domain Admin isteyen üçüncü taraf “güvenlik araçları” ne olacak?</strong><br/>
+C: Daha düşük bir grubun veya salt okunur bir yolun yetip yetmeyeceğini sorun. Yine ayrıcalık verirseniz satıcıyı, gerekçeyi ve bir gözden geçirme tarihini kaydedin.</p>
+<p><strong>S: Olay günlüklerimiz bir günde doluyor. O zaman ne yapmalıyız?</strong><br/>
+C: Saklamayı artırın veya olayları kontrolünüzdeki bir depoya iletin, sonra bir sorgunun hâlâ çalıştığını kanıtlayın. İki saatlik bir pencere, bir olayda kullanabileceğiniz bir kayıt değildir.</p>
+<p><strong>S: Küçük bir ekip bu ay nereden başlamalı?</strong><br/>
+C: Domain Admins listesini yazdırın, sahipleri bağlayın, yapabiliyorsanız bu hesaplarda MFA’yı açın ve grup değişikliği olayları için bir sorgu yazın.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/14-cloud-misconfig-s3-iam.tr.html">Önceki: Savunmacılar için bulut yanlış yapılandırmaları: S3, IAM ve pratik bir sıkılaştırma döngüsü</a>
+    <a href="/siberai-kaynaklar/guides/16-wireshark-traffic-analysis.tr.html">Sonraki: Yeni başlayanlar için Wireshark trafik çözümlemesi: yetkili yakalamalar, süzgeçler ve nelere bakılacağı</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

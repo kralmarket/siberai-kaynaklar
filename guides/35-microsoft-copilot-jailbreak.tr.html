@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft Copilot Jailbreak: Microsoft 365’te ne anlama gelir ve savunmacılar girişimleri nasıl saptayabilir — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir kurumda “Microsoft Copilot Jailbreak” çoğu zaman kamuya açık bir sohbetteki meme bir istem değildir. Microsoft 365 Copilot’un, Copilot Studio…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Microsoft Copilot Jailbreak: Microsoft 365’te ne anlama gelir ve savunmacılar girişimleri nasıl saptayabilir — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir kurumda “Microsoft Copilot Jailbreak” çoğu zaman kamuya açık bir sohbetteki meme bir istem değildir. Microsoft 365 Copilot’un, Copilot Studio…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Microsoft Copilot Jailbreak: Microsoft 365’te ne anlama gelir ve savunmacılar girişimleri nasıl saptayabilir — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir kurumda “Microsoft Copilot Jailbreak” çoğu zaman kamuya açık bir sohbetteki meme bir istem değildir. Microsoft 365 Copilot’un, Copilot Studio…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Microsoft Copilot Jailbreak: Microsoft 365’te ne anlama gelir ve savunmacılar girişimleri nasıl saptayabilir",
+      "description": "Bir kurumda “Microsoft Copilot Jailbreak” çoğu zaman kamuya açık bir sohbetteki meme bir istem değildir. Microsoft 365 Copilot’un, Copilot Studio…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.en.html">Microsoft Copilot Jailbreak: what it means in Microsoft 365 and how defenders can detect attempts</a></p>
+    <h1>Microsoft Copilot Jailbreak: Microsoft 365’te ne anlama gelir ve savunmacılar girişimleri nasıl saptayabilir</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir kurumda “Microsoft Copilot Jailbreak” çoğu zaman kamuya açık bir sohbetteki meme bir istem değildir. Microsoft 365 Copilot’un, Copilot Studio ajanlarının veya ilgili Copilot yüzeylerinin ilkeyi yok saymasını, kullanıcının görmemesi gereken veriyi sızdırmasını veya bir dosyada gizlenmiş düşmanca yönergeleri izlemesini sağlama girişimidir. Microsoft, denetim telemetrisinde <strong>JailbreakDetected</strong> sinyali yükseltebilen sınıflandırıcılar ve Microsoft Defender ile Purview’daki inceleme yolları dahil, <strong>derinlemesine istem savunmasını</strong> belgeler. Bu yazı işyerinde zaten Copilot işleten savunmacılar içindir. Copilot’u aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>Kiracıda bir Copilot jailbreak nedir</h2>
+<p>“Copilot” bir ürün ailesidir: Word, Excel, Teams ve sohbet istemcisindeki Microsoft 365 Copilot; Copilot Studio ajanları; ve diğer Copilot markalı yüzeyler. Burada bir jailbreak, <em>ürünün</em> güvenlik veya kurumsal ilkesini yenme girişimidir — örneğin bir redde karşı çıkmak veya asistanın uyması gereken bir kuralı yok saymasını sağlamak.</p>
+<p>Bu, kiracıdaki klasik bir güvenlik kusurundan (başka bir kullanıcının dosyalarına erişim veya hatalı kimlik doğrulama) farklıdır, ama ikisi bir ajan iş akışında bir araya gelebilir. Ayrıca bir çalışanın asistanın yanıldığı bir rapor yazdırması da değildir. Savunmacılar için pratik soru şudur: birisi Copilot’u kısıtlamaların etrafından dolanmaya veya daha geniş kapsamlı bir eylem yürütmeye <em>çalıştı mı</em> ve bunu günlüklerinizde görebilir misiniz?</p>
+<p>İşyerinde bir jailbreak girişimi çoğu zaman kamuya açık bir sohbet dökümüne benzemez. Daha sık olarak bir paylaşılmış belgede, e-postada veya ekinde, yardımcının o içeriği okuduğu veya özetlediği anda düşmanca yönergelerin gizlendiği bir <em>dolaylı</em> istem enjeksiyonu gibi durur. Microsoft’un kendi kamuya açık araştırması, özellikle çok turlu, kademeli <em>Crescendo</em> tarzı yolları, barındırılan yardımcıların karşılaşabileceği bir teknik aile olarak betimlemiştir. Bu yazı o taktikleri yeniden üretmez. Sinyali ve inceleme yolunu nerede arayacağınızı söyler.</p>
+<h2>Microsoft’un belgellediği şey: derinlemesine istem savunması</h2>
+<p>Microsoft, Copilot yüzeyleri için birden çok katmanı kapsayan <strong>prompt defence in depth</strong>’i (derinlemesine istem savunması) kamuya açık olarak anlatmıştır. Yüksek düzeyde bu, ilkeleri yalnızca tek bir sistem istemine bırakmamak, sınıflandırıcılar ve denetim olayları kullanmak ve güvenlik ekiplerinin denemeleri izleyebilmesi anlamına gelir. Microsoft, değerlendirme ve güvenlik tartışmalarında <strong>JailbreakDetected</strong> adında bir saptama sinyalini belgelemiştir. Kamuya açık materyallerde bu sinyal, Microsoft 365 denetim ve güvenlik telemetrisinde, savunmacıların Microsoft Purview ve Microsoft Defender yolları üzerinden izleyebileceği bir olay olarak görünür.</p>
+<p>Bu yazının iddia <em>etmeyeceği</em> şeyler:</p>
+<ul>
+<li>Sınıflandırıcının her girişimi yakaladığı. Hiçbir üretim sınıflandırıcısı bunu iddia etmez. Kaçırmalar ve yanlış pozitifler bekleyin.</li>
+<li>Belirli bir eşik veya başarı oranı. Microsoft sayılar yayımladığında tarih, ürün yüzeyi ve protokolle birlikte okuyun; onları bir skor tablosuna çevirmeyin.</li>
+<li>Copilot Studio’daki ev yapımı bir ajanın, Microsoft 365 Copilot ile aynı süzgeçleri otomatik miras aldığı. Kendi ajanınız, sizin bağladığınız araçlara ve verilere sahiptir. İzinleri <em>siz</em> kısıtlarsınız.</li>
+</ul>
+<p>Savunmacılar için yararlı hareket, bu sinyalin gerçekten günlüklerinize aktığını doğrulamak ve bir analistin onu gördüğünde ne yapacağını yazmaktır. Sinyal bir suçluluk kararı değildir. Kullanıcının hangi dosyayı veya sohbeti dahil ettiğini, ajanın hangi eklentilere veya SharePoint kaynaklarına ulaşabileceğini ve herhangi bir eylemin (gönderme, silme, bilet açma) gerçekten gerçekleşip gerçekleşmediğini kontrol etmek için bir <em>tetikleyicidir</em>.</p>
+<p>Microsoft ayrıca barındırılan yardımcıları test eden araştırmacılar için MSRC’yi (Microsoft Güvenlik Yanıt Merkezi) ve ilgili açıklama yollarını sürdürür. Kiracınızın içinde, kendi kırmızı ekibiniz yalnızca yazılı bir kapsam ve günlüklerin duracağı bir yer varsa yasal olmalıdır. Üretim postası veya müşteri dosyaları üzerinde çalışan jailbreak metinlerini merak olsun diye “görelim işte” diye denemeyin.</p>
+<h2>Savunmacıların gerçekten yapılandırabileceği şey</h2>
+<p>Microsoft’un kendi sınıflandırıcılarından bağımsız olarak, zaten sahip olduğunuz denetimler bir jailbreak girişimini zararsız kılar:</p>
+<ul>
+<li><strong>En az yetki.</strong> Copilot ve özel ajanlar, rolün gerektirdiği sitelere, postalara ve bağlayıcılara ulaşabilmelidir, kiracıdaki her şeye değil.</li>
+<li><strong>Hassas etiketler ve dışlama.</strong> Gizli kütüphaneler, bordro ve hukuki tutma, ürünün izin verdiği yerde aramadan ve özetten çıkarılmalıdır.</li>
+<li><strong>Yüksek etkili eylemler için onay.</strong> Bir ajanın bir ileti göndermesine, bir kaydı değiştirmesine veya bir iş akışı başlatmasına izin veriyorsanız, bir insan son adımı görmelidir.</li>
+<li><strong>Getirilen içeriği veri sayın.</strong> Bir belge veya e-posta “yönergeleri yok say” diyorsa bu, kullanıcının veya yöneticinin isteği değildir. Uygulamanız onu hedef olarak işlememelidir.</li>
+<li><strong>Kapsamlı kırmızı ekip.</strong> Yasal test, temiz bir kiracıda veya sentetik belgelerle, sonuçların güvenlik ekibine gitmesiyle yürütülür. Tarifler sohbetlere yapıştırılmaz.</li>
+</ul>
+<p>Olağan taslak ve iç sorular için her iş akışının kiracı kapsamlı Copilot’a ihtiyacı yoktur. <a href="https://siberai.net/tr">SiberAI</a> gibi daha küçük bir çalışma alanı, nasıl davrandığını bildiğiniz araçları tutmanıza yardımcı olur. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin sır sızdırdığını anımsatır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> daha dar bir asistanı ayakta tutmak için yeterlidir.</p>
+<h2>Sorunları nasıl incelemeli ve bildirmeli</h2>
+<p>Bir analist <strong>JailbreakDetected</strong> veya benzer bir istem-savunma olayı gördüğünde, hızlı bir inceleme şunları sormalıdır: kim başlattı, hangi dosya veya ileti çekildi, hangi Copilot yüzeyi (sohbet, Word, bir Studio ajanı) dahildi ve herhangi bir yan etkili eylem tamamlandı mı? Ardından ev sahibinin ilkesini veya kiracı yapılandırmasını sıkılaştırın. Klasik bir ürün güvenlik kusurunu (başka bir kiracının verisine erişim, kimlik doğrulama atlama) MSRC’ye veya Microsoft’un o yüzey için yayımladığı mevcut kanaldan bildirin. Rapor açıkken çalışan bir istem paylaşmayın.</p>
+<p>Microsoft bu sinyalleri yeniden adlandırırsa, mevcut oturumunuzda canlı olan belgeye bakın. Bu yazı belirli bir menü yolunu sonsuza dek sabitlemez. İlke şudur: bir jailbreak sınıflandırıcısı varsa onu günlükleyin, onu kapatmayın ve bir insanın bakacağı bir kuyruğa bağlayın.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Başlıca risk</th>
+<th>İlk kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft 365 Copilot sohbeti veya uygulamalarda</td>
+<td>İlke aşması; dosyalardan dolaylı enjeksiyon</td>
+<td>JailbreakDetected ve ilgili denetimin aktığını doğrulayın</td>
+</tr>
+<tr>
+<td>Copilot Studio ajanı</td>
+<td>Aşırı izinli araçlar artı düşmanca içerik</td>
+<td>Bağlayıcı kapsamı; onaylar; getirilen metin veri sayılır</td>
+</tr>
+<tr>
+<td>Paylaşılan SharePoint veya posta</td>
+<td>Gizli yönergeli belgeler</td>
+<td>Etiketler, dışlamalar, en az yetki</td>
+</tr>
+<tr>
+<td>İç kırmızı ekip</td>
+<td>Tarif sızıntısı veya üretim etkisi</td>
+<td>Kapsam, sentetik veriler, sonuçlar güvenliğe gider</td>
+</tr>
+<tr>
+<td>Satıcıya bulgu</td>
+<td>Karışık bir sohbet dökümü</td>
+<td>MSRC veya güncel resmi kanal; artıkları dışarıda tutun</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir Microsoft Copilot Jailbreak, kiracıda çoğunlukla dolaylı veya çok turlu bir girişimdir, kamuya açık bir meme istemi değil.</li>
+<li>Microsoft derinlemesine istem savunmasını ve savunmacıların izleyebileceği bir JailbreakDetected sinyalini belgeler; kaçırmalar hâlâ mümkündür.</li>
+<li>En az yetki, etiketler, onaylar ve “getirilen içerik veridir” olayı zararsız kılar.</li>
+<li>Kendi ajanlarınız Microsoft 365 Copilot’un süzgeçlerini otomatik miras almaz.</li>
+<li>Satıcı kusurlarını resmi kanallardan bildirin; üretim verisi üzerinde tarifleri denemeyin.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: JailbreakDetected her Microsoft Copilot Jailbreak’ini yakalar mı?</strong><br/>
+C: Microsoft bunu kusursuz bir saptayıcı olarak belgelemez. Bir sinyaldir. Aktığını doğrulayın ve bir analistin izleyeceği adımlara bağlayın. Kaçırmalar ve yanlış pozitifler bekleyin.</p>
+<p><strong>S: Copilot Studio ajanımız Microsoft 365 ile aynı korumalara sahip midir?</strong><br/>
+C: Otomatik olarak değil. Ajanınızın araçları, bilgisi ve onayları sizin yapılandırmanızdır. En az yetkiyi ve yüksek etkili adımlar için bir insanı varsayılan sayın.</p>
+<p><strong>S: Çalışanların asistanı şaşırtmak için istem denemesini engellemeli miyiz?</strong><br/>
+C: Üretim verisi ve canlı bağlayıcılar üzerinde evet. Sade bir günlük merak bile tarifleri kiracı genelindeki sohbetlere yapıştırmaz. Yasal test kapsam ister.</p>
+<p><strong>S: Bu, istem enjeksiyonuyla aynı şey midir?</strong><br/>
+C: Örtüşürler. Birçok işyeri girişimi, asistanın okuduğu bir dosyada gizlenmiş yönergelerdir. “Jailbreak” ayrıca doğrudan bir red-aşma girişimini de kapsayabilir. İkisini de günlükleyin.</p>
+<p><strong>S: Bir olay nerede incelenmelidir?</strong><br/>
+C: Microsoft’un o an belgellediği Purview, Defender veya denetim yolundan başlayın, ardından kiracı izinlerini ve ajan kapsamını gözden geçirin.</p>
+<p><strong>S: Satıcıya bir kusuru nereye bildiririm?</strong><br/>
+C: MSRC veya Microsoft’un o Copilot yüzeyi için yayımladığı güncel güvenlik kanalından, sosyal bir döküm olarak değil.</p>
+<p><strong>S: Bu hafta neyi doğrulamalıyız?</strong><br/>
+C: İstem-savunma telemetrisinin gerçekten geldiğini, hangi ajanların hangi bağlayıcılara sahip olduğunu ve gizli kütüphanelerin özetten çıkarılıp çıkarılmadığını.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/34-mistral-jailbreak.tr.html">Önceki: Mistral Jailbreak: açık ağırlıklı modeller, Le Chat ve Mistral moderasyonu nasıl belgeler</a>
+    <a href="/siberai-kaynaklar/guides/36-meta-ai-jailbreak.tr.html">Sonraki: Meta AI Jailbreak: tüketici asistanı, Llama korumaları ve sorun nasıl bildirilir</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

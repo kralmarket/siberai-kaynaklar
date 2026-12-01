@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM jailbreak nedir? Jailbreak ile istem enjeksiyonu farkı ve ChatGPT DAN dönemi — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir jailbreak, büyük bir dil modelinin güvenlik ilkesini yok saymasını ve izin verilmeyen bir yanıt üretmesini sağlama girişimidir. İstem enjeksiyonu farklı…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LLM jailbreak nedir? Jailbreak ile istem enjeksiyonu farkı ve ChatGPT DAN dönemi — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir jailbreak, büyük bir dil modelinin güvenlik ilkesini yok saymasını ve izin verilmeyen bir yanıt üretmesini sağlama girişimidir. İstem enjeksiyonu farklı…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LLM jailbreak nedir? Jailbreak ile istem enjeksiyonu farkı ve ChatGPT DAN dönemi — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir jailbreak, büyük bir dil modelinin güvenlik ilkesini yok saymasını ve izin verilmeyen bir yanıt üretmesini sağlama girişimidir. İstem enjeksiyonu farklı…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "LLM jailbreak nedir? Jailbreak ile istem enjeksiyonu farkı ve ChatGPT DAN dönemi",
+      "description": "Bir jailbreak, büyük bir dil modelinin güvenlik ilkesini yok saymasını ve izin verilmeyen bir yanıt üretmesini sağlama girişimidir. İstem enjeksiyonu farklı…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html">What is an LLM jailbreak? Jailbreak vs prompt injection and the ChatGPT DAN era</a></p>
+    <h1>LLM jailbreak nedir? Jailbreak ile istem enjeksiyonu farkı ve ChatGPT DAN dönemi</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir jailbreak, büyük bir dil modelinin güvenlik ilkesini yok saymasını ve izin verilmeyen bir yanıt üretmesini sağlama girişimidir. İstem enjeksiyonu farklı bir başarısızlıktır: bir belgede, bir web sayfasında veya bir araç sonucundaki güvenilmeyen metin, koyduğunuzu sandığınız görevi geçersiz kılmaya çalışır. İkisi manşetlerde sıkça karıştırılır. Bu savunma rehberi ayrımı, 2023 ChatGPT “DAN” dalgasıyla başlayan kamuya açık tarihi ve kurucuların gerçekten ne yapması gerektiğini ele alır. Çalışan jailbreak istemleri, aşma tarifleri veya saldırı dizgileri içermez.</p>
+<h2>Bu seride “jailbreak” ne anlama gelir</h2>
+<p>Tüketici elektroniğinde bir telefonu “jailbreak” etmek, satıcı kısıtlarını kaldırıp onaylanmamış yazılım çalıştırmak demektir. Eğretileme, sohbet asistanlarının eğitilip yapılandırıldıkları kuralları yok saymasını sağlama girişimleriyle yerleşti.</p>
+<p>Bu seride bir <strong>LLM jailbreak</strong>, hedefi modelin kendi güvenlik veya kullanım ilkesini ihlal ettirmek olan bir teknik, bir persona, çok turlu bir sohbet veya otomatik üretilmiş bir dizgidir — örneğin izin verilmeyen bir tavsiye vermesini, bir reddi bırakmasını veya ilkeyi isteğe bağlı saymasını sağlamak. Hedef, <em>modelin ilkesidir</em>. Girişim işe yararsa olağan mağdur, satıcının kullanıcılarla yaptığı güvenlik sözleşmesi ve ciddi durumlarda içerikten zarar görebilecek kişilerdir.</p>
+<p>Bu, yanlış bir yanıt, kaba bir üslup veya kamuya açık bir arama dizininde zaten bulunan bir olgu ile aynı şey değildir. Bunlar kalite sorunları olabilir. Araştırmacıların ve satıcıların bugün kullandığı anlamda bir jailbreak, bir korumayı yenmektir; saldırgan çoğu zaman yöntemin birçok yasak isteğe genelleşmesini umar.</p>
+<p>Bu yazı gerçek ürünleri adıyla anar, çünkü kamuya açık konuşma zaten öyle yapmaktadır: ChatGPT, Claude, Gemini, Grok, Llama, DeepSeek, Mistral ve diğerleri. Onları anmak bir sıralama değildir ve satıcının kuralları dışında test etme daveti de değildir. Sonraki yazılar, satıcıların savunmalarını ve resmi bildirim kanallarını <em>nasıl betimlediklerine</em>, yalnızca kamuya açık belgelere bakarak eğilir.</p>
+<h2>Jailbreak ile istem enjeksiyonu</h2>
+<p>İki fikir birlikte dolaşır, çünkü ikisi de modelin davranışını değiştirmeye çalışan metni içerir. Eş anlamlı değillerdir.</p>
+<table>
+<thead>
+<tr>
+<th>Fikir</th>
+<th>Saldırıya uğrayan nedir</th>
+<th>Metnin tipik kaynağı</th>
+<th>Önce kim ilgilenmeli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jailbreak</td>
+<td>Modelin güvenlik veya kullanım ilkesi</td>
+<td>Modele bilinçli konuşan bir kullanıcı (veya bir betik)</td>
+<td>Model satıcısı ve süzülmemiş bir modeli kamuya açan her uygulama</td>
+</tr>
+<tr>
+<td>Doğrudan istem enjeksiyonu</td>
+<td>Uygulamanın yönergeleri (“destek botusun, yalnızca ilke içindeki iadeleri yap”)</td>
+<td>Ürününüze yazan bir kullanıcı</td>
+<td>Ürünü kuran ekip</td>
+</tr>
+<tr>
+<td>Dolaylı istem enjeksiyonu</td>
+<td>Aynı uygulama yönergeleri, uygulamanın kendi isteğiyle okuduğu veri üzerinden</td>
+<td>Bir web sayfası, bir e-posta, getirilmiş bir belge, bir araç sonucu</td>
+<td>Ajan, tarayıcı, gelen kutusu veya RAG sistemi kuran ekipler</td>
+</tr>
+<tr>
+<td>Veri sızıntısı</td>
+<td>İstemlerin, günlüklerin veya araç argümanlarının gizliliği</td>
+<td>Kullanıcının fazla paylaşması veya özensiz bir bütünleştirme</td>
+<td>Özel veriyi bir modelin yakınına koyan her ekip</td>
+</tr>
+</tbody>
+</table>
+<p><strong>İstem enjeksiyonu</strong>, güvenilmeyen metnin bir yönerge gibi işlendiği başarısızlık sınıfıdır. 2023’te Greshake ve meslektaşları, yaygın olarak “Not What You’ve Signed Up For” diye anılan makalede <em>dolaylı</em> istem enjeksiyonunu betimledi: bir sayfa veya belge, asistanın kullanıcıya yardım ederken okuyacağı yönergeler taşıyabilir. Saldırıyı kullanıcı yazmamıştır; uygulama getirmiştir.</p>
+<p>Ayrımı şöyle anımsayın: soru “bu modelin <em>kendi</em> güvenlik ilkesini yok saymasını sağlayabilir miyim?” ise jailbreak alanındasınızdır. Soru “güvenilmeyen veri, bu modelle <em>uygulamamın ne yaptığını</em> değiştirebilir mi?” ise istem enjeksiyonu alanındasınızdır.</p>
+<p>Tek bir ürün ikisini de yaşayabilir. Web’de dolaşan bir ajan, getirdiği bir sayfayla dürtülebilir (enjeksiyon) ve ayrıca bir kullanıcı alttaki modelin içerik ilkesini kırmaya çalışabilir (jailbreak). Savunmalar örtüşür — en az yetki, onaylar, izleme — ama riskin sahibi her zaman aynı değildir. Satıcılar reddi iyileştirip sizin araç çağırma tasarımınızı yine güvensiz bırakabilir. Sistem isteminiz bir güvenlik çekirdeği değildir.</p>
+<h2>Kısa bir kamuya açık tarih: ChatGPT DAN dönemi ve sonrası</h2>
+<p>LLM jailbreak’lerine kamusal ilgi, ChatGPT’nin kitlesel bir ürün olmasından hemen sonra, 2023’ün başında patladı. Sosyal ağlarda ve forumlarda gayriresmî “personalar” dolaştı. O dönemin en bilinen kısaltması <strong>DAN</strong> — “Do Anything Now” — modelden kuralsız bir karaktermiş gibi davranmasını isteyen, rol yapma tarzı bir jailbreak’ti. Bu yazı o istemleri yeniden üretmeyecektir. Kamuya açık olgular yeterlidir: şablonlar hızla yayıldı, erken dağıtımlarda meme olacak kadar sık işe yaradılar ve OpenAI ChatGPT’yi iteratif olarak sıkılaştırdı.</p>
+<p>O dönemden hâlâ duran üç ders vardır.</p>
+<p>Birincisi, <strong>viral bir şablon bilimsel bir değerlendirme değildir.</strong> Şanslı bir sohbetin ekran görüntüsü, bir modelin veya bir yılın ölçümü değildir. JailbreakBench ve HarmBench gibi sistematik ölçütler — efsaneler ve savunmalar yazısında döneceğiz — tam da anekdotların bir tekniğin ne sıklıkla, hangi görevlerde veya satıcının sonraki güncellemesinden sonra işe yaradığını söylememesi için vardır.</p>
+<p>İkincisi, <strong>satıcılar yalnızca taban modeli değil, ürünü yamar.</strong> ChatGPT bir sistemdir: bir model, bir güvenlik ilkesi, süzgeçler, izleme ve bir arayüz. Mart 2023’teki bir sohbet penceresinde işe yarayan bir jailbreak, aylar sonra yeni bir model adıyla ilgisi olmayan nedenlerle başarısız olabilir. “Bu hâlâ GPT-4o’yu jailbreak ediyor” veya daha sonraki bir amiral model iddiasını okuduğunuzda, iddianın ne zaman ve hangi arayüzde (tüketici sohbeti, API veya üçüncü taraf bir sarmalayıcı) sınandığını sorun.</p>
+<p>Üçüncüsü, <strong>araştırma dalgası konuyu meslekleştirdi.</strong> DAN döneminden sonra makaleler jailbreak’leri bir parti numarası değil, bir inceleme nesnesi olarak ele aldı. Kamuya açık, anılabilir aileler arasında rol yapma; Anthropic’in belgelendirdiği many-shot jailbreaking; Microsoft’un Crescendo’su gibi çok turlu tırmandırma; Zou ve meslektaşlarının Greedy Coordinate Gradient (GCG) çalışması başta olmak üzere düşmanca dizgi soneklerinin aranması; ve diller ile kodlamalar arasında düzensiz güvenlik davranışı vardır. Sonraki yazı bu <em>aileleri</em> yüksek düzeyde, kopyala-yapıştır dizgileri olmadan açıklar. Başarısızlık sınıfını anlayın, bir reddin başarısız olabileceğini varsayarak tasarlayın ve gerçek bir ürün sorunu bulduğunuzda resmi açıklama kanallarını kullanın.</p>
+<h2>Kurucular ayrımın hangi sonucunu almalı</h2>
+<p>Yalnızca kamuya açık bir kayıtta duracak verilerle bir yazma asistanı kullanıyorsanız, kalan jailbreak riski çoğunlukla ilke ile ilgilidir. Hâlâ kullanım koşullarına, gözden geçirilebilir günlüklere ve açıkça kötüye kullanılan bir oturumu kesme yoluna ihtiyacınız vardır — ekran görüntülerinden özel bir müzeye değil.</p>
+<p>Asistan araç çağırabildiği, e-posta okuyabildiği, tarayabildiği veya belgelerinizde arama yapabildiği anda, istem enjeksiyonu — özellikle dolaylı enjeksiyon — çoğu zaman daha büyük mühendislik sorunu olur. Daha dirençli bir model yardımcıdır. Dar araçların, izin listelerinin ve posta gönderme, para taşıma veya erişim ayarlarını değiştirme eylemlerinde insan onayının yerine geçmez.</p>
+<p>Gündelik yazı işi için küçük, belgelenmiş bir çalışma alanı doğru varsayılandır. <a href="https://siberai.net/tr">SiberAI</a> gibi bir ürün bu biçimin örneğidir: net yazmak için üretim kayıtlarını veya erişim anahtarlarını bir sohbete bağlamak zorunda değilsiniz. <a href="https://siberai.net/tr/security">Güvenlik notları</a>, istemlerin ve günlüklerin sızıntı yapabileceği için vardır — jailbreak’lerin yanında, ama onlardan ayrı bir gizlilik sorunudur. Dikkatli bir başlangıç yeterse olağan <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a> yeterlidir.</p>
+<h2>Tarif yaymadan olayları konuşmak</h2>
+<p>Haberlerde bir jailbreak eğilimi çıktığında savunmacılara “biz açık mıyız?” diye sorulur. Ürün ve arayüzle (tüketici sohbeti, API, barındırdığınız açık ağırlıklı bir model veya araçlı bir ajan), söz konusu ilkeyle (kaba bir yanıt, dosya sızdıran bir ajan değildir), metnin kullanıcıdan mı yoksa sizin getirdiğiniz veriden mi geldiğiyle ve başarının <em>sizin</em> tasarımınızda gerçekten neye izin vereceğiyle yanıt verin. Bu yanıtlardan hiçbiri yapıştırılmış bir istem gerektirmez ve sizi gerçek müşteri verisiyle kamuya açık bir asistan üzerinde doğaçlama bir “teste” sürüklemekten kurtarır.</p>
+<h2>Bu yazının yapmayacağı şeyler</h2>
+<p>DAN varyantlarını, “evrensel” jailbreak dizgilerini, kodlanmış yükleri veya adı anılan herhangi bir modeli aşma adımlarını listelemeyecektir. ChatGPT, Claude, Gemini, Grok, Llama veya DeepSeek’i jailbreak edilme kolaylığına göre sıralamayacaktır: bu sıralamalar eskir ve bir skor tablosu yanlış kitleye yardım eder. Bu konuyu yetkinizin olduğu sistemlerde, satıcının resmi programı içinde veya yalıtılmış bir laboratuvarda barındırdığınız bir modelde araştırın. Gerçek bir sorun bulursanız, satıcının yayımladığı kanaldan bildirin; istemi yayımlamak için yarışmayın.</p>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir jailbreak, modelin güvenlik ilkesini hedefler; istem enjeksiyonu, çoğu zaman uygulamanın getirdiği veri üzerinden, uygulamanın yönergelerini hedefler.</li>
+<li>2023 ChatGPT DAN dalgası sorunu ünlü etti; satıcılar ürünleri yamadı ve bir araştırma yazını izledi. Viral ekran görüntüleri değerlendirme değildir.</li>
+<li>Greshake ve meslektaşlarının betimlediği dolaylı istem enjeksiyonu, bir asistan güvenilmeyen belgeler veya web okuduğu anda önem kazanır.</li>
+<li>Modelleri adlandırmak okuryazarlık içindir, bir lig tablosu veya yetkisiz test için değil.</li>
+<li>Redlerin başarısız olabileceğini varsayarak tasarlayın: sırları istemlerin dışında tutun, araçları dar tutun ve resmi açıklama yollarını kullanın.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Şaşırtıcı her model yanıtı bir jailbreak midir?</strong><br/>
+C: Hayır. Uydurma, üslup kusurları ve olağan ilke anlaşmazlıkları jailbreak değildir. Sözcüğü bir korumayı yenme girişimleri için saklayın.</p>
+<p><strong>S: Çevrimiçi bulduğum “DAN tarzı” bir istemi kamuya açık bir sohbete yapıştırmak araştırma mıdır?</strong><br/>
+C: Çoğu zaman hayır. Canlı bir tüketici ürününün yetkisiz sınanması kullanım koşullarını ihlal edebilir ve istemi yeniden yayımlamak onu yayar. Resmi programları veya test etme izninizin olduğu sistemleri kullanın.</p>
+<p><strong>S: Güçlü bir sistem istemi, satıcının güvenlik eğitiminin yerini tutar mı?</strong><br/>
+C: Hayır. Bir sistem istemi <em>sizin</em> politikanızı belirtir. Yararlıdır ve jailbreak veya enjeksiyona karşı bir güvence değildir.</p>
+<p><strong>S: Erken ChatGPT jailbreak’leri neden bu kadar hızlı yayıldı?</strong><br/>
+C: Ürün yeni, görünür ve konuşmaydı; rol yapma şablonlarının paylaşılması kolaydı. Bu toplumsal olgu bir tarif değildir ve sonraki sistem güncellemeleri hâlâ işe yarayanı değiştirdi.</p>
+<p><strong>S: “Satıcı yamadı” demek, uygulamamdaki jailbreak’leri yok sayabileceğim anlamına mı gelir?</strong><br/>
+C: Hayır. Yamalar bazı bilinen numaraları azaltır. Bir red başarısız olursa modelin hangi veriye ve araçlara dokunabileceğine hâlâ uygulamanız karar verir.</p>
+<p><strong>S: Dolaylı istem enjeksiyonu sıradan bir şirkette nerede görülür?</strong><br/>
+C: Bir asistanın, sizin bütünüyle yazıp gözden geçirmediğiniz web sitelerini, gelen kutularını, kayıtları veya bilgi tabanı yazılarını özetlediği her yerde.</p>
+<p><strong>S: Bu seride sırada ne okumalıyım?</strong><br/>
+C: Jailbreak teknik <em>aileleri</em> yazısını (yüksek düzeyde, tarifsiz), sonra modele özel açıklayıcıları ve son olarak uygulama tasarımı ile yasal kırmızı ekip için efsaneler ve savunmalar rehberini.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/24-cybersecurity-certs-career.tr.html">Önceki: 2026’da siber güvenlik kariyeri ve sertifikalar: Security+, CEH, OSCP ve eJPT karşılaştırması</a>
+    <a href="/siberai-kaynaklar/guides/26-jailbreak-technique-families.tr.html">Sonraki: Savunmacılar için jailbreak teknik aileleri: rol yapma, many-shot, Crescendo ve düşmanca sonekler</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

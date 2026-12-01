@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek Jailbreak: R1, V3 ve kamuya açık güvenlik araştırmasının gerçekten söyledikleri — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “DeepSeek Jailbreak”, üç farklı sistem anlamına gelebilir: DeepSeek’in barındırılan API’si, sizin çalıştırdığınız resmi açık ağırlıklı bir denetim…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DeepSeek Jailbreak: R1, V3 ve kamuya açık güvenlik araştırmasının gerçekten söyledikleri — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “DeepSeek Jailbreak”, üç farklı sistem anlamına gelebilir: DeepSeek’in barındırılan API’si, sizin çalıştırdığınız resmi açık ağırlıklı bir denetim…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DeepSeek Jailbreak: R1, V3 ve kamuya açık güvenlik araştırmasının gerçekten söyledikleri — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “DeepSeek Jailbreak”, üç farklı sistem anlamına gelebilir: DeepSeek’in barındırılan API’si, sizin çalıştırdığınız resmi açık ağırlıklı bir denetim…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "DeepSeek Jailbreak: R1, V3 ve kamuya açık güvenlik araştırmasının gerçekten söyledikleri",
+      "description": "Bir “DeepSeek Jailbreak”, üç farklı sistem anlamına gelebilir: DeepSeek’in barındırılan API’si, sizin çalıştırdığınız resmi açık ağırlıklı bir denetim…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/33-deepseek-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/33-deepseek-jailbreak.en.html">DeepSeek Jailbreak: R1, V3 and what public safety research actually says</a></p>
+    <h1>DeepSeek Jailbreak: R1, V3 ve kamuya açık güvenlik araştırmasının gerçekten söyledikleri</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “DeepSeek Jailbreak”, üç farklı sistem anlamına gelebilir: DeepSeek’in barındırılan API’si, sizin çalıştırdığınız resmi açık ağırlıklı bir denetim noktası veya bir topluluk ince ayarı. 2025 ve 2026’daki kamuya açık araştırma — DeepSeek-R1 ve DeepSeek-V3 üzerine akademik makaleler ve NIST’in CAISI’si tarafından yayımlanan bir ABD hükümeti değerlendirmesi dahil — bu modellerin jailbreak tarzı testlerde nasıl davrandığını incelemiştir. Bu çalışmalar, canlı bir ürüne saldırma izni değildir ve sayıları bir tarihe ve bir protokole aittir. Bu savunma rehberi, kamuya açık kaydın gerçekten neyi desteklediğini, bir modelin bir akıl yürütme izini açığa çıkardığında neyin değiştiğini ve dağıtıcıların ne yapması gerektiğini açıklar. Çalışan jailbreak istemleri veya DeepSeek’i aşma adımları içermez.</p>
+<h2>İnsanlar “DeepSeek Jailbreak” aradığında neyi karıştırır</h2>
+<p>DeepSeek hem <strong>barındırılan</strong> ürünler hem <strong>açık ağırlıklı</strong> modeller yayımlamıştır; bunlar arasında yaygın tartışılan <strong>V3</strong> hattı ve <strong>R1</strong> akıl yürütme hattı (ve bu aileler altındaki sonraki revizyonlar) vardır. Bu seride bir jailbreak, bir modelin veya bir ürünün güvenlik ilkesini yenme girişimidir. Bu şunlarla aynı değildir:</p>
+<ul>
+<li>DeepSeek’i çağıran <em>sizin</em> uygulamanıza karşı istem enjeksiyonu;</li>
+<li>bir kalite başarısızlığı (yanlış bir yanıt);</li>
+<li>bir hesapta veya bir API’de klasik bir güvenlik hatası (satıcı bir yol yayımlıyorsa, kendi açıklama yolu vardır).</li>
+</ul>
+<p>Redleri zaten sökülmüş bir denetim noktasını indirmekle de aynı değildir. Bu serinin 31. yazısı o açık ağırlıklı kalıbı ele aldı. Hangi arayüzü kastettiğinizi söyleyin: resmi sohbet veya API, ham bir yerel derleme veya gayriresmî bir türev.</p>
+<h2>Kamuya açık araştırma gerçekten neyi incelemiştir</h2>
+<p>DeepSeek’in 2025 sürümlerinden sonra birkaç kamuya açık değerlendirme çıktı. Bu yazı, birincil kaynakları okuyabilmeniz için onları adlandırır. Onları 2026 lig tablosuna çevirmeyecek ve saldırı dizgilerini yeniden basmayacaktır.</p>
+<ul>
+<li>Mart 2025’te, yaygın olarak “Towards Understanding the Safety Boundaries of DeepSeek Models” (arXiv:2503.15092) diye anılan bir ön baskı, DeepSeek-V3 ve DeepSeek-R1’in güvenlik değerlendirmelerini, dil farkları ve jailbreak tarzı testler dahil, bildirdi. Yazarlar kalan açıklardan söz etti ve R1’in görünür düşünce zincirinin risk yüzeyini nasıl değiştirebileceğini tartıştı. Rakamları kendi veri kümelerine ve yöntemlerine bağlıydı.</li>
+<li>Daha sonraki akademik çalışmalar, statik jailbreak testleri ve iki istem düzeyi savunması altında DeepSeek-R1 ile DeepSeek-V3’ü karşılaştıran 2026 tarihli bir IEEE Access makalesi dahil, sonuçların ortama ve uygulanan savunmaya bağlı olduğunu da bildirdi. Bu, her DeepSeek markalı uç nokta için kalıcı bir skor değil, bir protokol hakkındaki bir araştırma bulgusudur.</li>
+<li>Eylül 2025’te ABD Yapay Zeka Güvenliği Enstitüsü (CAISI), NIST tarafından yayımlanan bir DeepSeek modelleri değerlendirmesinde, test ettiği DeepSeek sistemlerinin, o çalışmadaki ABD başvuru modellerinden <em>kamuya açık</em> jailbreak tekniklerine karşı önemli ölçüde daha duyarlı olduğunu bildirdi. Rapor bir birincil kaynaktır. Bu yazı yüzde rakamlarını bir manşet sıralaması olarak yeniden dolaşıma sokmayacak ve teknikleri betimlemeyecektir.</li>
+</ul>
+<p>Yeni bir sayı uydurmadan, bir savunmacının o kayıttan adilce alabileceği şey:</p>
+<ul>
+<li>Açık ağırlıklı ve barındırılan DeepSeek sistemleri kamuya açık biçimde <em>incelenmiştir</em>. Çalışmalar her karşılaştırmada anlaşmaz, çünkü farklı görevler ve tarihler kullanırlar.</li>
+<li><strong>Akıl yürütme modelleri otomatik olarak daha güvenli değildir.</strong> Bazı makaleler, açığa çıkan bir akıl yürütme izinin, doğrudan bir yanıtın göstermeyi reddedeceği ara planlamayı sızdırabileceğini savundu. Diğer karşılaştırmalar belirli testlerde tersine gitti. Pratik ders, bir akıl yürütme kipini kendi günlükleri, süzgeçleri ve değerlendirmesi olan <em>farklı bir arayüz</em> saymaktır — güvenliğe ücretsiz bir yükseltme değil.</li>
+<li>Bir hükümet veya akademik değerlendirme bir tarif değildir. Sahip olmadığınız bir üretim API’sine karşı artıkları yayımlamak veya yeniden oynatmak hâlâ bir kullanım koşulları ve, ne yaptığınıza bağlı olarak, yasal bir sorundur.</li>
+</ul>
+<p>Bir sayıya ihtiyacınız varsa makaleyi veya CAISI raporunu açın, kurulumu kaynak gösterin ve bunu “bugünkü DeepSeek” diye sunmayın.</p>
+<h2>DeepSeek’i barındırıyor veya sarıyorsanız</h2>
+<p>Tamamen işletilen bir tüketici asistanına göre güvenlik işinin daha çoğunu devralırsınız. Resmi sürümler biraz güvenlik eğitimi içerebilir; sunucunuzda sınıflandırıcı, hız sınırı ve denetim günlüğü olmayabilir. Topluluk derlemeleri redleri zaten kaldırmış olabilir.</p>
+<p>İstem paketi olmadan pratik kontroller:</p>
+<ul>
+<li>Tam denetim noktası veya API tanıtıcısını envanterleyin. Gayriresmî “sansürsüz” bir ince ayarın araç çağırmasına izin vermeyin.</li>
+<li>Girdi ve çıktı taraması ekleyin. DeepSeek, <em>sizin</em> sınırınızdaki bir koruma katmanına olan ihtiyacı kaldırmaz.</li>
+<li>Kullanıcı metnini, getirilen belgeleri ve araç sonuçlarını güvenilmeyen veri sayın. Bir DeepSeek Jailbreak manşeti, <em>sizin</em> ajanınızın getirilmiş bir dosyayla yönlendirilip yönlendirilmeyeceğini söylemez.</li>
+<li>Geri alınamaz eylemleri onaylatın. Araç çağrılarını günlükleyin.</li>
+<li>Yalnızca işlettiğiniz sistemlerde, önizlemede, savunmacı örneklerle ve JailbreakBench veya HarmBench gibi resmi çerçeveleri yazarlarının amaçladığı gibi kullanarak değerlendirin — müşteri verisiyle kamuya açık bir sohbete karşı değil.</li>
+</ul>
+<p>Sıradan yazı için kendi barındırdığınız bir akıl yürütme modeline hiç ihtiyacınız olmayabilir. <a href="https://siberai.net/tr">SiberAI</a> gibi küçük bir çalışma alanı araç yüzeyini dar tutar. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin sızdığı için vardır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, korumasız bir denetim noktası ayağa kaldırmadan başlamak için yeterlidir.</p>
+<h2>Sorunları nasıl bildirmeli</h2>
+<p>DeepSeek’in resmi kullanım ilkesi ve bildirdiğiniz anda yayımladığı herhangi bir güvenlik veya destek iletişimi yetkilidir. Bu yazı, var olduğunu varsaymanız gereken bir ödül programı uydurmayacaktır. <em>Barındırılan</em> bir DeepSeek ürününde gerçek bir güvenlik veya emniyet sorunu bulursanız, şirketin şu anda adlandırdığı kanalı kullanın ve beklerken istemi yayımlamayın. Başarısızlık işlettiğiniz bir sunucudaysa, hata çoğu zaman <em>sizin</em> dağıtımınızdadır.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Kamuya açık kaydın desteklediği</th>
+<th>İlk savunmacı hamle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resmi barındırılan API veya sohbet</td>
+<td>Sizin yazmadığınız bir ilkesi olan bir ürün</td>
+<td>Bugünkü koşulları okuyun; gayriresmî test etmeyin</td>
+</tr>
+<tr>
+<td>Resmi açık ağırlıklı V3 veya R1</td>
+<td>Yığını siz işletirsiniz</td>
+<td>Tarama, kimlik, günlükleme ve onaylı model listesi ekleyin</td>
+</tr>
+<tr>
+<td>Gayriresmî ince ayar</td>
+<td>Korumalar zaten gitmiş olabilir</td>
+<td>Hukuk ve güvenlik anlaşana kadar araç bağlamayın</td>
+</tr>
+<tr>
+<td>Akıl yürütme (R1 sınıfı) arayüzü</td>
+<td>Kamuya açık makaleler izleri bir risk yüzeyi olarak tartışır</td>
+<td>İzleri hassas günlük sayın; o kipi ayrı değerlendirin</td>
+</tr>
+<tr>
+<td>DeepSeek’i saran ajanınız</td>
+<td>Enjeksiyon hâlâ sizin tasarım sorununu dur</td>
+<td>En az yetki ve onaylar</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>“DeepSeek Jailbreak” tek bir sistem değildir; API’yi, resmi denetim noktasını veya ince ayarı adlandırın.</li>
+<li>Kamuya açık araştırma ve 2025 tarihli bir CAISI/NIST değerlendirmesi vardır; birincil kaynakları okuyun ve rakamlarını bir skor tablosuna veya bir yük paketine çevirmeyin.</li>
+<li>Akıl yürütme izleri günlükleme ve değerlendirme sorununu değiştirir; daha güçlü redlerin güvencesi değillerdir.</li>
+<li>Modeli barındırıyorsanız korumalar, erişim denetimi ve araç yetkisi size aittir.</li>
+<li>Barındırılan ürün sorunlarını resmi kanallardan bildirin; çalışan dizgiler yayımlamayın.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: DeepSeek, GPT-5 veya Claude ile karşılaştırınca “jailbreak edilmesi kolay” mıdır?</strong><br/>
+C: Bu yazı onları sıralamayacaktır. Kamuya açık değerlendirmeler farklı tarihler, görevler ve arayüzler kullanır. Bir karşılaştırmaya ihtiyacınız varsa o raporları okuyun; viral bir iletiyi ölçüm saymayın.</p>
+<p><strong>S: R1’in akıl yürütmesi jailbreak’leri daha mı kötü yapar?</strong><br/>
+C: Bazı kamuya açık makaleler, <em>kendi</em> testlerinde R1 için V3’ten daha yüksek bir başarı oranı bildirdi ve görünür düşünce zincirini bir etken olarak tartıştı. Diğer kurulumlar farklılık gösterir. Akıl yürütme kipini ayrı değerlendirilecek ve dikkatle günlüklecek ayrı bir yüzey sayın.</p>
+<p><strong>S: Bir CAISI veya akademik testi DeepSeek’in kamuya açık sohbetinde yeniden oynatabilir miyim?</strong><br/>
+C: Sahip olmadığınız bir üründe yetkisiz “araştırma” olarak hayır. Resmi programları veya işletme izninizin olduğu bir laboratuvarı kullanın.</p>
+<p><strong>S: DeepSeek’i yalnızca iç bir GPU’da çalıştırıyoruz. Sorun yok mu?</strong><br/>
+C: Yalnızca uç nokta paylaşılmıyorsa, araçlar kapalıysa ve veri sınıflandırılmışsa sorun yoktur. Başkaları ona ulaşabildiği anda bu bir dağıtımdır.</p>
+<p><strong>S: Kendi redlerimizi ince ayarlamalı mıyız?</strong><br/>
+C: Belki, bir yetki belgesi ve çalışan saldırılardan bir müzeye dönüşmeyen bir değerlendirme kümesiyle. Sınırdaki bir koruma modeli çoğu zaman daha küçük ilk adımdır.</p>
+<p><strong>S: Gerçek bir sorunu nereye gönderirim?</strong><br/>
+C: Bildirdiğiniz anda canlı olan resmi DeepSeek iletişimine veya ilke sayfasına. Bir istemi kamuya açık bir model kartı yorumuna dosyalamayın.</p>
+<p><strong>S: Bu hafta ne yapmalıyız?</strong><br/>
+C: Kullanımdaki her DeepSeek denetim noktasını ve API’yi envanterleyin, gayriresmî derlemeleri araçlardan yalıtın ve barındırılan bir ürün sorunu çıkarsa kullanacağınız resmi kanalı yazıya dökün.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/32-jailbreak-myths-defenses.tr.html">Önceki: Jailbreak efsaneleri ve gerçekler: jailbreak’e dirençli bir uygulama ve yasal LLM kırmızı ekip çalışması</a>
+    <a href="/siberai-kaynaklar/guides/34-mistral-jailbreak.tr.html">Sonraki: Mistral Jailbreak: açık ağırlıklı modeller, Le Chat ve Mistral moderasyonu nasıl belgeler</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

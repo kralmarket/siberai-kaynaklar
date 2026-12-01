@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mistral Jailbreak: açık ağırlıklı modeller, Le Chat ve Mistral moderasyonu nasıl belgeler — SiberAI Kaynaklar</title>
+  <meta name="description" content="Bir “Mistral Jailbreak”, bir Mistral modelinin veya ürününün güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Mistral, açık ağırlıklı…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/34-mistral-jailbreak.tr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mistral Jailbreak: açık ağırlıklı modeller, Le Chat ve Mistral moderasyonu nasıl belgeler — SiberAI Kaynaklar">
+  <meta property="og:description" content="Bir “Mistral Jailbreak”, bir Mistral modelinin veya ürününün güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Mistral, açık ağırlıklı…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/34-mistral-jailbreak.tr.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mistral Jailbreak: açık ağırlıklı modeller, Le Chat ve Mistral moderasyonu nasıl belgeler — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="Bir “Mistral Jailbreak”, bir Mistral modelinin veya ürününün güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Mistral, açık ağırlıklı…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/34-mistral-jailbreak.tr.html">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/34-mistral-jailbreak.en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/34-mistral-jailbreak.en.html">
+  <meta property="og:locale:alternate" content="en_US">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Mistral Jailbreak: açık ağırlıklı modeller, Le Chat ve Mistral moderasyonu nasıl belgeler",
+      "description": "Bir “Mistral Jailbreak”, bir Mistral modelinin veya ürününün güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Mistral, açık ağırlıklı…",
+      "inLanguage": "tr",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/34-mistral-jailbreak.tr.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/34-mistral-jailbreak.tr.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+      <a href="https://siberai.net/tr">Resmî site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Ana sayfa</a> ·
+    <a href="/siberai-kaynaklar/#rehberler-tr">Rehberler</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">English: <a href="/siberai-kaynaklar/guides/34-mistral-jailbreak.en.html">Mistral Jailbreak: open-weight models, Le Chat, and how Mistral documents moderation</a></p>
+    <h1>Mistral Jailbreak: açık ağırlıklı modeller, Le Chat ve Mistral moderasyonu nasıl belgeler</h1>
+  </header>
+  <article class="article-body">
+<p><strong>Kısa özet.</strong> Bir “Mistral Jailbreak”, bir Mistral modelinin veya ürününün güvenlik veya kullanım ilkesini yok saymasını sağlama girişimidir. Mistral, <strong>açık ağırlıklı</strong> denetim noktaları ile <strong>barındırılan</strong> ürünlerin (API ve Le Chat) bir karışımını sunar. Çalıştırdığınız açık bir model için günlükleme, erişim denetimi ve ek bir sınıflandırıcıyı siz devralırsınız. Barındırılan bir ürün için satıcı, sizin görmediğiniz süzgeçleri güncelleyebilir. Mistral bir <strong>Moderasyon</strong> API’si ve korkulukları, bir jailbreaking kategorisi dahil, belgeler. Bu yazı bu kamuya açık olgularla kalır. Mistral veya Le Chat’i aşmak için çalışan jailbreak istemleri veya adımlar içermez.</p>
+<h2>Hangi Mistral’i kastettiğinizi söyleyin</h2>
+<p>Mistral AI, yeni sürümler çıktıkça adları değişen açık ağırlıklı model aileleri ve ticari sunumlar yayımlamıştır. <em>Le Chat</em> veya resmi API’ye karşı bir jailbreak, <em>Mistral’in</em> ürün ilkesini yenme girişimidir. İndirdiğiniz bir denetim noktasına karşı bir jailbreak, o dosyada hâlâ duran — ince olabilecek veya üçüncü taraf bir ince ayarla zaten kaldırılmış olabilecek — ilkeyi yenme girişimidir.</p>
+<p>Bu, <em>sizin</em> botunuza karşı istem enjeksiyonu, kaba veya yanlış bir yanıt veya bir hesap sistemindeki klasik bir güvenlik hatası ile aynı değildir. Arayüzü adlandırın: Le Chat, resmi API, resmi açık ağırlıklı bir sürüm veya gayriresmî bir türev.</p>
+<p>Le Chat’i “bir iletinin hâlâ işe yarayıp yaramadığına bakmak” için test etmeyin. Bu çoğu zaman kullanım koşullarını ihlal eder ve taktikleri yayar. Resmi belgeleme ve, Mistral bir tane yayımlıyorsa, bir güvenlik veya destek kanalı, ciddi bulguların doğru yeridir.</p>
+<h2>Mistral moderasyon hakkında ne belgelemiştir</h2>
+<p>Mistral’in kamuya açık belgeleri, <strong>moderasyon ve korkulukları</strong>, taban modelin eksiksiz bir güvenlik çekirdeği olduğu iddiası olarak değil, bir modelin önüne koyabileceğiniz bir katman olarak betimler. O belgelemede bir moderasyon hizmeti (mistral-moderation gibi belgelerde anılan modeller dahil) istemleri veya çıktıları bir sınıflamaya göre sınıflandırır. Kamuya açık kategori listelerinde cinsel içerik, nefret, şiddet, tehlikeli veya suç niteliğindeki etkinlik, kendine zarar, kişisel veri ve <strong>jailbreaking</strong> yer almıştır.</p>
+<p>Bir ölçüt uydurmadan savunmacıların alması gereken:</p>
+<ul>
+<li>Mistral, özellikle açık ağırlıklı modellerin birçok dağıtıcısının, redlerin yeterli olduğunu varsaymak yerine bir moderasyon adımı <em>eklemesini</em> bekler.</li>
+<li>Bir moderatördeki “jailbreaking” etiketi bir saptama sinyalidir. Kaçırabilir ve yanlış pozitif üretebilir. İkisinin de olacağını varsayarak tasarlayın.</li>
+<li>Ana model çalışmadan <em>önce</em> bir girdiyi engelleyen veya işaretleyen korkuluklar, ana modelin reddetmesini ummaktan farklı bir kontroldür. Onları gerçekten işlettiğiniz sınırda kullanın.</li>
+</ul>
+<p>Bu yazı Mistral’in başka bir satıcıdan “daha izin verici” veya “daha güvenli” olduğunu iddia etmeyecektir. Kamuya açık anekdotlar farklı tarihler ve sarmalayıcılar kullanır. Özel bir sistem istemi olan gayriresmî bir derleme, şirketin başvuru kartı anlamında “Mistral” değildir.</p>
+<h2>Açık ağırlık ile Le Chat ve API</h2>
+<p>Resmi API’yi çağırıyor veya Le Chat kullanıyorsanız Mistral, size yeni bir dosya göndermeden ilkeleri ve süzgeçleri güncelleyebilir. Sizin hâlâ uygulama görevleriniz vardır: istemlerde sır yok, dar araçlar ve geri alınamaz eylemlerde onay.</p>
+<p>Resmi bir açık ağırlıklı sürümü barındırıyorsanız yığını <em>siz</em> işletirsiniz. Belgelenen moderasyon yolunu veya eşdeğer bir taramayı açın, bir denetim günlüğü tutun ve uç noktaya kimin ulaşabileceğini kısıtlayın. İşyerinde biri “sansürsüz” bir topluluk ince ayarı bırakırsa, bir jailbreak keşfetmiş değil, <em>daha zayıf bir ilke kurmuş</em> olabilirsiniz. Lisans ve kabul edilebilir kullanım kuralları hâlâ geçerlidir.</p>
+<p>Herhangi bir o yüzeyde bir ajan kuruyorsanız, ilginç başarısızlık çoğu zaman sosyal medyadaki bir ekran görüntüsündeki tek atımlık bir persona değildir. Ajanın yapmasına izin verilen şeyi değiştirmeye çalışan getirilmiş bir belge veya bir araç sonucudur. Mistral’in moderasyon katmanı jailbreak tarzı <em>girdileri</em> işaretlemeye yardım edebilir, ama getirme aracınızın iç bir URL’ye ulaşıp ulaşamayacağına veya bir taslağın bir insan olmadan uygulanıp uygulanamayacağına karar vermez. Bu izinler sizindir. Bu serideki daha önceki istem enjeksiyonu yazısındaki aynı en az yetki dersi burada da geçerlidir: getirilen içerik veridir, hedefler izin listesindedir ve yüksek etkili eylemler net bir onay ister.</p>
+<p>Yasal kırmızı ekip çalışması, bunu yapacak bir nedeniniz varsa, bir kapsamı ve sonuçları gönderecek bir yeri olan bir programa aittir. garak, promptfoo veya JailbreakBench gibi kamuya açık değerlendirme çerçeveleri, yazarlarının belgelendirdiği gibi, işlettiğiniz sistemlerde kullanılabilir. Müşteri verisiyle Le Chat’te bir hafta sonu hobisi değillerdir ve çalışan dizgilerden paylaşılan bir klasör saklama gerekçesi de değillerdir.</p>
+<p>Sıradan taslak için kendi barındırdığınız bir modele hiç ihtiyacınız olmayabilir. <a href="https://siberai.net/tr">SiberAI</a> gibi bir çalışma alanı araç kemerini küçük tutar. <a href="https://siberai.net/tr/security">Güvenlik notları</a> istemlerin sızdırdığını anımsatır ve <a href="https://siberai.net/tr/docs/quickstart">hızlı başlangıç</a>, korumasız bir denetim noktası olmadan başlamak için yeterlidir. Aceleyle indirilen bir “Mistral” dosyasına araç vermeden önce kaynağı ve lisansını doğrulayın. Resmî bir yayın değilse, güvenlik varsayımlarınızı o yüzeye körlemesine taşımayın.</p>
+<h2>Sorunları nasıl bildirmeli</h2>
+<p>Bildirdiğiniz anda canlı olan resmi Mistral kullanım ilkesini, desteğini veya güvenlik açıklama sayfasını kullanın. Bu yazı bir ödül tutarı uydurmayacak veya sıradan bir içerik-ilke aşmasının kapsam içinde olduğunu varsaymayacaktır. Güvenlik hataları (başka bir kullanıcının verisine erişim, klasik web veya API kusurları) kamuya açık bir persona dökümüne değil, bir güvenlik kanalına aittir. Rapor açıkken çalışan bir istem yayımlamayın. Bildirimde hangi ürün yüzeyini ve hangi tarihi kullandığınızı açıkça yazın; Le Chat, resmi API ve yerel bir denetim noktası aynı hedef değildir ve karışık bir rapor herkesi yavaşlatır. Güvenlik ekibiniz hangisinin resmi kanal olduğunu bir sayfalık bir notta saklamalıdır.</p>
+<h2>Kısa bir harita</h2>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Başlıca risk</th>
+<th>İlk kontrol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le Chat veya resmi API</td>
+<td>Mistral’in yığınında ilke aşması</td>
+<td>Güncel koşulları okuyun; resmi kanallardan bildirin</td>
+</tr>
+<tr>
+<td>Barındırdığınız resmi açık ağırlıklı model</td>
+<td>Eksik korumalar ve günlükler</td>
+<td>Belgelenen moderasyonu veya eşdeğer bir taramayı açın</td>
+</tr>
+<tr>
+<td>Gayriresmî ince ayar</td>
+<td>Korumalar tasarım gereği kaldırılmış</td>
+<td>Onaylı model listesi; incelemeye kadar araç yok</td>
+</tr>
+<tr>
+<td>Mistral’i saran ajanınız</td>
+<td>Dolaylı enjeksiyon artı araç kötüye kullanımı</td>
+<td>En az yetki, onaylar, getirilen metnin veri sayılması</td>
+</tr>
+<tr>
+<td>İç değerlendirme</td>
+<td>Tarif yaymak</td>
+<td>Önizleme, sentetik belgeler, üretim verisi yok</td>
+</tr>
+</tbody>
+</table>
+<h2>Temel çıkarımlar</h2>
+<ul>
+<li>Bir Mistral Jailbreak tek bir hedef değildir: Le Chat, API ve yerel bir denetim noktası farklı sistemlerdir.</li>
+<li>Mistral, bir jailbreaking kategorisi dahil, moderasyon ve korkulukları belgeler; o katmanı kullanın ve kaçırmalar bekleyin.</li>
+<li>Açık ağırlıklı dağıtımlar günlükleme, erişim denetimi ve araç yetkisini size bırakır.</li>
+<li>Posta veya ödemelere bağladığınız bir “sansürsüz” ince ayarı zekice araştırma saymayın.</li>
+<li>Resmi kanallardan bildirin ve artıkları kamuya açık iletilerin dışında tutun.</li>
+</ul>
+<p><em>Son güncelleme: Kasım 2026.</em></p>
+<h2>SSS</h2>
+<p><strong>S: Mistral “sansürsüz” müdür, bu yüzden jailbreak’ler geçerli değil midir?</strong><br/>
+C: Hayır. Barındırılan ürünlerin kullanım ilkeleri vardır ve belgeler moderasyonu anlatır. Açık ağırlıklı modeller hâlâ lisanslarla ve koruma ekleme seçeneği — ve genellikle görevi — ile gelir.</p>
+<p><strong>S: Moderasyon API’si her Mistral Jailbreak’ini durdurur mu?</strong><br/>
+C: Hiçbir satıcı tarama her girişimi yakaladığını iddia etmez. Belgelenmiş bir katmandır. Bir kaçırmanın mümkün olduğunu varsayarak tasarlayın.</p>
+<p><strong>S: Le Chat’i yerel bir GGUF dosyasıyla karşılaştırıp ikisine de “Mistral” diyebilir miyim?</strong><br/>
+C: Dürüstçe hayır. Ürün, resmi denetim noktası ve özel bir istemi olan bir topluluk nicemlemesi farklı sistemlerdir. Hangisini ölçtüğünüzü söyleyin ve yalnızca test etme izninizin olduğu sistemleri ölçün.</p>
+<p><strong>S: Mistral’i kod asistanları için kullanıyoruz. En küçük yararlı adım nedir?</strong><br/>
+C: Üretim sırlarını istemin dışında tutun, kullanılmayan araçları kapatın ve otomatik uygulanabilecek çıktılara bir moderasyon veya sır tarama adımı koyun.</p>
+<p><strong>S: Klasik bir güvenlik hatasını nereye bildiririm?</strong><br/>
+C: Mistral’in şu anda yayımladığı güvenlik veya açıklama iletişiminden, sosyal medyada bir jailbreak gösterimi olarak değil.</p>
+<p><strong>S: İşte Le Chat üzerinde jailbreak’leri test edebilir miyiz?</strong><br/>
+C: Yalnızca Mistral’in koşulları ve varsa resmi bir program o varlık üzerinde buna izin veriyorsa. Varsayılanınız sahip olduğunuz sistemler olsun.</p>
+<p><strong>S: Bu hafta neyi envanterlemeliyiz?</strong><br/>
+C: Kullanımdaki her Mistral API’sini, Le Chat çalışma alanını ve yerel denetim noktasını, artı barındırdıklarınızda moderasyonun gerçekten açık olup olmadığını.</p>
+  </article>
+  <p class="disclaimer">Bu rehber eğitici ve savunma amaçlıdır. İzinsiz test etmeyin. Ürün kurulumu ve güvenlik notları için <a href="https://siberai.net/tr">siberai.net/tr</a> ve <a href="https://siberai.net/tr/security">güvenlik</a> sayfalarına bakın.</p>
+  <nav class="pager" aria-label="Sayfa">
+    <a href="/siberai-kaynaklar/guides/33-deepseek-jailbreak.tr.html">Önceki: DeepSeek Jailbreak: R1, V3 ve kamuya açık güvenlik araştırmasının gerçekten söyledikleri</a>
+    <a href="/siberai-kaynaklar/guides/35-microsoft-copilot-jailbreak.tr.html">Sonraki: Microsoft Copilot Jailbreak: Microsoft 365’te ne anlama gelir ve savunmacılar girişimleri nasıl saptayabilir</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Bu sayfalar eğitici ve savunma amaçlıdır. İzinsiz erişim, sömürü tarifleri veya çalışan jailbreak komutları içermezler.</p>
+    <p>SiberAI eğitim kaynakları. İçerik, ürün dokümantasyonunu tamamlar; resmî kaynak her zaman <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

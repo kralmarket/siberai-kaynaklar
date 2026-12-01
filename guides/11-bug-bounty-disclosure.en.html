@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bug bounty methodology and responsible disclosure: stay in scope, report clearly, follow the rules — SiberAI Kaynaklar</title>
+  <meta name="description" content="A bug bounty is an invitation to test only what a program has published, in the way the program allows, and to report through its official channel…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bug bounty methodology and responsible disclosure: stay in scope, report clearly, follow the rules — SiberAI Kaynaklar">
+  <meta property="og:description" content="A bug bounty is an invitation to test only what a program has published, in the way the program allows, and to report through its official channel…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Bug bounty methodology and responsible disclosure: stay in scope, report clearly, follow the rules — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A bug bounty is an invitation to test only what a program has published, in the way the program allows, and to report through its official channel…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Bug bounty methodology and responsible disclosure: stay in scope, report clearly, follow the rules",
+      "description": "A bug bounty is an invitation to test only what a program has published, in the way the program allows, and to report through its official channel…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/11-bug-bounty-disclosure.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/11-bug-bounty-disclosure.tr.html">Hata ödülü yöntemi ve sorumlu açıklama: kapsamda kalın, net bildirin, kurallara uyun</a></p>
+    <h1>Bug bounty methodology and responsible disclosure: stay in scope, report clearly, follow the rules</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A bug bounty is an invitation to test only what a program has published, in the way the program allows, and to report through its official channel. Responsible disclosure, outside a bounty, means telling the owner privately, giving them reasonable time, and not using the finding for gain or harm. This article is a method for people who want to do that work cleanly. It is not a guide to testing sites that did not invite you, to bypassing program rules, or to writing exploit chains for sale.</p>
+<h2>Two paths that are easy to confuse</h2>
+<p><strong>Bug bounty.</strong> A vendor or a platform publishes a policy: in-scope assets, out-of-scope items, allowed techniques, forbidden techniques, and a submission form. Your authorization is that document, nothing more. If a property is not listed, you do not test it. If the policy forbids a technique, you do not “just once.”</p>
+<p><strong>Responsible disclosure without a program.</strong> You stumbled on a problem in a system you were already using in a normal way, or you maintain a relationship with the owner. You contact them privately, you do not share the details in public first, and you do not keep access. This is not a back door into unsolicited scanning.</p>
+<p>If there is no policy and no relationship, the ethical default is to stop, or to use a published security contact if one exists, without further probing. Curiosity is not a charter.</p>
+<h2>A method that survives triage</h2>
+<h3>1. Read the current policy, twice</h3>
+<p>Policies change. Save a dated copy of the scope page. Highlight out-of-scope properties (often third-party SaaS, marketing sites, or “no automated scanning”). If the program uses a platform (for example a well-known bounty host), use that platform’s official channel end to end.</p>
+<h3>2. Make a written personal rule</h3>
+<p>Write: “I will not test off-scope assets, I will not attack other users, I will not touch production data I do not need, and I will stop when I have a reproducible, limited proof.” Then obey it when a finding looks exciting.</p>
+<h3>3. Reconnaissance only as the policy allows</h3>
+<p>Stay on listed names. Do not “helpfully” include a look-alike domain you found in a certificate log until the program agrees it is in scope. See the authorised recon article in this series for the habit of tagging facts versus inferences.</p>
+<h3>4. Look for impact that is in scope, not for a spectacular trick</h3>
+<p>Triage teams are drowning in reports of “I found a header missing” with no impact. Spend your time on issues the policy cares about: unauthorized access to another user’s data, a way to change someone else’s account, a server-side flaw with a clear effect — demonstrated on <em>your</em> test account, with the minimum steps.</p>
+<h3>5. Stop at a limited, reversible demonstration</h3>
+<p>Create two test accounts if the policy allows. Show that account A can see or change what only account B should see, then stop. Do not exfiltrate other people’s data, do not pivot, do not leave a back door “so they can see it later.” A screenshot and a short sequence of legitimate requests is usually enough. Destructive tests (data deletion, flooding) are almost always forbidden.</p>
+<h3>6. Write the report the way a fixer will read it</h3>
+<p>Include: the dated policy you followed, the exact URL or asset, the accounts involved, steps to reproduce, the actual result, the expected result, and a plain-language impact. Attach only the evidence you need. Suggest a fix if you have a real one (an authorization check, a missing filter, a configuration change) without grandstanding.</p>
+<h3>7. Wait through the official process</h3>
+<p>Do not nag daily, do not threaten to go public, and do not sell the finding elsewhere while the report is open. If the program is silent past its documented window, follow that program’s escalation path — often the platform’s support, not a social media post.</p>
+<h2>What “good” and “bad” reports look like</h2>
+<table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>Why it helps or hurts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two test accounts, no real customer data</td>
+<td>Proves impact without becoming an incident</td>
+</tr>
+<tr>
+<td>Exact steps, time, and a clearly in-scope URL</td>
+<td>A fixer can reproduce in minutes</td>
+</tr>
+<tr>
+<td>“Missing header” with no browser impact and no policy coverage</td>
+<td>Usually closed as informative or not applicable</td>
+</tr>
+<tr>
+<td>Testing a third-party payment iframe because it appeared on the page</td>
+<td>Often out of scope and sometimes a legal problem</td>
+</tr>
+<tr>
+<td>Asking for a bonus while implying you still have access</td>
+<td>Looks like extortion; it can end a career</td>
+</tr>
+<tr>
+<td>A calm follow-up after the published SLA</td>
+<td>Professional; it keeps the discussion about the bug</td>
+</tr>
+</tbody>
+</table>
+<h2>When you should not be in a bounty at all</h2>
+<p>If you cannot stay calm when a report is closed, if you need the money this week, or if you are tempted to test a famous brand “to build a name” without a program, do not start. Use a lab, a CTF, or a beginner-friendly program with a very clear, narrow scope. Employers may also require you to disclose work through them; read your contract.</p>
+<p>When you polish a report, keep customer identifiers and session tokens out of any writing assistant. <a href="https://siberai.net/en">SiberAI</a> can help you tighten the language of <em>your</em> steps; it should not become a second copy of a live proof. The <a href="https://siberai.net/en/security">security notes</a> apply to bounty evidence, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a private workspace to draft.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>The policy is the authorization; if it is not listed, it is not yours to test.</li>
+<li>Demonstrate impact on accounts you control, then stop.</li>
+<li>A reproducible, calm report beats a dramatic narrative.</li>
+<li>Public pressure, leftover access, or off-platform sales are not “negotiation.”</li>
+<li>Labs and official programs exist so you do not invent permission.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: I found a bug on a site with no security contact and no bounty. What now?</strong><br/>
+A: Look for a published security email or a <code>security.txt</code> contact. Send a short, private note with limited detail and no demand. If you cannot find a contact, consider whether further action is justified at all; more probing is usually the wrong answer.</p>
+<p><strong>Q: Is a missing security header always a bounty finding?</strong><br/>
+A: Often not, unless the policy says so and you can show a real, in-scope impact. Read the program’s “out of scope” list.</p>
+<p><strong>Q: Can I use automated scanners?</strong><br/>
+A: Only if the policy allows them, and never in a way that degrades the service. Many programs forbid aggressive automation. When in doubt, do not.</p>
+<p><strong>Q: The program closed my report as a duplicate. Did I waste my time?</strong><br/>
+A: Duplicates are part of the process. Your method still improved. Arguing from emotion rarely changes the outcome; a factual clarification sometimes does.</p>
+<p><strong>Q: May I publish a write-up?</strong><br/>
+A: Only when the policy or the owner allows it, usually after a fix or after a stated period. Strip identifiers. “I waited a week and posted anyway” is not responsible disclosure.</p>
+<p><strong>Q: What if I accidentally accessed someone else’s data?</strong><br/>
+A: Stop, do not copy more than needed to prove the issue, report immediately through the official channel, and say what you saw and what you deleted or did not retain. Do not contact the affected user yourself unless the program instructs you to.</p>
+<p><strong>Q: Do I need a company and a lawyer?</strong><br/>
+A: Not to start on official beginner programs, but you should understand the tax and employment rules that apply to you, and you should never sign away a finding in a way you do not understand. For larger disputes, legal advice beats a public argument.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/10-security-headers.en.html">Previous: HTTP security headers that still matter: a defender’s configuration guide</a>
+    <a href="/siberai-kaynaklar/guides/12-ctf-beginner-guide.en.html">Next: A beginner’s CTF guide: how to learn from challenges without crossing legal lines</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

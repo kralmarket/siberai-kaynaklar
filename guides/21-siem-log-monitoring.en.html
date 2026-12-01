@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIEM and log monitoring basics: what to collect, what to query, and how not to drown — SiberAI Kaynaklar</title>
+  <meta name="description" content="A SIEM (security information and event management) system is a place where logs and alerts from different systems can be stored, searched and, sometimes…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SIEM and log monitoring basics: what to collect, what to query, and how not to drown — SiberAI Kaynaklar">
+  <meta property="og:description" content="A SIEM (security information and event management) system is a place where logs and alerts from different systems can be stored, searched and, sometimes…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SIEM and log monitoring basics: what to collect, what to query, and how not to drown — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A SIEM (security information and event management) system is a place where logs and alerts from different systems can be stored, searched and, sometimes…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "SIEM and log monitoring basics: what to collect, what to query, and how not to drown",
+      "description": "A SIEM (security information and event management) system is a place where logs and alerts from different systems can be stored, searched and, sometimes…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/21-siem-log-monitoring.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/21-siem-log-monitoring.tr.html">SIEM ve günlük izleme temelleri: ne toplanır, ne sorgulanır ve boğulmamak</a></p>
+    <h1>SIEM and log monitoring basics: what to collect, what to query, and how not to drown</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A SIEM (security information and event management) system is a place where logs and alerts from different systems can be stored, searched and, sometimes, correlated. It is not magic, and it is not useful if nobody can name a question it should answer. This guide covers a modest pipeline: which logs matter, how to keep them trustworthy, a starter set of questions, and how to avoid an alert pile nobody reads. Work only on systems you are authorized to monitor. This is not a guide to covertly watching other people’s networks.</p>
+<h2>Start with questions, not with a product</h2>
+<p>Buy or build a SIEM after you can finish this sentence: “If we had to investigate a stolen password, a public bucket, or a privileged group change, which records would we need, and how old may they be?” If you cannot answer that, a new console will only give you a more expensive place to be confused.</p>
+<p>Three jobs show up in almost every small estate:</p>
+<ul>
+<li><strong>Prove what happened</strong>, after an incident or an audit question.</li>
+<li><strong>Notice a small class of high-value changes</strong> in time to act (privileged access, public exposure, failed administrative sign-in bursts <em>on your systems</em>).</li>
+<li><strong>Keep the records</strong> long enough, and protected enough, that they can still be read.</li>
+</ul>
+<p>A spreadsheet and a vendor’s official log export can be a first SIEM. A famous platform with no retention and no owner is not. Product choice can wait a quarter if you can already run the questions on an official export. If you cannot, the gap is usually a missing source or a missing reviewer, not the colour of a dashboard. Write that distinction down; it will stop a needless purchase and it will not hide a real hole. Review unused rules each quarter and close the ones nobody can explain.</p>
+<h2>What to collect first</h2>
+<p>Collect less, but collect it well:</p>
+<ol>
+<li><strong>Identity and access.</strong> Sign-in success and failure, MFA enrol or unenrol, privileged group or role changes, and administrative API calls in the cloud or the directory you run.</li>
+<li><strong>Control-plane and storage changes.</strong> Who made an object public, who attached a wide policy, who disabled logging. This matches the cloud and Active Directory articles earlier in this series.</li>
+<li><strong>Critical application and web server logs</strong> for the services that handle money or personal data — with a retention and access policy, because those logs often contain personal data themselves.</li>
+<li><strong>Endpoint or server security logs</strong> you already have (official vendor agents you chose), not a zoo of unofficial scripts.</li>
+</ol>
+<p>Network flow records can come later. Full packet capture does not belong in a daily SIEM; the Wireshark article already explained why traces are a microscope, not a haystack.</p>
+<h2>Make the pipeline trustworthy</h2>
+<ul>
+<li>Time must be synchronised (NTP or the platform equivalent). A log with the wrong clock is an argument, not evidence.</li>
+<li>The store should be harder to edit than the source. If a domain admin can silently clear both, you do not have a record.</li>
+<li>Access to the SIEM is privileged. MFA, a short list of viewers, and a log of who queried what — especially for data that includes personal information.</li>
+<li>Test a restore or a re-query after a retention change. “We thought we kept 90 days” is a painful sentence.</li>
+</ul>
+<h2>A starter set of questions, not a signature pack</h2>
+<p>Write ten queries you can run this month, in ordinary language, then in the product’s language:</p>
+<ul>
+<li>Who joined a privileged group, or received an administrator role, in the last week?</li>
+<li>Which identities failed administrative sign-in more than a threshold you chose, on systems you own?</li>
+<li>Who changed a storage policy to public, or disabled a public-access block?</li>
+<li>Which MFA unenrolments or recovery-code uses happened for privileged users?</li>
+<li>Which new API keys or access keys were created?</li>
+</ul>
+<p>Tune thresholds with your own baseline. A university lab at term start does not look like a three-person company at night. Do not import a public “threat pack” you do not understand; noisy rules train people to ignore the console.</p>
+<h2>A comparison for first steps</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>When it is enough</th>
+<th>When it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local logs only, seven-day default</td>
+<td>A typo you noticed the same afternoon</td>
+<td>An incident discovered next month</td>
+</tr>
+<tr>
+<td>Official log export into a bucket you control</td>
+<td>You can already query the questions above</td>
+<td>Nobody is assigned to look, or the bucket is world-readable</td>
+</tr>
+<tr>
+<td>A SIEM with ten written questions and an on-call owner</td>
+<td>Most small and mid-size programmes</td>
+<td>Rules nobody can explain, 4,000 alerts a day</td>
+</tr>
+<tr>
+<td>“AI will tell us” with no inventory</td>
+<td>A demo</td>
+<td>You cannot say what was collected or who saw it</td>
+</tr>
+</tbody>
+</table>
+<p>When you document those ten questions, keep raw logs and personal identifiers out of casual chat. <a href="https://siberai.net/en">SiberAI</a> can help you turn the list into a short monitoring standard. The <a href="https://siberai.net/en/security">security notes</a> exist because log excerpts leak, and the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<p>A weekly fifteen-minute review of the same questions beats a quarterly panic. Write who did the review and whether any item was a true finding or a noisy rule. That tiny record is how a SIEM stays honest, and how you justify the next incremental improvement instead of a full replacement.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Questions and retention come before the product logo.</li>
+<li>Collect identity, control-plane, and a few critical application logs first, and protect the store.</li>
+<li>Synchronise time, restrict access, and test that you can still query last month.</li>
+<li>Ten owned queries beat a thousand unexplained rules.</li>
+<li>Monitor only systems you are authorized to watch.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Do we need a SIEM to be “compliant”?</strong><br/>
+A: Some standards ask for centralised, protected logs and a review habit. They do not all require a particular brand. Ask your auditor what evidence they want, then design the smallest system that can produce it.</p>
+<p><strong>Q: How long should we keep logs?</strong><br/>
+A: Long enough for your incident and legal questions, and no longer than your privacy policy allows. Many teams start at 30–90 days for detailed logs and longer for a thinner audit trail. Write the number down.</p>
+<p><strong>Q: Can we send everything and filter later?</strong><br/>
+A: That is how bills and privacy problems grow. Start with the high-value sources, then add.</p>
+<p><strong>Q: What about home labs?</strong><br/>
+A: A local event log and a small search tool is enough to learn queries. Do not point a production SIEM at a network you do not own, and do not ingest other people’s data “for practice.”</p>
+<p><strong>Q: Are alerts and tickets the same thing?</strong><br/>
+A: An alert should become a ticket only when a person or a well-tested rule decides it is worth a human. Otherwise the queue dies.</p>
+<p><strong>Q: Does this replace endpoint detection?</strong><br/>
+A: No. Host tools and a SIEM answer different questions. They should share time stamps and identity names so a person can join the story.</p>
+<p><strong>Q: Where do we start this month?</strong><br/>
+A: Turn on official admin and sign-in logs, send them to a store only two people can delete, and run the privileged-group query once a week.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/20-threat-modeling-stride.en.html">Previous: Threat modeling with STRIDE: a lightweight method teams actually finish</a>
+    <a href="/siberai-kaynaklar/guides/22-mobile-security-masvs.en.html">Next: Mobile app security testing with OWASP MASVS: a legal, defensive path</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

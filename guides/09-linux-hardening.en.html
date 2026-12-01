@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux hardening for a single server: a practical baseline you can actually maintain — SiberAI Kaynaklar</title>
+  <meta name="description" content="A maintainable baseline beats a one-off “lockdown script” you cannot explain. For a single Linux server you operate — a lab VM or a modest production host —…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Linux hardening for a single server: a practical baseline you can actually maintain — SiberAI Kaynaklar">
+  <meta property="og:description" content="A maintainable baseline beats a one-off “lockdown script” you cannot explain. For a single Linux server you operate — a lab VM or a modest production host —…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Linux hardening for a single server: a practical baseline you can actually maintain — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A maintainable baseline beats a one-off “lockdown script” you cannot explain. For a single Linux server you operate — a lab VM or a modest production host —…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Linux hardening for a single server: a practical baseline you can actually maintain",
+      "description": "A maintainable baseline beats a one-off “lockdown script” you cannot explain. For a single Linux server you operate — a lab VM or a modest production host —…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/09-linux-hardening.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/09-linux-hardening.tr.html">Tek bir sunucu için Linux sıkılaştırma: gerçekten sürdürebileceğiniz pratik bir taban</a></p>
+    <h1>Linux hardening for a single server: a practical baseline you can actually maintain</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A maintainable baseline beats a one-off “lockdown script” you cannot explain. For a single Linux server you operate — a lab VM or a modest production host — start with updates, a non-root daily user, SSH keys instead of passwords, a host firewall that denies unexpected inbound traffic, unused services turned off, logs you actually read, and backups you have restored once. This is a hardening guide for administrators, not a playbook for attacking a server you do not run.</p>
+<h2>Scope and honesty</h2>
+<p>This baseline assumes you have legitimate administrative access, you can take a snapshot or a backup first, and you know what the machine is <em>for</em>. A web server, a jump host and a workstation need slightly different ports. If you do not know why a service is listening, find out before you delete it; if you cannot find out, isolate the host and ask, rather than breaking a production dependency in the name of security.</p>
+<p>Do this work in a maintenance window when the host matters to other people. In a lab, take a snapshot and practice the whole list until the machine still does its job afterwards.</p>
+<h2>A baseline you can finish in an afternoon</h2>
+<h3>1. Record the starting state</h3>
+<p>Write the distribution and version, the hostname, the role, and the output of a local listener list (<code>ss</code> or the equivalent). Photograph or copy the current firewall rules. If you cannot restore this state, you do not start changing it.</p>
+<h3>2. Apply updates and set a sensible update habit</h3>
+<p>Install current security updates. Decide whether unattended upgrades for security patches are appropriate for this host, or whether you will patch on a calendar you actually keep. Neither is “set and forget”: both need a way to notice a failed update.</p>
+<h3>3. Stop living as root</h3>
+<p>Create a named sudo user for daily work. Disable direct password login as root over SSH once you have confirmed that your user can still obtain privileges. Shared root passwords in a chat are not a procedure.</p>
+<h3>4. SSH: keys, no surprise ports as your only defence</h3>
+<p>Prefer SSH public keys, a current protocol, and a configuration that rejects empty passwords. Moving the port to a non-standard number is not a substitute for keys and a firewall; at best it reduces some of the noise. If you add a second factor for SSH, use a method you can still recover from when a phone is lost. Keep a documented break-glass path that is not a sticky note on the monitor.</p>
+<h3>5. A host firewall that matches the role</h3>
+<p>Allow inbound only what the role needs (for example SSH from a management network, and 443 if it is a web server). Default deny the rest. Outbound policy is a later tightening; do not invent a complex egress maze on day one if you will not be able to debug it. Test the allowed paths <em>before</em> you disconnect.</p>
+<h3>6. Turn off what you do not run</h3>
+<p>Remove or disable unused packages and services that listen. A forgotten database bound to all interfaces is a more common story than a novel kernel exploit. Every remaining listener should have a name in your notes.</p>
+<h3>7. Time, logs, and a place they can live</h3>
+<p>Synchronise time. Keep authentication and sudo logs. Forward logs off the host if you can; an attacker who lands on the only copy of the log can tidy up after themselves. Look at those logs once on a quiet day so that the first time you open them is not during an incident.</p>
+<h3>8. Backups you have restored</h3>
+<p>A backup that has never been restored is a rumour. Restore a file, or a whole lab VM, once. Encrypt backups in transit and at rest when they leave the host, and do not store the backup key next to the archive.</p>
+<h3>9. Automatic leftovers: cron, tokens, and debug flags</h3>
+<p>Check cron, systemd timers, and application <code>.env</code> files for secrets and for debug modes left on. Rotate any secret that was ever in a ticket or a screenshot. The password article in this series applies to service accounts too.</p>
+<h3>10. Re-read the listener list</h3>
+<p>Compare it with step 1. If something new is listening, explain it. If something required has vanished, you are not finished.</p>
+<h2>Why “more tools” is not a baseline</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Worth adding early?</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Updates + known user + SSH keys + host firewall</td>
+<td>Yes, always</td>
+<td>This <em>is</em> the baseline</td>
+</tr>
+<tr>
+<td>Log forwarding</td>
+<td>Yes, as soon as you have somewhere to send them</td>
+<td>A second system you also protect</td>
+</tr>
+<tr>
+<td>Unattended security upgrades</td>
+<td>Often yes on a simple host</td>
+<td>You must notice failures</td>
+</tr>
+<tr>
+<td>Mandatory access control (AppArmor/SELinux)</td>
+<td>Valuable, not first-hour work</td>
+<td>Learn the policy for <em>this</em> role before you enforce it in production</td>
+</tr>
+<tr>
+<td>External scanners and heavy agents</td>
+<td>Later</td>
+<td>After the host still does its job and you can explain the agent</td>
+</tr>
+<tr>
+<td>Exotic kernel tweaks copied from a forum</td>
+<td>No, not as a starter set</td>
+<td>Change one thing you can measure, not twenty you cannot</td>
+</tr>
+</tbody>
+</table>
+<h2>A note on shared and cloud images</h2>
+<p>If the host was born from a public image, change every default credential, remove vendor SSH keys you do not recognise, and check whether a metadata service or a default user is still reachable in a way you did not intend. Cloud security groups are not a reason to skip the host firewall, and the host firewall is not a reason to leave a security group open to the world.</p>
+<p>When you write a short hardening record for the next administrator, keep the actual key material out of the document. <a href="https://siberai.net/en">SiberAI</a> can help you turn the ten steps above into a team runbook in plain language. Do not paste <code>sshd_config</code> files that contain comments about real jump-host addresses if the note will live in a chat. The <a href="https://siberai.net/en/security">security page</a> is relevant whenever a configuration file might contain a secret; the <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough if you only need a writing workspace.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Snapshot or backup first; write the starting listeners down.</li>
+<li>Updates, a named user, SSH keys, a deny-by-default host firewall, and no unused services are the core.</li>
+<li>Logs need a second home, and backups need a test restore.</li>
+<li>Fancy controls come after the host still does its job and you can explain the policy.</li>
+<li>The last step is to compare the listener list with the first step.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Should I disable SSH password authentication on day one?</strong><br/>
+A: Yes, once you have confirmed key-based access and a recovery path. Do not disable it in the same change in which you also risk locking yourself out of the console.</p>
+<p><strong>Q: Is a web application firewall a substitute for this baseline?</strong><br/>
+A: No. A WAF does not patch the operating system or remove a forgotten listener.</p>
+<p><strong>Q: Can I apply a 200-line “CIS style” script in one go?</strong><br/>
+A: Prefer a baseline you understand, then add controls from a recognised standard in batches you can test. A script that breaks sudo at 02:00 is not hardening; it is an outage.</p>
+<p><strong>Q: Do I need antivirus on a Linux server?</strong><br/>
+A: It depends on the role and on your organisation’s policy. It does not replace updates, least privilege, and careful listening ports.</p>
+<p><strong>Q: How often should I revisit the baseline?</strong><br/>
+A: After each role change, after a serious patch, and on a calendar you keep — quarterly is a reasonable minimum for a quiet host.</p>
+<p><strong>Q: What if I manage many servers?</strong><br/>
+A: Turn this list into code (configuration management) rather than logging into each one. The principles stay the same: measured changes, recorded state, tested backups.</p>
+<p><strong>Q: Is putting the server behind a VPN enough?</strong><br/>
+A: A management VPN is a good extra layer. It does not excuse default passwords, open package updates, or a database published to every interface on the VPN.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/08-incident-response.en.html">Previous: Incident response checklist: the first 24 hours without making the damage worse</a>
+    <a href="/siberai-kaynaklar/guides/10-security-headers.en.html">Next: HTTP security headers that still matter: a defender’s configuration guide</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

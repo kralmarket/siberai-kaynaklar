@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a legal home lab: VMs, DVWA and safe practice on TryHackMe or Hack The Box — SiberAI Kaynaklar</title>
+  <meta name="description" content="A home lab is a place you fully control, isolated from the rest of your network, where deliberately weak applications can be studied without putting anyone…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building a legal home lab: VMs, DVWA and safe practice on TryHackMe or Hack The Box — SiberAI Kaynaklar">
+  <meta property="og:description" content="A home lab is a place you fully control, isolated from the rest of your network, where deliberately weak applications can be studied without putting anyone…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Building a legal home lab: VMs, DVWA and safe practice on TryHackMe or Hack The Box — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A home lab is a place you fully control, isolated from the rest of your network, where deliberately weak applications can be studied without putting anyone…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "Building a legal home lab: VMs, DVWA and safe practice on TryHackMe or Hack The Box",
+      "description": "A home lab is a place you fully control, isolated from the rest of your network, where deliberately weak applications can be studied without putting anyone…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/02-legal-home-lab.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/02-legal-home-lab.tr.html">Yasal bir ev laboratuvarı kurmak: sanal makineler, DVWA ve TryHackMe veya Hack The Box’ta güvenli pratik</a></p>
+    <h1>Building a legal home lab: VMs, DVWA and safe practice on TryHackMe or Hack The Box</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A home lab is a place you fully control, isolated from the rest of your network, where deliberately weak applications can be studied without putting anyone else at risk. Start with a hypervisor, a host-only or internal virtual network, a Linux guest, and one official vulnerable app such as DVWA or OWASP Juice Shop. Use TryHackMe or Hack The Box for structured, invited practice. Do not expose lab ports to the internet, do not scan past your lab, and treat snapshots as your undo button. This is a setup and hygiene guide, not a catalogue of attacks.</p>
+<h2>Why isolation is the first design decision</h2>
+<p>The point of a lab is to make mistakes in a box that cannot wander. A virtual machine that shares your home Wi-Fi, has a bridged adapter, and publishes a weak web app on all interfaces is not a lab. It is an unpatched server on a network that also holds phones, laptops and, sometimes, a neighbour’s traffic.</p>
+<p>Write the design down before you click “install”:</p>
+<ol>
+<li>The lab network is not the family or office network.</li>
+<li>Vulnerable applications listen only on that lab network.</li>
+<li>The hypervisor host is kept updated and is not itself the vulnerable target.</li>
+<li>Snapshots exist <em>before</em> you install anything messy.</li>
+<li>When you are done for the day, the guests are shut down, not left accepting connections.</li>
+</ol>
+<p>If you cannot satisfy those five points, delay the weak applications and fix the network first.</p>
+<h2>Definitions you will actually use</h2>
+<ul>
+<li><strong>Hypervisor.</strong> Software that runs virtual machines. Type-2 tools such as VirtualBox or a desktop hypervisor run on top of your everyday operating system and are enough for a first lab.</li>
+<li><strong>Host-only / internal network.</strong> A virtual switch that reaches the host and the guests, or only the guests, and does not route to the internet or to other physical LAN hosts unless you deliberately add that path.</li>
+<li><strong>NAT adapter.</strong> Useful when a guest needs to fetch packages. It should not be the only adapter on a machine that also runs DVWA, and it should not forward lab ports inward from the internet.</li>
+<li><strong>Snapshot.</strong> A restore point. Take one after a clean OS install, and again after the vulnerable app is installed and confirmed to be reachable only on the lab network.</li>
+<li><strong>Intentionally vulnerable application.</strong> A project <em>designed</em> for learning, such as DVWA or OWASP Juice Shop, installed from its official documentation, with default credentials changed on any interface that might be reachable outside the lab (in a well-built lab, that should be none).</li>
+</ul>
+<h2>A practical build order</h2>
+<h3>1. Prepare the host</h3>
+<p>Update the computer that will run the hypervisor. Create a dedicated folder for virtual disks, not on a nearly full system drive. Disable any habit of “just forwarding a port so I can reach the lab from work.” Remote access to a weak app is how labs become incidents.</p>
+<h3>2. Create the virtual network first</h3>
+<p>In the hypervisor, define a host-only or internal network with a small private range you will remember (for example a <code>192.168.56.0/24</code> style network that does not collide with your real LAN). Write the range in the lab journal. Then create the first guest <em>attached to that network</em>. Add a second NAT adapter only if the guest must install packages, and remove or disable it later if you want a fully offline target.</p>
+<h3>3. Install a boring, updated Linux guest</h3>
+<p>Debian or Ubuntu Server is a good default. Use a non-root daily user, SSH keys that work only from the host or from another lab guest, and a unique password stored in a password manager. This guest can later hold DVWA or Juice Shop in Docker or as a package, following the project’s current docs. Do not hunt for old “one-click hack lab” images of unknown origin.</p>
+<h3>4. Install one official practice application</h3>
+<p>Pick one:</p>
+<ul>
+<li><strong>DVWA</strong> (Damn Vulnerable Web Application) if you want a PHP and MySQL style teaching app with documented difficulty levels, installed from the project’s own repository and documentation.</li>
+<li><strong>OWASP Juice Shop</strong> if you prefer a modern JavaScript application with a clear official getting-started path.</li>
+</ul>
+<p>Complete the official install, then prove reachability from the host browser <em>via the lab address only</em>. If the app answers on a physical LAN address, you have a misconfiguration: fix the bind address or the adapter before you do anything else.</p>
+<h3>5. Add a second guest only when the first is stable</h3>
+<p>A separate “analyst” Linux guest on the same lab network is useful so you are not scanning from the same machine that serves the app. Keep both on the isolated network. This is also the right moment to practice <strong>authorized</strong> network inventory against addresses you allocated — and only those addresses.</p>
+<h3>6. Optional: invited online platforms</h3>
+<p>TryHackMe and Hack The Box provide legal targets under their terms. Use a normal account, stay inside their environments, and do not copy those targets onto a public server. They complement a home lab; they do not replace isolation at home. Official starting paths are enough for the first month.</p>
+<h2>A comparison you can decide from</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>What you control</th>
+<th>Best first use</th>
+<th>Main risk if sloppy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local VMs + DVWA or Juice Shop</td>
+<td>Almost everything: network, snapshots, uptime</td>
+<td>Learning HTTP, accounts, and defensive fixes on an app you installed</td>
+<td>Bridged networking or port forwards that publish the weak app</td>
+</tr>
+<tr>
+<td>TryHackMe browser / VPN lab</td>
+<td>The platform’s ranges and rules</td>
+<td>Guided beginner paths and a clock you will actually follow</td>
+<td>Treating platform permission as permission to scan unrelated internet hosts</td>
+</tr>
+<tr>
+<td>Hack The Box starting content</td>
+<td>Official machines in their lab</td>
+<td>Slightly more open-ended practice after the first guided rooms</td>
+<td>Spoilers, credential reuse, or tunneling lab access in unsafe ways</td>
+</tr>
+<tr>
+<td>A spare physical PC on a dedicated switch</td>
+<td>Hardware and a very clear “this cable is the lab” story</td>
+<td>Later, when VMs feel limiting</td>
+<td>Plugging the weak box into the house switch “just for a minute”</td>
+</tr>
+</tbody>
+</table>
+<p>Start with the first row. Add a platform account in week two or three, not on day one.</p>
+<h2>Daily hygiene that keeps the lab legal and dull (in a good way)</h2>
+<ol>
+<li>Confirm the guest IP is in your written lab range before you open a browser.</li>
+<li>After each session, shut the guests down. A weak app that runs all night is a gift to whatever else is on a mis-attached network.</li>
+<li>Keep a changelog: packages installed, default passwords replaced, ports observed with <code>ss</code> on the guest itself.</li>
+<li>Never point a scanner at your default gateway, your ISP’s address, or a cloud VM you opened “to be reachable.”</li>
+<li>If you take screenshots for notes, blur tokens and home network details. A lab journal can still leak a Wi-Fi name or an API key.</li>
+<li>When a platform or a vendor publishes a revised install guide, prefer that over a year-old blog post.</li>
+</ol>
+<h2>What this lab is not for</h2>
+<p>It is not a place to build malware, to store other people’s data, or to replay techniques against a production site “because it worked in DVWA.” It is also not a substitute for written authorization at work. A successful local exercise should end with a defensive note: which control would have made the issue boring on a real system.</p>
+<p>If you keep study notes or ask a model to rephrase a lab report, keep host names and credentials out of the prompt. <a href="https://siberai.net/en">SiberAI</a> can help you turn a messy journal page into a clearer checklist, and the <a href="https://siberai.net/en/security">security page</a> is a reminder to treat keys and logs as sensitive even when you are only studying. You do not need a special “lab AI integration”; a short local note and, if you use the product, the ordinary <a href="https://siberai.net/en/docs/quickstart">quickstart</a> are enough.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Isolation is the architecture, not an afterthought.</li>
+<li>Official, maintained practice apps beat mystery images from the internet.</li>
+<li>Snapshots and a written address range will save the weekend you break the guest.</li>
+<li>TryHackMe and Hack The Box are invited environments; your home router is not.</li>
+<li>Every lab session should end with the guests off and a sentence about the defensive lesson.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Can I run DVWA in Docker on my laptop without a VM?</strong><br/>
+A: You can, but only if the bind address stays on a loopback or an isolated interface you understand. A published port on <code>0.0.0.0</code> on a café Wi-Fi is a common, avoidable failure. A VM with a host-only network is harder to get wrong.</p>
+<p><strong>Q: Do I need a second physical computer?</strong><br/>
+A: Not at the beginning. A modest laptop and a hypervisor are enough. Add hardware later if you want a dedicated switch and a very obvious physical separation.</p>
+<p><strong>Q: Is it all right to give the lab VM internet access?</strong><br/>
+A: For updates and official image pulls, a NAT adapter is reasonable. Do not combine that with a weak application listening on every interface, and do not set up inbound port forwarding from the public internet.</p>
+<p><strong>Q: Which should I install first, DVWA or Juice Shop?</strong><br/>
+A: Whichever official guide you will actually finish. One application, documented and isolated, is better than three half-installed stacks.</p>
+<p><strong>Q: Can I practice against my own home router or a cloud trial server?</strong><br/>
+A: Your router often sits on a network that other people use, and breaking it can take the household offline. A cloud server is in scope only if you own it <em>and</em> you have not accidentally left it open to the world with a weak app. Prefer local isolation.</p>
+<p><strong>Q: How do I know the lab is not reachable from the LAN?</strong><br/>
+A: From a device that is <em>not</em> in the lab, the lab addresses should not answer. From the guest, <code>ss</code> should show the app bound to the lab interface or localhost, not to every address. If a phone on Wi-Fi can open the vulnerable page, rebuild the network.</p>
+<p><strong>Q: What if a practice platform asks me to connect a VPN?</strong><br/>
+A: Use the official client, read the current documentation, and disconnect when the session ends. The VPN is a path into <em>their</em> lab, not a licence to scan anything else that becomes reachable.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/01-ethical-hacking-roadmap.en.html">Previous: Ethical hacking roadmap for beginners: skills, legal boundaries and a 90-day plan</a>
+    <a href="/siberai-kaynaklar/guides/03-owasp-top-10.en.html">Next: OWASP Top 10 explained for defenders: what each risk means and how to prevent it</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

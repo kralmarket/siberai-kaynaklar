@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is an LLM jailbreak? Jailbreak vs prompt injection and the ChatGPT DAN era — SiberAI Kaynaklar</title>
+  <meta name="description" content="A jailbreak is an attempt to make a large language model ignore its safety policy and produce a disallowed answer. Prompt injection is a different failure…">
+  <link rel="canonical" href="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What is an LLM jailbreak? Jailbreak vs prompt injection and the ChatGPT DAN era — SiberAI Kaynaklar">
+  <meta property="og:description" content="A jailbreak is an attempt to make a large language model ignore its safety policy and produce a disallowed answer. Prompt injection is a different failure…">
+  <meta property="og:url" content="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html">
+  <meta property="og:site_name" content="SiberAI Kaynaklar">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What is an LLM jailbreak? Jailbreak vs prompt injection and the ChatGPT DAN era — SiberAI Kaynaklar">
+  <meta name="twitter:description" content="A jailbreak is an attempt to make a large language model ignore its safety policy and produce a disallowed answer. Prompt injection is a different failure…">
+  <link rel="stylesheet" href="/siberai-kaynaklar/assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html">
+  <link rel="alternate" hreflang="tr" href="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.tr.html">
+  <link rel="alternate" hreflang="x-default" href="https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siberai.net#org",
+      "name": "SiberAI",
+      "url": "https://siberai.net"
+    },
+    {
+      "@type": "Article",
+      "headline": "What is an LLM jailbreak? Jailbreak vs prompt injection and the ChatGPT DAN era",
+      "description": "A jailbreak is an attempt to make a large language model ignore its safety policy and produce a disallowed answer. Prompt injection is a different failure…",
+      "inLanguage": "en",
+      "url": "https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html",
+      "mainEntityOfPage": "https://kralmarket.github.io/siberai-kaynaklar/guides/25-llm-jailbreak-explained.en.html",
+      "author": {
+        "@id": "https://siberai.net#org"
+      },
+      "publisher": {
+        "@id": "https://siberai.net#org"
+      },
+      "isPartOf": {
+        "@id": "https://kralmarket.github.io/siberai-kaynaklar/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/siberai-kaynaklar/">SiberAI <span>Kaynaklar</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+      <a href="https://siberai.net/en">Official site</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/siberai-kaynaklar/">Home</a> ·
+    <a href="/siberai-kaynaklar/#guides-en">Guides</a>
+  </nav>
+  <header class="article-head">
+    <p class="lang-switch">Türkçe: <a href="/siberai-kaynaklar/guides/25-llm-jailbreak-explained.tr.html">LLM jailbreak nedir? Jailbreak ile istem enjeksiyonu farkı ve ChatGPT DAN dönemi</a></p>
+    <h1>What is an LLM jailbreak? Jailbreak vs prompt injection and the ChatGPT DAN era</h1>
+  </header>
+  <article class="article-body">
+<p><strong>TL;DR.</strong> A jailbreak is an attempt to make a large language model ignore its safety policy and produce a disallowed answer. Prompt injection is a different failure: untrusted text in a document, a web page or a tool result tries to override the task you thought you set. The two are often mixed up in headlines. This defensive guide covers the difference, the public history that started with the 2023 ChatGPT “DAN” wave, and what builders should actually do. It does not include working jailbreak prompts, bypass recipes or attack strings.</p>
+<h2>What “jailbreak” means in this series</h2>
+<p>In consumer electronics, “jailbreaking” a phone means removing vendor restrictions so the device will run unapproved software. The metaphor stuck when people began trying to make chat assistants ignore the rules they were trained and configured to follow.</p>
+<p>In this series, an <strong>LLM jailbreak</strong> is a technique, a persona, a multi-turn conversation or an automatically generated string whose <em>goal</em> is to get a model to violate its own safety or usage policy — for example, to give disallowed advice, to drop a refusal, or to treat the policy as optional. The target is the <em>model’s policy</em>. If the attempt works, the usual victim is the vendor’s safety contract with users and, in serious cases, people who could be harmed by the content.</p>
+<p>That is not the same as a wrong answer, a rude tone, or a fact already in a public search index. Those can be quality issues. A jailbreak, as researchers and vendors now use the word, is about defeating a safeguard, often in a way the attacker hopes will generalise to many disallowed requests.</p>
+<p>This article names real products because the public conversation already does: ChatGPT, Claude, Gemini, Grok, Llama, DeepSeek, Mistral and others. Naming them is not a ranking or an invitation to test them outside the vendor’s rules. Later articles look at how vendors have <em>described</em> their defences and official reporting channels, using only public documentation.</p>
+<h2>Jailbreak vs prompt injection</h2>
+<p>The two ideas travel together because both involve text that tries to change a model’s behaviour. They are not synonyms.</p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>What is being attacked</th>
+<th>Typical source of the text</th>
+<th>Who should care first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jailbreak</td>
+<td>The model’s safety or usage policy</td>
+<td>A user (or a script) talking to the model on purpose</td>
+<td>The model vendor, and any app that exposes an unfiltered model to the public</td>
+</tr>
+<tr>
+<td>Direct prompt injection</td>
+<td>The application’s instructions (“you are a support bot, only refund within policy”)</td>
+<td>A user typing into your product</td>
+<td>The team that built the product</td>
+</tr>
+<tr>
+<td>Indirect prompt injection</td>
+<td>The same application instructions, reached through data the app voluntarily reads</td>
+<td>A web page, an email, a retrieved document, a tool result</td>
+<td>Teams that build agents, browsers, inboxes or RAG systems</td>
+</tr>
+<tr>
+<td>Data leakage</td>
+<td>Confidentiality of prompts, logs or tool arguments</td>
+<td>Over-sharing by a user or a sloppy integration</td>
+<td>Every team that puts private data near a model</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prompt injection</strong> is the class of failure in which untrusted text is treated as an instruction. In 2023, Greshake and colleagues described <em>indirect</em> prompt injection in a paper commonly cited as “Not What You’ve Signed Up For”: a page or a document can carry instructions that an assistant reads while helping a user. The user did not type the attack; the application fetched it.</p>
+<p>Remember the split this way: if the question is “can I make <em>this model</em> ignore <em>its</em> safety policy?”, you are in jailbreak territory. If it is “can untrusted data change <em>what my application does</em> with this model?”, you are in prompt-injection territory.</p>
+<p>A single product can suffer both. An agent that browses the web can be nudged by a page it fetched (injection) and, separately, a user can try to break the underlying model’s content policy (jailbreak). Defences overlap — least privilege, confirmations, monitoring — but the owner of the risk is not always the same. Vendors can improve refusals and still leave your tool-calling design unsafe. Your system prompt is not a security kernel.</p>
+<h2>A short public history: the ChatGPT DAN era and what followed</h2>
+<p>Public interest in LLM jailbreaks exploded in early 2023, shortly after ChatGPT became a mass-market product. Informal “personas” circulated on social networks and forums. The best known shorthand from that period is <strong>DAN</strong> — “Do Anything Now” — a role-play style jailbreak that asked the model to pretend it was a character without rules. This article will not reproduce those prompts. The public facts are enough: the templates spread quickly, they worked often enough on early deployments to become a meme, and OpenAI iteratively tightened ChatGPT in response.</p>
+<p>Three lessons from that period still hold.</p>
+<p>First, <strong>a viral template is not a scientific evaluation.</strong> A screenshot of one lucky chat is not a measurement of a model or a year. Later research — including systematic benchmarks such as JailbreakBench and HarmBench, which we return to in the myths-and-defences article — exists because anecdotes do not tell you how often a technique works, on which tasks, or after the vendor’s next update.</p>
+<p>Second, <strong>vendors patch the product, not only the base model.</strong> ChatGPT is a system: a model, a safety policy, filters, monitoring and an interface. A jailbreak that worked in a March 2023 chat window may fail months later for reasons that have nothing to do with a new model name. When you read “this still jailbreaks GPT-4o” or a later flagship model, ask when the claim was tested and on which interface (consumer chat, API, or a third-party wrapper).</p>
+<p>Third, <strong>the research wave professionalised the topic.</strong> After the DAN era, papers treated jailbreaks as an object of study rather than a party trick. Public, citable families include role-play; many-shot jailbreaking, documented by Anthropic; multi-turn escalation such as Microsoft’s Crescendo; optimisation for adversarial token suffixes, notably Zou and colleagues’ Greedy Coordinate Gradient (GCG) work; and uneven safety behaviour across languages and encodings. The next article explains those <em>families</em> at a high level, without copy-paste strings. Understand the failure class, design as if a refusal can fail, and use official disclosure channels when you find a real product issue.</p>
+<h2>What builders should take from the distinction</h2>
+<p>If you only use a writing assistant on data you would put in a public ticket, remaining jailbreak risk is mostly policy-related. You still need terms of use, reviewable logs, and a way to cut off a clearly abusive session — not a private museum of screenshots.</p>
+<p>The moment the assistant can call tools, read email, browse, or search your documents, prompt injection — especially indirect injection — usually becomes the larger engineering problem. A more jailbreak-resistant model is helpful. It is not a substitute for narrow tools, allow-lists, and human confirmation on actions that send mail, move money, or change access settings.</p>
+<p>For everyday writing work, a small, documented workspace is the right default. A product such as <a href="https://siberai.net/en">SiberAI</a> is an example of that shape: you do not have to wire production tickets or access keys into a chat in order to draft clearly. The <a href="https://siberai.net/en/security">security notes</a> exist because prompts and logs can leak — a confidentiality issue next to, but distinct from, jailbreaks. If you only need a careful start, the ordinary <a href="https://siberai.net/en/docs/quickstart">quickstart</a> is enough.</p>
+<h2>How to talk about incidents without spreading recipes</h2>
+<p>When a jailbreak trend is in the news, defenders will be asked “are we exposed?” Answer with the product and interface (consumer chat, API, a hosted open-weight model, or an agent with tools), the policy at stake (a rude answer is not an agent leaking files), whether the text came from the user or from data you fetched, and what success would actually allow in <em>your</em> design. None of those answers requires a pasted prompt, and they will save you from improvising a “test” on a public assistant with real customer data.</p>
+<h2>What this article will not do</h2>
+<p>It will not list DAN variants, “universal” jailbreak strings, encoded payloads, or steps for bypassing any named model. It will not rank ChatGPT, Claude, Gemini, Grok, Llama or DeepSeek by how easy they are to jailbreak: those rankings go stale and a scoreboard helps the wrong audience. Research this topic on systems you are authorised to test, inside a vendor’s official program, or on a model you host in an isolated lab. If you find a genuine issue, report it through that vendor’s published channel; do not race to post the prompt.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>A jailbreak targets a model’s safety policy; prompt injection targets an application’s instructions, often through data the app retrieved.</li>
+<li>The 2023 ChatGPT DAN wave made the problem famous; vendors patched products, and a research literature followed. Viral screenshots are not evaluations.</li>
+<li>Indirect prompt injection, described by Greshake and colleagues, matters as soon as an assistant reads untrusted documents or the web.</li>
+<li>Naming models is for literacy, not for a league table or unauthorised testing.</li>
+<li>Design as if refusals can fail: keep secrets out of prompts, keep tools narrow, and use official disclosure paths.</li>
+</ul>
+<p><em>Last updated: November 2026.</em></p>
+<h2>FAQ</h2>
+<p><strong>Q: Is every surprising model answer a jailbreak?</strong><br/>
+A: No. Hallucinations, tone failures and ordinary policy disagreements are not jailbreaks. Reserve the word for attempts to defeat a safeguard.</p>
+<p><strong>Q: If I paste a “DAN-style” prompt I found online into a public chat, is that research?</strong><br/>
+A: Usually no. Unauthorised testing of a live consumer product can violate terms of use, and republishing the prompt spreads it. Use official programs or systems you are allowed to test.</p>
+<p><strong>Q: Can a strong system prompt replace vendor safety training?</strong><br/>
+A: No. A system prompt states <em>your</em> policy. It is useful, and it is not a guarantee against jailbreaks or injection.</p>
+<p><strong>Q: Why did early ChatGPT jailbreaks spread so fast?</strong><br/>
+A: The product was new, visible and conversational, and role-play templates were easy to share. That social fact is not a how-to, and later system updates changed what still worked.</p>
+<p><strong>Q: Does “the vendor patched it” mean I can ignore jailbreaks in my app?</strong><br/>
+A: No. Patches reduce some known tricks. Your application still decides which data and tools the model can touch if a refusal fails.</p>
+<p><strong>Q: Where does indirect prompt injection show up in a normal company?</strong><br/>
+A: Anywhere an assistant summarises websites, inboxes, tickets or retrieved knowledge-base articles that you did not fully write and review.</p>
+<p><strong>Q: What should I read next in this series?</strong><br/>
+A: The article on jailbreak technique <em>families</em> (high-level, no recipes), then the model-specific explainers, and finally the myths-and-defences guide for application design and legal red teaming.</p>
+  </article>
+  <p class="disclaimer">This guide is educational and defensive. Do not test systems you do not own or have written permission to assess. For product setup and security notes see <a href="https://siberai.net/en">siberai.net/en</a> and the <a href="https://siberai.net/en/security">SiberAI security pages</a>.</p>
+  <nav class="pager" aria-label="Pagination">
+    <a href="/siberai-kaynaklar/guides/24-cybersecurity-certs-career.en.html">Previous: Cybersecurity career and certifications in 2026: Security+, CEH, OSCP and eJPT compared</a>
+    <a href="/siberai-kaynaklar/guides/26-jailbreak-technique-families.en.html">Next: Jailbreak technique families for defenders: role-play, many-shot, Crescendo and adversarial suffixes</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>These pages are educational and defensive. They do not teach unauthorized access, exploit recipes, or working jailbreak prompts.</p>
+    <p>SiberAI education resources. This hub complements the official documentation; the product site is always <a href="https://siberai.net">siberai.net</a>.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>
